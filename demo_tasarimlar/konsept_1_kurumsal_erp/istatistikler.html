@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İstatistik & Raporlar | ERP Kurumsal Kokpit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. SÜPER ADMİN / BAYİ TEMSİL MODU BARI -->
+    <div class="impersonation-bar" id="impersonationBar">
+        <div class="impersonation-info">
+            <span class="impersonation-badge">👑 SÜPER ADMİN MODU</span>
+            <span>Şu an <strong>Antalya Tarım A.Ş. (GLN: 8680001234567)</strong> bayisi adına işlem yapıyorsunuz.</span>
+        </div>
+        <div class="impersonation-actions">
+            <a href="index.html" class="btn btn-sm btn-ghost-white">Süper Admin Paneline Dön</a>
+            <button class="btn btn-sm btn-danger" onclick="exitImpersonation()">Temsilden Çık</button>
+        </div>
+    </div>
+
+    <!-- 2. ANA YERLEŞİM -->
+    <div class="app-layout">
+        
+        <!-- YAN MENÜ -->
+        <aside class="sidebar" id="appSidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <div class="brand-icon">BK</div>
+                    <div class="brand-text">
+                        <span class="brand-name">BKST ERP</span>
+                        <span class="brand-tag">Masaüstü v3.9</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+    <a href="index.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-crown" style="color:#d97706;"></i>
+        <span>👑 Yönetim Paneli</span>
+    </a>
+    <a href="cikis.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-box-open"></i>
+        <span>Barkod Okut & Çıkış</span>
+    </a>
+    <a href="stok_esitleme.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Stok & Eşitleme</span>
+    </a>
+    <a href="cikis_islemleri.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-truck-ramp-box"></i>
+        <span>Çıkış İşlemleri</span>
+    </a>
+    <a href="depo_stoklari.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-warehouse"></i>
+        <span>Depomdaki Stoklar</span>
+    </a>
+    <a href="depo_kabul.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-boxes-packing"></i>
+        <span>Bildirim Listesi</span>
+    </a>
+    <a href="istatistikler.html" class="sidebar-nav-item active">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>İstatistikler & Raporlar</span>
+    </a>
+    <a href="ayarlar.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-gear"></i>
+        <span>Ayarlar</span>
+    </a>
+</nav>
+
+            <div class="sidebar-footer">
+                <div class="sync-status" onclick="triggerCentralSync()">
+                    <span class="status-pulse-dot" id="syncPulse"></span>
+                    <div class="sync-text">
+                        <span class="sync-title" id="syncTitle">Merkezi Sunucu: Çevrimiçi</span>
+                        <span class="sync-sub">Eşitlemek için tıklayın</span>
+                    </div>
+                </div>
+
+                <div class="user-profile-card">
+                    <div class="user-avatar">AT</div>
+                    <div class="user-details">
+                        <span class="user-name">Ahmet Yılmaz</span>
+                        <span class="user-role">Depo Sorumlusu</span>
+                    </div>
+                    <button class="btn-icon" title="Oturumu Kapat" onclick="confirmLogout()">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </div>
+
+                <div class="app-version-pill" onclick="openVersionModal()">
+                    <span>Masaüstü İstemcisi v3.9.0</span>
+                    <span class="update-tag">Güncel</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ANA İÇERİK -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Depo İstatistikleri ve Raporlar</h1>
+                    <div class="breadcrumb">
+                        <span>Analitik</span>
+                        <span class="sep">/</span>
+                        <span class="current">Sevkiyat ve Çıkış Hacmi</span>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="exportPdfReport()">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                        <span>PDF Rapor İndir</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="container-fluid" style="padding: 24px; max-width: 1400px; margin: 0 auto;">
+                
+                <!-- 3 Büyük İstatistik Kartı -->
+                <div class="stats-row" style="margin-bottom: 24px;">
+                    <div class="stat-box" style="text-align: left; padding: 20px;">
+                        <span class="stat-desc">Bu Ay Yapılan Çıkış</span>
+                        <span class="stat-number" style="font-size: 28px; color: var(--primary); margin: 6px 0;">342 Kutu</span>
+                        <span style="font-size: 12px; color: var(--success);">↑ Geçen aya göre %18 artış</span>
+                    </div>
+                    <div class="stat-box" style="text-align: left; padding: 20px;">
+                        <span class="stat-desc">Depoya Kabul Edilen Alış</span>
+                        <span class="stat-number" style="font-size: 28px; color: var(--success); margin: 6px 0;">480 Kutu</span>
+                        <span style="font-size: 12px; color: var(--text-muted);">Hektaş & Agrobest sevkiyatı</span>
+                    </div>
+                    <div class="stat-box" style="text-align: left; padding: 20px;">
+                        <span class="stat-desc">Ortalama Okuma Hızı</span>
+                        <span class="stat-number" style="font-size: 28px; color: var(--text-main); margin: 6px 0;">1.4 sn / kutu</span>
+                        <span style="font-size: 12px; color: var(--success);">⚡ Yüksek Seri Hız</span>
+                    </div>
+                </div>
+
+                <!-- En Çok Çıkış Yapılan İlaçlar -->
+                <div class="card">
+                    <h2 class="card-title" style="margin-bottom: 16px;">En Çok Çıkış Yapılan İlaç Dağılımı</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>İlaç Adı</th>
+                                <th>GTIN Barkod</th>
+                                <th>Bu Ayki Çıkış Adedi</th>
+                                <th>Kalan Depo Stoğu</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>KORFOSAT 48 SL 5LT</strong></td>
+                                <td class="font-mono">08693814003538</td>
+                                <td class="font-bold">120 Adet</td>
+                                <td>167 Adet</td>
+                                <td><span class="badge badge-success">Yeterli Stok</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Agnoround 4x5 LT</strong></td>
+                                <td class="font-mono">08699258170126</td>
+                                <td class="font-bold">95 Adet</td>
+                                <td>138 Adet</td>
+                                <td><span class="badge badge-success">Yeterli Stok</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>ALCINE EXTRA 1 Lt</strong></td>
+                                <td class="font-mono">08697450553730</td>
+                                <td class="font-bold">64 Adet</td>
+                                <td>213 Adet</td>
+                                <td><span class="badge badge-success">Yeterli Stok</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- TOAST BİLDİRİMLERİ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        function exportPdfReport() {
+            showToast("📄 Aylık çıkış ve stok analitiği PDF olarak derleniyor...", "info");
+            setTimeout(() => {
+                showToast("✅ aylik_rapor_kasim_2026.pdf indirildi.", "success");
+            }, 900);
+        }
+
+        function triggerCentralSync() {
+            const pulse = document.getElementById('syncPulse');
+            const title = document.getElementById('syncTitle');
+            pulse.style.background = "#eab308";
+            title.innerText = "Eşitleniyor...";
+            setTimeout(() => {
+                pulse.style.background = "#10b981";
+                title.innerText = "Merkezi Sunucu: Çevrimiçi";
+                showToast("🔄 Çevrimdışı kayıtlar eşitlendi.", "success");
+            }, 800);
+        }
+
+        function exitImpersonation() {
+            document.getElementById('impersonationBar').style.display = 'none';
+            showToast("Bayi temsil modundan çıkıldı.", "info");
+        }
+
+        function confirmLogout() {
+            if (confirm("Masaüstü oturumunu kapatmak istediğinize emin misiniz?")) {
+                showToast("Oturum kapatıldı.", "info");
+            }
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 250);
+            }, 2800);
+        }
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+    </script>
+</body>
+</html>

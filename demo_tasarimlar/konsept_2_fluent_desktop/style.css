@@ -1,0 +1,556 @@
+/* ==========================================================================
+   KONSEPT 2: WINDOWS 11 / FLUENT DESIGN DESKTOP APPLICATION CSS
+   Mimari: Fluent 2 Tasarım Dili, İnce İkon Sidebarı, Akrilik/Mica Yüzey Katmanları
+   Standart: 8pt Spacing Sistemi, 6-8px Yumuşak Köşeler, Yüksek Veri Yoğunluğu
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+
+  /* Fluent 2 Koyu Mod Renk Katmanları (Varsayılan) */
+  --fluent-bg-app: #0f172a;
+  --fluent-bg-subtle: #1e293b;
+  --fluent-bg-surface: #1e293b;
+  --fluent-bg-surface-elevated: #273549;
+  --fluent-bg-card: rgba(30, 41, 59, 0.75);
+  --fluent-bg-input: #0f172a;
+
+  /* Kenarlıklar (Subtle Acrylic Stroke) */
+  --fluent-stroke-subtle: rgba(255, 255, 255, 0.08);
+  --fluent-stroke-strong: rgba(255, 255, 255, 0.16);
+  --fluent-stroke-focus: #60cdff;
+
+  /* Metin */
+  --fluent-text-primary: #ffffff;
+  --fluent-text-secondary: #cbd5e1;
+  --fluent-text-tertiary: #94a3b8;
+  --fluent-text-disabled: #64748b;
+
+  /* Fluent Accent Renkleri (Windows 11 Blue) */
+  --fluent-accent: #0078d4;
+  --fluent-accent-hover: #1084d8;
+  --fluent-accent-light: rgba(0, 120, 212, 0.2);
+  --fluent-accent-text: #60cdff;
+
+  --fluent-success: #107c41;
+  --fluent-success-light: rgba(16, 124, 65, 0.18);
+  --fluent-success-text: #6ce097;
+  --fluent-success-border: rgba(16, 124, 65, 0.4);
+
+  --fluent-danger: #c42b1c;
+  --fluent-danger-light: rgba(196, 43, 28, 0.18);
+  --fluent-danger-text: #ff99a4;
+  --fluent-danger-border: rgba(196, 43, 28, 0.4);
+
+  --fluent-warning: #9d5d00;
+  --fluent-warning-light: rgba(157, 93, 0, 0.2);
+  --fluent-warning-text: #fce100;
+
+  /* Radius (Windows 11 Standartları: 6-8px) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Fluent Depth (Gölgeler) */
+  --fluent-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --fluent-shadow-dialog: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] {
+  --fluent-bg-app: #f3f3f3;
+  --fluent-bg-subtle: #ffffff;
+  --fluent-bg-surface: #ffffff;
+  --fluent-bg-surface-elevated: #f9f9f9;
+  --fluent-bg-card: #ffffff;
+  --fluent-bg-input: #ffffff;
+
+  --fluent-stroke-subtle: rgba(0, 0, 0, 0.08);
+  --fluent-stroke-strong: rgba(0, 0, 0, 0.18);
+  --fluent-stroke-focus: #0078d4;
+
+  --fluent-text-primary: #1b1b1b;
+  --fluent-text-secondary: #424242;
+  --fluent-text-tertiary: #616161;
+  --fluent-text-disabled: #a1a1a1;
+
+  --fluent-accent: #0078d4;
+  --fluent-accent-hover: #006abc;
+  --fluent-accent-light: #eff6fc;
+  --fluent-accent-text: #0078d4;
+
+  --fluent-success: #107c41;
+  --fluent-success-light: #dff6dd;
+  --fluent-success-text: #107c41;
+  --fluent-success-border: #92d699;
+
+  --fluent-danger: #c42b1c;
+  --fluent-danger-light: #fde7e9;
+  --fluent-danger-text: #c42b1c;
+  --fluent-danger-border: #f19fa8;
+
+  --fluent-warning: #794500;
+  --fluent-warning-light: #fff4ce;
+  --fluent-warning-text: #794500;
+
+  --fluent-shadow-card: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --fluent-shadow-dialog: 0 12px 24px rgba(0, 0, 0, 0.14);
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--fluent-text-primary);
+  background-color: var(--fluent-bg-app);
+  display: flex;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Konsept Değiştirici Üst Şerit */
+.concept-switcher-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  background: #020617;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp-4);
+  font-size: 12px;
+  z-index: 1000;
+  border-bottom: 1px solid #1e293b;
+}
+
+.concept-switcher-bar a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 2px 8px;
+  border-radius: 4px;
+  transition: all 120ms ease;
+}
+
+.concept-switcher-bar a:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.concept-switcher-bar a.active {
+  background: #0078d4;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.concept-nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* Windows 11 TitleBar Çerçevesi */
+.fluent-app-container {
+  display: flex;
+  width: 100%;
+  margin-top: 34px;
+}
+
+/* Fluent Slim İkon Sidebarı */
+.fluent-sidebar {
+  width: 220px;
+  background-color: var(--fluent-bg-subtle);
+  border-right: 1px solid var(--fluent-stroke-subtle);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.fluent-app-header-brand {
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--fluent-stroke-subtle);
+}
+
+.fluent-logo-badge {
+  width: 28px;
+  height: 28px;
+  background: var(--fluent-accent);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.fluent-brand-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.fluent-nav {
+  flex: 1;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fluent-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  color: var(--fluent-text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 100ms ease, color 100ms ease;
+  position: relative;
+}
+
+.fluent-nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--fluent-text-primary);
+}
+
+.fluent-nav-item.active {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--fluent-accent-text);
+  font-weight: 600;
+}
+
+.fluent-nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--fluent-accent);
+}
+
+.fluent-nav-badge {
+  margin-left: auto;
+  background: var(--fluent-accent-light);
+  color: var(--fluent-accent-text);
+  border: 1px solid var(--fluent-stroke-strong);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+/* Ana Çalışma Alanı */
+.fluent-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--fluent-bg-app);
+  overflow-x: hidden;
+}
+
+/* Fluent CommandBar (Windows Komut Çubuğu) */
+.fluent-commandbar {
+  height: 52px;
+  background: var(--fluent-bg-surface);
+  border-bottom: 1px solid var(--fluent-stroke-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp-6);
+  flex-shrink: 0;
+}
+
+.fluent-content {
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Fluent Kartları */
+.fluent-card {
+  background: var(--fluent-bg-card);
+  border: 1px solid var(--fluent-stroke-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-6);
+  box-shadow: var(--fluent-shadow-card);
+  backdrop-filter: blur(20px);
+}
+
+.fluent-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--fluent-stroke-subtle);
+}
+
+.fluent-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.fluent-card-subtitle {
+  font-size: 12px;
+  color: var(--fluent-text-tertiary);
+  margin-top: 2px;
+}
+
+/* Fluent Buton Sistemi */
+.fluent-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.fluent-btn:active {
+  transform: scale(0.98);
+}
+
+/* Birincil Buton (Accent Blue, 48px, belirgin) */
+.fluent-btn-primary {
+  height: 48px;
+  padding: 0 var(--sp-6);
+  background: var(--fluent-accent);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.fluent-btn-primary:hover {
+  background: var(--fluent-accent-hover);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Standart Buton (40px) */
+.fluent-btn-secondary {
+  height: 40px;
+  padding: 0 var(--sp-4);
+  background: var(--fluent-bg-surface-elevated);
+  color: var(--fluent-text-primary);
+  border: 1px solid var(--fluent-stroke-strong);
+}
+
+.fluent-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--fluent-text-tertiary);
+}
+
+/* Excel Butonu (Fluent Emerald Vurgu, 44px) */
+.fluent-btn-excel {
+  height: 44px;
+  padding: 0 var(--sp-4);
+  background: var(--fluent-success-light);
+  color: var(--fluent-success-text);
+  border: 1px solid var(--fluent-success-border);
+}
+
+.fluent-btn-excel:hover {
+  background: rgba(16, 124, 65, 0.3);
+  box-shadow: 0 2px 6px rgba(16, 124, 65, 0.2);
+}
+
+/* Tehlikeli Buton (Soft Danger, 38px, tek başına göze batmaz) */
+.fluent-btn-danger-soft {
+  height: 38px;
+  padding: 0 var(--sp-3);
+  background: transparent;
+  color: var(--fluent-danger-text);
+  border: 1px solid var(--fluent-danger-border);
+  font-size: 12.5px;
+}
+
+.fluent-btn-danger-soft:hover {
+  background: var(--fluent-danger-light);
+  border-color: var(--fluent-danger-text);
+}
+
+/* Fluent Input (Giriş Kutusu) */
+.fluent-input {
+  height: 44px;
+  padding: 0 14px;
+  background: var(--fluent-bg-input);
+  border: 1px solid var(--fluent-stroke-strong);
+  border-radius: var(--radius-md);
+  color: var(--fluent-text-primary);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 100ms ease, box-shadow 100ms ease;
+  width: 100%;
+}
+
+.fluent-input:focus {
+  border-color: var(--fluent-stroke-focus);
+  box-shadow: 0 0 0 2px rgba(96, 205, 255, 0.25);
+}
+
+.fluent-input-hero {
+  height: 52px;
+  font-size: 17px;
+  font-weight: 600;
+  padding-left: 48px;
+}
+
+/* Fluent Veri Tablosu */
+.fluent-table-wrap {
+  border: 1px solid var(--fluent-stroke-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--fluent-bg-surface);
+}
+
+.fluent-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.fluent-table th {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--fluent-text-tertiary);
+  font-weight: 600;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--fluent-stroke-subtle);
+}
+
+.fluent-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--fluent-stroke-subtle);
+  color: var(--fluent-text-primary);
+  vertical-align: middle;
+}
+
+.fluent-table tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.fluent-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Fluent Dialog */
+.fluent-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.fluent-dialog-backdrop.open {
+  display: flex;
+  opacity: 1;
+}
+
+.fluent-dialog {
+  background: var(--fluent-bg-surface);
+  border: 1px solid var(--fluent-stroke-strong);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 460px;
+  padding: 24px;
+  box-shadow: var(--fluent-shadow-dialog);
+  transform: scale(0.96);
+  transition: transform 150ms ease;
+}
+
+.fluent-dialog-backdrop.open .fluent-dialog {
+  transform: scale(1);
+}
+
+/* Toast / InfoBar */
+.fluent-toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 3000;
+  pointer-events: none;
+}
+
+.fluent-toast {
+  background: var(--fluent-bg-surface-elevated);
+  border: 1px solid var(--fluent-stroke-strong);
+  border-left: 4px solid var(--fluent-accent);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  min-width: 320px;
+  color: var(--fluent-text-primary);
+  box-shadow: var(--fluent-shadow-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 180ms ease;
+  pointer-events: auto;
+}
+
+.fluent-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.fluent-toast.success {
+  border-left-color: #107c41;
+}
+
+.fluent-toast.danger {
+  border-left-color: #c42b1c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

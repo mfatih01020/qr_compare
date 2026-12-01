@@ -1,0 +1,4 @@
+
+# Windows toplu is dosyalari CRLF olmali (LF ise cmd satirlari parcalar)
+*.bat text eol=crlf
+*.cmd text eol=crlf

@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Compare</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon.png">
+    <link rel="shortcut icon" href="/static/favicon.ico">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="QR Compare">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{var __t=localStorage.getItem("app_theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+    <link rel="stylesheet" href="/static/style.css?v=20261119_v470h">
+    <script src="/static/html5-qrcode.min.js"></script>
+    <style>
+        .cikis-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.25rem; }
+        @media (max-width: 900px) { .cikis-layout { grid-template-columns: 1fr; } }
+        @media (min-width: 900px) { .app-footer-bottom { display: none !important; } }
+        @media (min-width: 992px) {
+            #camera-control-group,
+            #camera-scanner-container {
+                display: none !important;
+            }
+        }
+        @media (max-width: 991px) {
+            .qr-staff-desktop-only,
+            #mobileQrModal {
+                display: none !important;
+            }
+            .mobile-top-user-wrap {
+                display: flex !important;
+            }
+        }
+
+        .scan-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .scan-input-wrap {
+            position: relative;
+        }
+        .scan-input-wrap i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        #barkod-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            font-size: 1.2rem;
+            font-family: var(--font-inter);
+            background: rgba(255,255,255,0.06);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            color: var(--text-main);
+            outline: none;
+            transition: box-shadow .2s, border-color .2s;
+            letter-spacing: .5px;
+        }
+        #barkod-input:focus {
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+        #barkod-input.input-success { border-color: var(--success); box-shadow: 0 0 0 3px var(--success-glow); }
+        #barkod-input.input-error   { border-color: var(--danger);  box-shadow: 0 0 0 3px rgba(239,68,68,.25); }
+
+        .result-card {
+            background: rgba(20,22,33,0.7);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 1.4rem 1.5rem;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            gap: .8rem;
+            transition: border-color .3s;
+        }
+        .result-card.success-card { border-color: var(--success); }
+        .result-card.error-card   { border-color: var(--danger); }
+        .result-card.warn-card    { border-color: var(--warning); }
+
+        .result-card-title {
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: .2rem;
+        }
+        .result-urun-adi {
+            font-size: 1.25rem;
+            font-family: var(--font-outfit);
+            font-weight: 700;
+            color: var(--success);
+        }
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .5rem .8rem;
+        }
+        .result-field {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .result-field .label {
+            font-size: .7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+        .result-field .val {
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            word-break: break-all;
+        }
+        .uyari-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: rgba(245,158,11,.15);
+            border: 1px solid var(--warning);
+            color: var(--warning);
+            border-radius: 8px;
+            padding: .35rem .7rem;
+            font-size: .78rem;
+            font-weight: 600;
+        }
+        .error-msg {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            color: var(--danger);
+            font-size: .95rem;
+        }
+        .counter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(88,101,242,.12);
+            border: 1px solid rgba(88,101,242,.25);
+            border-radius: 10px;
+            padding: .45rem .85rem;
+        }
+        .counter-bar .cnt {
+            font-size: 1.5rem;
+            font-family: var(--font-outfit);
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+        .counter-bar .cnt-label { font-size: .75rem; color: var(--text-muted); margin-top: 2px; }
+
+        /* Recent table */
+        .recent-panel { display: flex; flex-direction: column; gap: .45rem; }
+        .recent-scroll { overflow-y: auto; max-height: calc(100vh - 330px); min-height: 180px; }
+        .recent-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+        .recent-table thead th {
+            background: rgba(88,101,242,.18);
+            color: var(--text-muted);
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            padding: .55rem .8rem;
+            text-align: left;
+            position: sticky; top: 0;
+        }
+        .recent-table tbody tr { border-bottom: 1px solid rgba(255,255,255,.04); transition: background .15s; }
+        .recent-table tbody tr.row-light { background: rgba(255, 255, 255, 0.045); }
+        .recent-table tbody tr.row-dark { background: rgba(0, 0, 0, 0.22); }
+        .recent-table tbody tr:hover { background: rgba(88, 101, 242, 0.16) !important; }
+        .recent-table tr.warn-row.row-light td { background: rgba(245, 158, 11, 0.12) !important; }
+        .recent-table tr.warn-row.row-dark td { background: rgba(245, 158, 11, 0.05) !important; }
+        [data-theme="light"] .recent-table tbody tr.row-light { background: #ffffff !important; }
+        [data-theme="light"] .recent-table tbody tr.row-dark { background: #f8fafc !important; }
+        [data-theme="light"] .recent-table tbody tr:hover { background: #e2e8f0 !important; }
+        .recent-table tbody tr:hover { background: rgba(255,255,255,.04); }
+        .recent-table tbody td { padding: .55rem .8rem; color: var(--text-main); }
+        .recent-table .warn-row td { background: rgba(245,158,11,.06); }
+        .badge-sira {
+            background: rgba(88,101,242,.2);
+            color: var(--primary);
+            border-radius: 6px;
+            padding: 1px 8px;
+            font-size: .75rem;
+            font-weight: 700;
+        }
+        .btn-geri-al {
+            background: rgba(239,68,68,.15);
+            border: 1px solid rgba(239,68,68,.3);
+            color: #f87171;
+            border-radius: 6px;
+            padding: .3rem .6rem;
+            cursor: pointer;
+            font-size: .75rem;
+            transition: background .15s;
+        }
+        .btn-geri-al:hover { background: rgba(239,68,68,.3); }
+
+        .nav-strip {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: .5rem;
+        }
+        .nav-strip a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: .85rem;
+            display: flex; align-items: center; gap: .4rem;
+            transition: color .15s;
+        }
+        .nav-strip a:hover { color: var(--text-main); }
+        .nav-sep { color: var(--text-muted); }
+        .nav-current { color: var(--text-main); font-weight: 600; font-size: .85rem; }
+
+        .pulse-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 var(--success-glow); }
+            50%       { box-shadow: 0 0 0 6px transparent; }
+        }
+    </style>
+</head>
+<body class="sidebar-layout">
+    {% if session.get('impersonating_dealer') %}
+    <div id="top-impersonation-bar" style="background:linear-gradient(90deg, #b45309, #d97706); color:#fff; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; font-weight:700; font-size:0.88rem; box-shadow:0 4px 15px rgba(0,0,0,0.3); z-index:999999; position:sticky; top:0; width:100%;">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-crown" style="color:#fef08a; font-size:1.2rem;"></i>
+            <span>👑 Bayi Temsil Modu: <strong style="color:#fef08a;">{{ session.get('active_bayi_adi', 'Bayi') }}</strong> (Yönetici Test Modu)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <a href="/admin" style="background:#ffffff; color:#b45309; text-decoration:none; padding:6px 14px; border-radius:8px; font-weight:800; font-size:0.82rem; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 4px rgba(0,0,0,0.15);">
+                <i class="fa-solid fa-shield-halved"></i> Yönetim Paneline Dön
+            </a>
+            <button onclick="exitDealerImpersonation()" style="background:rgba(0,0,0,0.35); color:#fff; border:1px solid rgba(255,255,255,0.4); padding:6px 14px; border-radius:8px; font-weight:800; cursor:pointer; font-size:0.82rem; display:inline-flex; align-items:center; gap:6px;">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Temsilden Çık
+            </button>
+        </div>
+    </div>
+    <script>
+    async function exitDealerImpersonation() {
+        try {
+            await fetch('/api/admin/bayi/exit_switch', { method: 'POST' });
+        } catch (e) {
+            console.debug("Exit impersonation notice:", e);
+        }
+        window.location.href = '/admin';
+    }
+    </script>
+    {% endif %}
+
+    <div class="glass-bg-decor1"></div>
+    <div class="glass-bg-decor2"></div>
+
+    <div class="app-wrapper">
+        <!-- SOL DİKİNE SIDEBAR NAVİGASYON -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fa-solid fa-qrcode logo-icon"></i>
+                    <div>
+                        <h2>QR Compare</h2>
+                        <p>Akıllı Stok Sistemi</p>
+                    </div>
+                </div>
+                <div class="mobile-top-user-wrap" style="display:none; align-items:center; gap:8px;">
+                    <span style="font-size:0.75rem; color:#cbd5e1; background:rgba(255,255,255,0.08); padding:5px 9px; border-radius:8px; font-weight:600; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        <i class="fa-solid fa-user-circle" style="color:#38bdf8;"></i> {{ current_user_name or user_name or 'Yetkili Bayi' }}
+                    </span>
+                    <a href="/logout" onclick="logoutUser(); return false;" style="background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.4); color:#fca5a5; font-size:0.78rem; font-weight:700; padding:5px 11px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:5px;" title="Oturumu Kapat">
+                        <i class="fa-solid fa-power-off"></i> Çıkış
+                    </a>
+                </div>
+            </div>
+
+                        <nav class="sidebar-menu">
+                {% if session.get('is_admin') %}
+                <a href="/admin" class="sidebar-link" style="color:#fbbf24; font-weight:700; border-left:3px solid #f59e0b;">
+                    <i class="fa-solid fa-shield-halved" style="color:#fbbf24;"></i>
+                    <span>👑 Yönetim Paneli</span>
+                </a>
+                {% endif %}
+                <a href="/cikis" class="sidebar-link active">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Barkod Okut & Çıkış</span>
+                </a>
+                <a href="/stok-esitleme" class="sidebar-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Stok & Eşitleme</span>
+                </a>
+                {% if not session.get('mobile_quick_login') %}
+                <a href="/cikis-islemleri" class="sidebar-link" title="Çıkış İşlemleri (Çiftçi & Bayi)">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Çıkış İşlemleri</span>
+                </a>
+                {% endif %}
+                <a href="/depo_stoklari" class="sidebar-link">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Depomdaki Stoklar</span>
+                </a>
+                <a href="/depo_kabul" class="sidebar-link">
+                    <i class="fa-solid fa-boxes-packing"></i>
+                    <span>Bildirim Listesi</span>
+                </a>
+                <a href="/istatistikler" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>İstatistikler & Raporlar</span>
+                </a>
+                <a href="/ayarlar" class="sidebar-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-card">
+                    <div class="user-profile-info">
+                        <i class="fa-solid fa-user-circle user-avatar-icon"></i>
+                        <span id="sidebar-user-name" class="user-name-title">{{ current_user_name or user_name or 'Yetkili Bayi' }}</span>
+                    </div>
+                    <button type="button" class="btn-logout-icon" onclick="logoutUser()" title="Oturumdan Çıkış Yap">
+                        <i class="fa-solid fa-power-off"></i>
+                    </button>
+                </div>
+                <!-- 🌐 TEK VE SABİT MERKEZ SUNUCU CANLI ROZETİ -->
+                <div id="global-network-badge" class="network-badge sidebar-net-badge system-status-pill" onclick="handleNetworkBadgeClick()" title="Merkez Sunucu ve Canlı Senkronizasyon Durumu (Tıklayarak Şimdi Eşitleyin)">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="net-pulse-dot status-indicator"></span>
+                        <i class="fa-solid fa-circle-notch fa-spin net-icon" style="color: #38bdf8;"></i>
+                        <span id="network-status-text" class="net-text">Sunucu Kontrol Ediliyor...</span>
+                    </div>
+                    <span id="pending-sync-badge" class="pending-count-pill" style="display:none;">0</span>
+                </div>
+                <script>
+                    (function(){
+                        try {
+                            var raw = sessionStorage.getItem('bkst_net_pill_state');
+                            if (raw) {
+                                var st = JSON.parse(raw);
+                                if (st && (Date.now() - (st.ts || 0) < 15000)) {
+                                    var b = document.getElementById('global-network-badge');
+                                    var t = document.getElementById('network-status-text');
+                                    var ind = b ? (b.querySelector('.status-indicator') || b.querySelector('.net-pulse-dot')) : null;
+                                    var ic = b ? b.querySelector('.net-icon') : null;
+                                    if (b && t) {
+                                        b.className = 'network-badge sidebar-net-badge system-status-pill ' + (st.isOnline === true ? 'online' : (st.isOnline === 'local' ? 'waiting-tunnel' : (st.isOnline === false ? 'offline' : 'fetching')));
+                                        t.textContent = st.statusText || '';
+                                        if (ind) ind.className = 'net-pulse-dot status-indicator ' + (st.isOnline === true ? 'online' : (st.isOnline === 'local' ? 'waiting-tunnel' : (st.isOnline === false ? 'offline' : 'fetching')));
+                                        if (ic) {
+                                            if (st.isOnline === true) { ic.className = 'fa-solid fa-wifi net-icon'; ic.style.color = '#4ade80'; }
+                                            else if (st.isOnline === 'local') { ic.className = 'fa-solid fa-network-wired net-icon'; ic.style.color = '#fbbf24'; }
+                                            else if (st.isOnline === false) { ic.className = 'fa-solid fa-wifi-slash net-icon'; ic.style.color = '#f87171'; }
+                                        }
+                                    }
+                                }
+                            }
+                        } catch(e){}
+                    })();
+                </script>
+                <div class="version-pill" onclick="showVersionModal()" title="Sürüm Bilgisi">
+                    <i class="fa-solid fa-code-branch" style="color: #38bdf8;"></i>
+                    <span id="versionText">{{ current_app_version or version_code or 'v3.9.0' }}</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- SAĞ ANA İÇERİK ALANI -->
+        <main class="main-content">
+            {% if session.get('mobile_quick_login') %}
+            <div style="background: linear-gradient(90deg, #1e1b4b, #312e81); border: 1.5px solid #818cf8; border-radius: 12px; padding: 10px 18px; margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fa-solid fa-user-gear" style="color:#fbbf24; font-size:1.3rem;"></i>
+                    <div>
+                        <div style="font-weight:800; color:#fff; font-size:0.95rem;">👷 ÇALIŞAN SAYIM MODU: <span style="color:#38bdf8;">{{ session.get('dealer_name', 'Bayi') }}</span> Depo Sayımı</div>
+                        <div style="font-size:0.75rem; color:#cbd5e1;">Bu yetkiyle ürün okutabilir, çıkış listesine ekleyip silebilir ve terek sayımı yapabilirsiniz. Resmi satış bildirimi yetkisi kısıtlanmıştır.</div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% if session.get('is_admin') and session.get('active_bayi_adi') %}
+            <div style="background: linear-gradient(90deg, #1e1b4b, #312e81); border: 1.5px solid #6366f1; border-radius: 12px; padding: 10px 18px; margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25); flex-wrap:wrap; gap:10px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fa-solid fa-crown" style="color:#fbbf24; font-size:1.3rem;"></i>
+                    <div>
+                        <div style="font-weight:800; color:#fff; font-size:0.95rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span>👑 SÜPER YÖNETİCİ MODU: <span style="color:#38bdf8;">{{ session.get('active_bayi_adi', 'Bayi') }}</span> Adına İşlem Yapıyorsunuz</span>
+                            {% if session.get('dealer_gln') %}
+                            <span style="font-size:0.78rem; background:rgba(56, 189, 248, 0.2); color:#38bdf8; border:1px solid rgba(56, 189, 248, 0.4); padding:2px 8px; border-radius:6px; font-family:monospace; font-weight:700;">GLN: {{ session.get('dealer_gln') }}</span>
+                            {% endif %}
+                        </div>
+                        <div style="font-size:0.75rem; color:#cbd5e1; margin-top:2px;">Okutulan barkodlar ve yapılan tüm işlemler doğrudan bu bayinin resmi hesabına işlenmektedir.</div>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <a href="/admin" class="btn btn-outline" style="font-size:0.82rem; background:rgba(239, 68, 68, 0.2); border-color:#ef4444; color:#fca5a5; font-weight:700; text-decoration:none; padding:6px 14px; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
+                        <i class="fa-solid fa-arrow-left"></i> 🔙 Admin Paneline Dön
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+            <header class="content-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.25rem;">
+                <div>
+                    <h1 class="page-title" style="font-size:1.15rem; margin:0;"><i class="fa-solid fa-box-open icon-purple"></i> Barkod Okut & Sistemden Çıkış</h1>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <input type="file" id="excel-cikis-file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleExitExcelUpload(this)">
+                    <button id="btn-excel-upload" type="button" onclick="document.getElementById('excel-cikis-file').click()" class="btn btn-outline" style="border-color:rgba(34, 197, 94, 0.4); color:#4ade80; display:flex; align-items:center; gap:.5rem; font-size:.88rem; padding:8px 14px; border-radius:10px;" title="Excel dosyasındaki karekodları tek tek çıkış listesine aktar">
+                        <i class="fa-solid fa-file-excel"></i> Excel'den Veri Çek / Yükle
+                    </button>
+                    {% if not session.get('mobile_quick_login') %}
+                    <div class="qr-staff-desktop-only" style="display:flex; align-items:center;">
+                        <button type="button" onclick="openMobileQrModal()" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; padding: 8px 16px; border-radius: 10px; font-weight: 700; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4); font-size: 0.88rem; transition: transform 0.15s;">
+                            <i class="fa-solid fa-mobile-screen-button" style="font-size: 1.05rem;"></i>
+                            <span>📱 Personel QR Girişi</span>
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </header>
+
+
+
+        <!-- Main Layout -->
+        <div class="cikis-layout">
+
+            <!-- Sol: Barkod Okutma -->
+            <section class="panel glass-card scan-panel">
+                <h3 style="font-family:var(--font-outfit); font-weight:700; font-size:1.1rem;">
+                    <i class="fa-solid fa-barcode" style="color:var(--primary);"></i>
+                    Barkod Okut
+                </h3>
+
+                <!-- Counter -->
+                <div class="counter-bar">
+                    <div>
+                        <div class="cnt" id="cnt-toplam">0</div>
+                        <div class="cnt-label">Toplam Okutlanan</div>
+                    </div>
+                    <i class="fa-solid fa-boxes-stacked" style="font-size:1.8rem; color:rgba(88,101,242,.4);"></i>
+                </div>
+
+                <!-- Kamera ile Seri Okutma Butonu & Alanı (YALNIZCA TELEFON VE TABLETTE GÖRÜNÜR) -->
+                <div id="camera-control-group" class="camera-control-group" style="display: none; gap: 8px; align-items: center;">
+                    <button type="button" id="btn-toggle-camera" class="camera-toggle-btn" onclick="toggleCameraScanner()">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>📷 Kamerayı Aç (Seri Okut)</span>
+                    </button>
+                    <button type="button" id="btn-switch-camera" class="btn btn-outline" onclick="switchCamera()" style="display:none; padding: 0.75rem; border-radius: 10px;" title="Kamera Değiştir">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                    <button type="button" id="btn-toggle-torch" class="btn btn-outline" onclick="toggleTorch()" style="display:none; padding: 0.75rem 0.9rem; border-radius: 10px; gap: 5px; align-items: center; font-weight: 700;" title="Flaş (Fener) Aç/Kapat">
+                        <i class="fa-solid fa-bolt"></i> <span style="font-size:0.8rem;">Flaş</span>
+                    </button>
+                </div>
+
+                <!-- Kamera Görüntüleyici Kapsayıcısı -->
+                <div id="camera-scanner-container" class="camera-scanner-wrapper" style="display: none;">
+                    <div class="camera-scanner-header">
+                        <h4><i class="fa-solid fa-video"></i> Aktif Kamera Okuyucu</h4>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span id="camera-status-text" style="font-size: 0.75rem; color: #34d399; font-weight: 600;">Hazır - Barkod Gösterin</span>
+                            <button type="button" id="btn-toggle-torch-inline" onclick="toggleTorch()" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: #fbbf24; cursor: pointer; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px;" title="Flaş Aç/Kapat">
+                                <i class="fa-solid fa-bolt"></i> Flaş
+                            </button>
+                            <button type="button" onclick="stopCameraScanner()" style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 1rem;" title="Kamerayı Kapat">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="camera-scanner-body">
+                        <div id="camera-reader"></div>
+                        <div class="camera-laser-line"></div>
+                        <div class="camera-badge-counter">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Seri Tarama Modu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input -->
+                <div class="scan-input-wrap">
+                    <i class="fa-solid fa-barcode"></i>
+                    <input type="text" id="barkod-input"
+                           placeholder="Karekod okutun veya kamerayı açın..."
+                           autocomplete="off" autocorrect="off" spellcheck="false">
+                </div>
+
+
+                <!-- Result Card -->
+                <div class="result-card" id="result-card">
+                    <p class="result-card-title">Son Okutlanan Ürün</p>
+                    <div style="flex:1; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:.9rem; gap:.5rem;">
+                        <i class="fa-regular fa-circle-dot"></i>
+                        Henüz barkod okutulmadı
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sağ: Son Okutlanlar -->
+            <section class="panel glass-card recent-panel">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <h3 style="font-family:var(--font-outfit); font-weight:700; font-size:1.1rem;">
+                        <i class="fa-solid fa-clock-rotate-left" style="color:var(--success);"></i>
+                        Son Okutlanlar
+                    </h3>
+                    <button class="btn btn-outline" id="btn-temizle-son" style="font-size:.78rem; padding:.35rem .8rem;">
+                        <i class="fa-solid fa-trash"></i> Tümünü Sil
+                    </button>
+                </div>
+
+                <div class="recent-scroll">
+                    <table class="recent-table">
+                        <thead>
+                            <tr>
+                                <th style="width:85px; text-align:center;"># / İşlem</th>
+                                <th>Karekod</th>
+                                <th>Ürün Adı</th>
+                                <th>Koli No</th>
+                                <th>Seri No</th>
+                                <th>Saat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-tbody">
+                            <tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:2rem;">
+                                Henüz kayıt yok
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Sistemden Çıkılacakların Listesini Gör Butonu -->
+                <a href="/cikis-listesi" class="btn btn-success" style="text-decoration:none; text-align:center; display:flex; align-items:center; justify-content:center; gap:.5rem; font-weight:700; width:100%; margin-top:0.5rem; padding:0.65rem 1rem; border-radius:10px; background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#fff; border:1px solid rgba(16,185,129,0.5); box-shadow:0 4px 14px rgba(16,185,129,0.3); font-size:0.88rem; transition:transform 0.15s ease;">
+                    <i class="fa-solid fa-list-check"></i>
+                    Sistemden Çıkılacakların Listesini Gör
+                </a>
+            </section>
+        </div>
+
+        <footer class="app-footer-bottom" style="margin-top:2rem;">
+            <p>&copy; 2026 QR Compare - Tüm Hakları Saklıdır.</p>
+        </footer>
+        </main>
+    </div>
+
+<script>
+function logoutUser() {
+    if (typeof window.logoutUserFromApp === 'function') {
+        return window.logoutUserFromApp();
+    }
+    try {
+        sessionStorage.clear();
+        localStorage.removeItem('cached_user_name');
+    } catch (e) {}
+    window.location.replace('/logout');
+}
+
+const barkodInput  = document.getElementById('barkod-input');
+const resultCard   = document.getElementById('result-card');
+const cntToplam    = document.getElementById('cnt-toplam');
+const recentTbody  = document.getElementById('recent-tbody');
+let   satirSayisi  = 0;
+
+// Cihaz Kontrolü: YALNIZCA TELEFON VE TABLETTE KAMERA BUTONUNU GÖSTER (BİLGİSAYARDA GİZLE)
+function setupDeviceSpecificUI() {
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || 
+                     (window.innerWidth < 992 && (('ontouchstart' in window) || (navigator.maxTouchPoints > 0)));
+    const camGroup = document.getElementById('camera-control-group');
+    if (camGroup) {
+        if (isMobile) {
+            camGroup.style.display = 'flex';
+            barkodInput.placeholder = 'Barkodu okutun veya kamerayı açın...';
+        } else {
+            camGroup.style.display = 'none';
+            barkodInput.placeholder = 'Barkodu okutun veya yazın ve Enter\'a basın...';
+        }
+    }
+}
+
+// Sayfa yüklenince cihazı kontrol et, input'a odaklan ve mevcut kayıtları getir
+function initCikisPage() {
+    setupDeviceSpecificUI();
+    if (barkodInput) barkodInput.focus();
+    loadRecent();
+    startLiveRecentPolling();
+}
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCikisPage);
+} else {
+    initCikisPage();
+}
+window.addEventListener('load', () => {
+    loadRecent(true);
+});
+window.addEventListener('resize', setupDeviceSpecificUI);
+
+// Enter'a basınca okut
+barkodInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+        const val = barkodInput.value.trim();
+        if (val) okutBarkod(val);
+    }
+});
+
+// Excel'den sütun kopyalanıp yapıştırıldığında çoklu satır tespiti
+barkodInput.addEventListener('paste', async (e) => {
+    const pasteText = (e.clipboardData || window.clipboardData).getData('text');
+    if (!pasteText) return;
+    const lines = pasteText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+    if (lines.length > 1) {
+        e.preventDefault();
+        if (typeof window.handleBatchQrPaste === 'function') {
+            await window.handleBatchQrPaste(lines);
+        }
+    }
+});
+
+async function okutBarkod(barkod) {
+    barkodInput.disabled = true;
+    barkodInput.classList.remove('input-success', 'input-error');
+
+    try {
+        const devId = localStorage.getItem('bkst_device_id') || '';
+        const devName = localStorage.getItem('bkst_device_name') || '';
+        const res = await (window.apiFetch || fetch)('/api/cikis/okut', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({ barkod, cihaz_id: devId, cihaz_adi: devName })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+            barkodInput.classList.add('input-success');
+            if (data.is_bulk && data.kayitlar && data.kayitlar.length) {
+                showBulkResultCard(data);
+                data.kayitlar.forEach(item => {
+                    prependRow(item, item.tekrar_uyari);
+                });
+                cntToplam.textContent = parseInt(cntToplam.textContent || '0') + data.kayitlar.length;
+            } else {
+                showResultCard(data.kayit, data.tekrar_uyari);
+                if (data.already_exists) {
+                    // Ürün zaten listede mevcut: mükerrer satır ekleme ve sayacı arttırma!
+                    playBeep(false);
+                } else {
+                    prependRow(data.kayit, data.tekrar_uyari);
+                    cntToplam.textContent = parseInt(cntToplam.textContent || '0') + 1;
+                    if (data.tekrar_uyari) {
+                        playBeep(false); // Tekrar okutuldu uyarısı sesi
+                    }
+                }
+            }
+        } else {
+            playBeep(false);
+            barkodInput.classList.add('input-error');
+            if (res.status === 401 || res.status === 403 || data.status === 'revoked' || data.unauthorized) {
+                alert("⛔ " + (data.error || "Personel mobil oturumu bayi tarafından sonlandırılmıştır. Giriş ekranına yönlendiriliyorsunuz."));
+                window.location.replace(data.redirect || '/login?error=oturum_sonlandi');
+                return;
+            }
+            showErrorCard(data.error);
+        }
+    } catch(err) {
+        playBeep(false);
+        barkodInput.classList.add('input-error');
+        showErrorCard('Sunucuya bağlanılamadı: ' + err.message);
+    } finally {
+        barkodInput.value = '';
+        barkodInput.disabled = false;
+        // Kamera açıkken sanal klavyeyi açıp ekranı kapatmaması için sadece kamera kapalıyken odaklan
+        if (!isCameraActive) {
+            barkodInput.focus();
+        }
+        setTimeout(() => barkodInput.classList.remove('input-success','input-error'), 1500);
+    }
+}
+
+function showBulkResultCard(data) {
+    const k = data.kayit || {};
+    const warnHtml = data.tekrar_uyari
+        ? `<span class="uyari-badge"><i class="fa-solid fa-triangle-exclamation"></i> Kolide daha önce okutulmuş mükerrer ürünler var!</span>`
+        : '';
+    resultCard.className = 'result-card ' + (data.tekrar_uyari ? 'warn-card' : 'success-card');
+    resultCard.innerHTML = `
+        <p class="result-card-title"><i class="fa-solid fa-boxes-stacked" style="color:var(--success)"></i> Toplu Koli Çıkışı Başarılı (${data.count} Adet)</p>
+        ${warnHtml}
+        <div class="result-urun-adi">${esc(k.urun_adi || 'Koli')} <span style="font-size:0.88rem; color:#38bdf8; font-weight:600;">(${data.count} Kutu Eklendi)</span></div>
+        <div class="result-grid">
+            <div class="result-field"><span class="label">Koli Numarası</span><span class="val">${esc(k.koli_no || '—')}</span></div>
+            <div class="result-field"><span class="label">Eklenen Kutu</span><span class="val" style="color:#10b981; font-weight:700;">${data.count} Adet</span></div>
+            <div class="result-field"><span class="label">Gtin/Barkod</span><span class="val">${esc(k.barkod || '—')}</span></div>
+            <div class="result-field"><span class="label">Parti Numarası</span><span class="val">${esc(k.parti_no || '—')}</span></div>
+            <div class="result-field"><span class="label">SKT</span><span class="val">${esc(k.skt || '—')}</span></div>
+            <div class="result-field"><span class="label">Kayıt Zamanı</span><span class="val">${esc(k.tarih || '—')}</span></div>
+        </div>`;
+}
+
+function showResultCard(k, tekrar) {
+    const warnHtml = tekrar
+        ? `<span class="uyari-badge"><i class="fa-solid fa-triangle-exclamation"></i> Bu barkod daha önce okutulmuştu!</span>`
+        : '';
+    resultCard.className = 'result-card ' + (tekrar ? 'warn-card' : 'success-card');
+    resultCard.innerHTML = `
+        <p class="result-card-title"><i class="fa-solid fa-check-circle" style="color:var(--success)"></i> Kayıt Başarılı</p>
+        ${warnHtml}
+        <div class="result-urun-adi">${esc(k.urun_adi || '—')}</div>
+        <div class="result-grid">
+            <div class="result-field"><span class="label">Gtin/Barkod</span><span class="val">${esc(k.barkod || '—')}</span></div>
+            <div class="result-field"><span class="label">Koli Numarası</span><span class="val">${esc(k.koli_no || '—')}</span></div>
+            <div class="result-field"><span class="label">Seri Numarası</span><span class="val">${esc(k.seri_no || '—')}</span></div>
+            <div class="result-field"><span class="label">Parti Numarası</span><span class="val">${esc(k.parti_no || '—')}</span></div>
+            <div class="result-field"><span class="label">SKT</span><span class="val">${esc(k.skt || '—')}</span></div>
+            <div class="result-field"><span class="label">Kayıt Zamanı</span><span class="val">${esc(k.tarih || '—')}</span></div>
+        </div>`;
+}
+
+function showErrorCard(msg) {
+    resultCard.className = 'result-card error-card';
+    resultCard.innerHTML = `
+        <p class="result-card-title"><i class="fa-solid fa-circle-xmark" style="color:var(--danger)"></i> Hata</p>
+        <div class="error-msg"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(msg)}</div>`;
+}
+
+function reindexRecentRows() {
+    if (!recentTbody) return;
+    const rows = recentTbody.querySelectorAll('tr[data-id]');
+    const total = parseInt(cntToplam.textContent || '0');
+    let currentNo = total;
+    rows.forEach(tr => {
+        const badge = tr.querySelector('.badge-sira');
+        if (badge) {
+            badge.textContent = currentNo;
+        }
+        // 1 az daha açık, 2 koyu, 3 açık, 4 koyu...
+        const isLight = (currentNo % 2 !== 0);
+        tr.classList.remove('row-light', 'row-dark');
+        tr.classList.add(isLight ? 'row-light' : 'row-dark');
+        currentNo--;
+    });
+}
+
+function prependRow(k, tekrar) {
+    satirSayisi++;
+    cntToplam.textContent = satirSayisi;
+    const emptyRow = recentTbody.querySelector('td[colspan]');
+    if (emptyRow) emptyRow.closest('tr').remove();
+
+    const isLight = (satirSayisi % 2 !== 0);
+    const tr = document.createElement('tr');
+    tr.className = `${tekrar ? 'warn-row ' : ''}${isLight ? 'row-light' : 'row-dark'}`;
+    tr.dataset.id = k.id;
+    tr.innerHTML = `
+        <td style="text-align:center; white-space:nowrap;">
+            <div style="display:inline-flex; align-items:center; gap:6px;">
+                <span class="badge-sira">${satirSayisi}</span>
+                <button class="btn-geri-al" onclick="geriAl(${k.id}, this)" title="Kaydı Geri Al / Sil" style="padding:3px 7px; background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.4); color:#ef4444;"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+        </td>
+        <td style="max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:monospace; font-size:0.75rem; color:#38bdf8;" title="${esc(k.ham_karekod || '')}">${esc(k.ham_karekod || k.barkod || '-')}</td>
+        <td style="max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(k.urun_adi)}">${esc(k.urun_adi || '-')}</td>
+        <td>${esc(k.koli_no || '-')}</td>
+        <td>${esc(k.seri_no || '-')}</td>
+        <td style="font-size:.75rem; color:var(--text-muted);">${(k.tarih || '').split(' ')[1] || ''}</td>`;
+    recentTbody.prepend(tr);
+    reindexRecentRows();
+    while (recentTbody.children.length > 200) {
+        recentTbody.lastElementChild.remove();
+    }
+}
+
+window._recentlyDeletedIds = window._recentlyDeletedIds || new Set();
+window._recentlyDeletedQRs = window._recentlyDeletedQRs || new Set();
+
+async function geriAl(id, btn) {
+    if (window._isRevertingRecord) return;
+    try {
+        if (!confirm('Bu kaydı geri almak istediğinize emin misiniz?')) return;
+        window._isRevertingRecord = true;
+
+        // ⚡ OPTIMISTIC UI: 0 ms içinde satırı ve son okutulan kartını ekrandan kaldır
+        const strId = String(id);
+        window._recentlyDeletedIds.add(strId);
+
+        const tr = btn ? btn.closest('tr') : document.querySelector(`tr[data-id="${strId}"]`);
+        let delQr = "";
+        if (tr) {
+            const qrCell = tr.children[1];
+            if (qrCell) delQr = qrCell.getAttribute('title') || qrCell.textContent.trim();
+            tr.remove();
+        }
+        if (delQr) window._recentlyDeletedQRs.add(delQr);
+
+        if (!recentTbody.children.length) {
+            recentTbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem;">Henüz kayıt yok</td></tr>';
+        }
+        const cnt = parseInt(cntToplam.textContent || '0');
+        const newTotal = Math.max(0, cnt - 1);
+        cntToplam.textContent = newTotal;
+        satirSayisi = newTotal;
+        reindexRecentRows();
+
+        // ⚡ Ekranda silinmiş ürünün görünmesini önlemek için kartı hemen temizle
+        if (resultCard) {
+            resultCard.className = 'result-card';
+            resultCard.innerHTML = `<p class="result-card-title"><i class="fa-solid fa-trash-can" style="color:#ef4444;"></i> Kayıt Geri Alındı / Silindi</p>
+                <div style="flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.9rem;gap:.5rem;">
+                <i class="fa-regular fa-circle-dot"></i> Ürün listeden kaldırıldı. Yeni barkod okutabilirsiniz.</div>`;
+        }
+
+        const res = await (window.apiFetch || fetch)(`/api/cikis/sil/${id}`, {
+            method: 'DELETE',
+            keepalive: true,
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        const data = await res.json();
+        if (!data || !data.success) {
+            window._recentlyDeletedIds.delete(strId);
+            if (delQr) window._recentlyDeletedQRs.delete(delQr);
+            alert('İşlem başarısız: ' + (data ? data.error : 'Bilinmeyen hata'));
+            loadRecent();
+        }
+    } catch (e) {
+        if (window._isInternalNavigation || (e && (e.name === 'AbortError' || e.message === 'Failed to fetch'))) {
+            // Sayfa geçişi sırasında tarayıcının isteği sonlandırmasından kaynaklı yapay hata; alert gösterme
+            return;
+        }
+        window._recentlyDeletedIds.delete(String(id));
+        alert('Geri alma hatası: ' + e.message);
+        loadRecent();
+    } finally {
+        window._isRevertingRecord = false;
+    }
+}
+
+let _lastLoadedRecentHash = "";
+let _recentPollingTimer = null;
+
+async function loadRecent(isPolling = false) {
+    try {
+        const res  = await (window.apiFetch || fetch)('/api/cikis/listesi?limit=200', {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        const data = await res.json();
+        if (!data.success) {
+            if (res.status === 401 || res.status === 403 || data.status === 'revoked' || data.unauthorized) {
+                window.location.replace('/login?error=oturum_sonlandi');
+            }
+            return;
+        }
+
+        const rawItems = Array.isArray(data.kayitlar) ? data.kayitlar : (Array.isArray(data.items) ? data.items : []);
+
+        // Sunucunun zaten veritabanından düşürdüğü silinmiş kayıtları Set'ten temizle (çift düşmeyi engeller)
+        const rawIdSet = new Set(rawItems.map(r => String(r.id)));
+        const rawHkSet = new Set(rawItems.map(r => String(r.ham_karekod || '')));
+        for (const delId of window._recentlyDeletedIds) {
+            if (!rawIdSet.has(delId)) {
+                window._recentlyDeletedIds.delete(delId);
+            }
+        }
+        for (const delQr of window._recentlyDeletedQRs) {
+            if (!rawHkSet.has(delQr)) {
+                window._recentlyDeletedQRs.delete(delQr);
+            }
+        }
+
+        const items = rawItems.filter(r => 
+            !window._recentlyDeletedIds.has(String(r.id)) &&
+            !(r.ham_karekod && window._recentlyDeletedQRs.has(String(r.ham_karekod)))
+        );
+        const stillPendingDeleteCount = rawItems.length - items.length;
+        const serverTotal = (data.toplam !== undefined && data.toplam !== null) ? data.toplam : rawItems.length;
+        const totalCount = Math.max(0, serverTotal - stillPendingDeleteCount);
+        const currentHash = `${totalCount}_${(items && items[0] ? items[0].id : 0)}_${items.length}`;
+        if (isPolling && currentHash === _lastLoadedRecentHash) {
+            return;
+        }
+
+        const prevCount = parseInt(cntToplam.textContent) || 0;
+        const isNewItemAdded = isPolling && _lastLoadedRecentHash && (totalCount > prevCount);
+        _lastLoadedRecentHash = currentHash;
+
+        cntToplam.textContent = totalCount;
+        satirSayisi = totalCount;
+        if (!items || !items.length) {
+            recentTbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem;">Henüz kayıt yok</td></tr>';
+            return;
+        }
+        recentTbody.innerHTML = '';
+        let no = totalCount;
+        items.forEach((k, idx) => {
+            const tr = document.createElement('tr');
+            if (k.tekrar_uyari) tr.classList.add('warn-row');
+            const isLight = (no % 2 !== 0);
+            tr.classList.add(isLight ? 'row-light' : 'row-dark');
+            if (isNewItemAdded && idx === 0) {
+                tr.style.backgroundColor = 'rgba(34, 197, 94, 0.25)';
+                tr.style.transition = 'background-color 2s ease';
+                setTimeout(() => { tr.style.backgroundColor = ''; }, 2200);
+            }
+            tr.dataset.id = k.id;
+            tr.innerHTML = `
+                <td style="text-align:center; white-space:nowrap;">
+                    <div style="display:inline-flex; align-items:center; gap:6px;">
+                        <span class="badge-sira">${no--}</span>
+                        <button class="btn-geri-al" onclick="geriAl(${k.id}, this)" title="Kaydı Geri Al / Sil" style="padding:3px 7px; background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.4); color:#ef4444;"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </td>
+                <td style="max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:monospace; font-size:0.75rem; color:#38bdf8;" title="${esc(k.ham_karekod || '')}">${esc(k.ham_karekod || k.barkod || '-')}</td>
+                <td style="max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(k.urun_adi)}">${esc(k.urun_adi || '-')}</td>
+                <td>${esc(k.koli_no || '-')}</td>
+                <td>${esc(k.seri_no || '-')}</td>
+                <td style="font-size:.75rem; color:var(--text-muted);">${(k.tarih || '').split(' ')[1] || ''}</td>`;
+            recentTbody.appendChild(tr);
+        });
+
+        // 📱 Mobilden personel okuttuğunda son okutulan kartını canlı güncelle!
+        if (isNewItemAdded && data.kayitlar[0]) {
+            const latest = data.kayitlar[0];
+            const rCard = document.getElementById('result-card');
+            if (rCard) {
+                rCard.className = 'result-card success';
+                rCard.innerHTML = `
+                    <p class="result-card-title"><i class="fa-solid fa-mobile-screen-button" style="color:#38bdf8;"></i> Mobilden Yeni Okutuldu</p>
+                    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:4px;">
+                        <div style="font-weight:700; color:#fff; font-size:1.05rem;">${esc(latest.urun_adi || 'Ürün')}</div>
+                        <div style="font-size:0.8rem; color:#cbd5e1;">
+                            <span>Koli: ${esc(latest.koli_no || '—')}</span> | <span>Seri: ${esc(latest.seri_no || '—')}</span> | <span>Saat: ${(latest.tarih || '').split(' ')[1] || ''}</span>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+    } catch (_) {}
+}
+
+function startLiveRecentPolling() {
+    if (_recentPollingTimer) clearInterval(_recentPollingTimer);
+    _recentPollingTimer = setInterval(() => {
+        if (!document.hidden) {
+            loadRecent(true);
+        }
+    }, 2000);
+}
+
+document.getElementById('btn-temizle-son').addEventListener('click', async () => {
+    if (!confirm('Tüm çıkış kayıtları silinecek. Emin misiniz?')) return;
+    const res  = await (window.apiFetch || fetch)('/api/cikis/temizle', {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    });
+    const data = await res.json();
+    if (data.success) {
+        recentTbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem;">Henüz kayıt yok</td></tr>';
+        cntToplam.textContent = '0';
+        resultCard.className = 'result-card';
+        resultCard.innerHTML = `<p class="result-card-title">Son Okutlanan Ürün</p>
+            <div style="flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.9rem;gap:.5rem;">
+            <i class="fa-regular fa-circle-dot"></i> Henüz barkod okutulmadı</div>`;
+    }
+});
+
+function esc(str) {
+    if (str === null || str === undefined) return '';
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+window.esc = esc;
+
+/* ══════════════════════════════════════════════════════════════
+   KAMERA İLE SERİ OKUTMA (CONTINUOUS SCANNER) MOTORU
+   ══════════════════════════════════════════════════════════════ */
+let html5QrScanner = null;
+let isCameraActive = false;
+let availableCameras = [];
+let currentCameraIndex = 0;
+let lastScannedBarcode = null;
+let lastScannedTime = 0;
+let isScanProcessing = false;
+let isTorchOn = false;
+
+// Audio Context ile anında ve gecikmesiz bip sesi (Harici mp3 gerektirmez)
+let audioCtx = null;
+function playBeep(success = true) {
+    try {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (success) {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1400, audioCtx.currentTime); // Parlak hızlı bip
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + 0.12);
+        } else {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(320, audioCtx.currentTime); // Hata uyarısı
+            gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + 0.25);
+        }
+    } catch (_) {}
+}
+
+let isCameraTransitioning = false;
+
+async function toggleCameraScanner() {
+    if (isCameraTransitioning) return;
+    isCameraTransitioning = true;
+    try {
+        if (isCameraActive) {
+            await stopCameraScanner();
+        } else {
+            await startCameraScanner();
+        }
+    } finally {
+        isCameraTransitioning = false;
+    }
+}
+
+let scanUnlockTimer = null;
+
+async function applyContinuousFocus() {
+    try {
+        const video = document.querySelector('#camera-reader video');
+        if (video && video.srcObject) {
+            const track = video.srcObject.getVideoTracks()[0];
+            if (track && track.getCapabilities) {
+                const caps = track.getCapabilities();
+                if (caps.focusMode && caps.focusMode.includes('continuous')) {
+                    await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+                }
+            }
+        }
+    } catch (_) {}
+}
+
+async function startCameraScanner() {
+    if (typeof Html5Qrcode === 'undefined') {
+        alert('Kamera okuyucu kütüphanesi yüklenemedi. Lütfen sayfayı yenileyin.');
+        return;
+    }
+
+    // 1. Güvenli Bağlantı (HTTPS) Kontrolü: Mobil tarayıcılar HTTP üzerinden kamerayı engeller
+    if (!window.isSecureContext && location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        alert('⚠️ Kamera Güvenlik Uyarısı:\n\nTarayıcı güvenlik kuralları gereği mobil cihazlarda kamera SADECE güvenli HTTPS bağlantısında çalışır.\n\nLütfen Cloudflare Tünel adresiniz (https://...) üzerinden bağlanınız.');
+        return;
+    }
+
+    const container = document.getElementById('camera-scanner-container');
+    const toggleBtn = document.getElementById('btn-toggle-camera');
+    const switchBtn = document.getElementById('btn-switch-camera');
+    const statusText = document.getElementById('camera-status-text');
+
+    container.style.display = 'block';
+    toggleBtn.classList.add('active');
+    toggleBtn.innerHTML = '<i class="fa-solid fa-stop"></i> <span>Kamerayı Durdur</span>';
+    statusText.textContent = 'Kamera başlatılıyor...';
+
+    // Geçiş hatası ("Cannot transition to a new state") almamak için eski örneği temizle ve sıfırla
+    if (html5QrScanner) {
+        try {
+            if (html5QrScanner.isScanning) {
+                await html5QrScanner.stop();
+            }
+        } catch (_) {}
+        try {
+            await html5QrScanner.clear();
+        } catch (_) {}
+        html5QrScanner = null;
+    }
+
+    html5QrScanner = new Html5Qrcode("camera-reader");
+
+    const qrConfig = {
+        fps: 20,
+        qrbox: function(viewfinderWidth, viewfinderHeight) {
+            const edge = Math.min(viewfinderWidth, viewfinderHeight) * 0.80;
+            return { width: Math.floor(edge), height: Math.floor(edge) };
+        },
+        aspectRatio: 1.0
+    };
+
+    try {
+        // Doğrudan arka kamera (facingMode: "environment")
+        await html5QrScanner.start(
+            { facingMode: "environment" },
+            qrConfig,
+            onCameraBarcodeScanned,
+            () => {}
+        );
+
+        isCameraActive = true;
+        statusText.textContent = 'Canlı - Barkod Gösterin (Seri Okuma Aktif)';
+        setTimeout(applyContinuousFocus, 400);
+        checkTorchCapability();
+
+        // Diğer kameraları arka planda sorgula (Kamera Değiştir butonu için)
+        Html5Qrcode.getCameras().then(cams => {
+            if (cams && cams.length > 0) {
+                availableCameras = cams;
+                if (cams.length > 1) {
+                    switchBtn.style.display = 'inline-flex';
+                }
+            }
+        }).catch(() => {});
+
+    } catch (err) {
+        console.warn('Arka kamera facingMode ile açılamadı, cihaz listesi taranıyor:', err);
+        try {
+            // İlk deneme başarısız olduysa taze bir Html5Qrcode örneği ile dene
+            try { await html5QrScanner.stop(); } catch (_) {}
+            try { await html5QrScanner.clear(); } catch (_) {}
+            html5QrScanner = new Html5Qrcode("camera-reader");
+
+            const cams = await Html5Qrcode.getCameras();
+            if (cams && cams.length > 0) {
+                availableCameras = cams;
+                const backCam = cams.find(c => /back|arka|rear|environment/i.test(c.label)) || cams[0];
+                currentCameraIndex = cams.indexOf(backCam);
+                if (cams.length > 1) switchBtn.style.display = 'inline-flex';
+
+                await html5QrScanner.start(
+                    backCam.id,
+                    qrConfig,
+                    onCameraBarcodeScanned,
+                    () => {}
+                );
+
+                isCameraActive = true;
+                statusText.textContent = 'Canlı - Barkod Gösterin (Seri Okuma Aktif)';
+                setTimeout(applyContinuousFocus, 400);
+                checkTorchCapability();
+                return;
+            }
+        } catch (err2) {
+            console.error('Kamera alternatifi de açılamadı:', err2);
+        }
+
+        statusText.textContent = 'Kamera erişim hatası!';
+        let userMsg = 'Kamera açılamadı.';
+        const errStr = String(err.name || err.message || err);
+        if (errStr.includes('NotAllowedError') || errStr.includes('PermissionDenied') || errStr.includes('Permission')) {
+            userMsg = '⚠️ KAMERA İZNİ GEREKLİ!\n\nTarayıcınızın kamera izni kapalı.\nÇözüm: Adres çubuğundaki kilit (🔒) simgesine dokunun ve Kamera İznini "İzin Ver" olarak değiştirip sayfayı yenileyin.';
+        } else if (errStr.includes('NotFoundError') || errStr.includes('DevicesNotFoundError')) {
+            userMsg = '⚠️ Cihazınızda kullanılabilir kamera algılanamadı.';
+        } else if (errStr.includes('NotReadableError') || errStr.includes('TrackStartError')) {
+            userMsg = '⚠️ Kamera başka bir sekme veya uygulama tarafından kullanılıyor.';
+        } else {
+            userMsg = '⚠️ Kamera başlatılamadı: ' + (err.message || err);
+        }
+        alert(userMsg);
+        await stopCameraScanner();
+    }
+}
+
+async function stopCameraScanner() {
+    const container = document.getElementById('camera-scanner-container');
+    const toggleBtn = document.getElementById('btn-toggle-camera');
+    const switchBtn = document.getElementById('btn-switch-camera');
+    const torchBtn  = document.getElementById('btn-toggle-torch');
+
+    if (html5QrScanner) {
+        try {
+            if (html5QrScanner.isScanning) {
+                await html5QrScanner.stop();
+            }
+        } catch (_) {}
+        try {
+            await html5QrScanner.clear();
+        } catch (_) {}
+        html5QrScanner = null;
+    }
+    isCameraActive = false;
+    container.style.display = 'none';
+    toggleBtn.classList.remove('active');
+    toggleBtn.innerHTML = '<i class="fa-solid fa-camera"></i> <span>📷 Kamerayı Aç (Seri Okut)</span>';
+    switchBtn.style.display = 'none';
+    torchBtn.style.display = 'none';
+    isTorchOn = false;
+}
+
+async function switchCamera() {
+    if (!availableCameras || availableCameras.length < 2 || !isCameraActive) return;
+    currentCameraIndex = (currentCameraIndex + 1) % availableCameras.length;
+    const nextCamId = availableCameras[currentCameraIndex].id;
+
+    const statusText = document.getElementById('camera-status-text');
+    statusText.textContent = 'Kamera değiştiriliyor...';
+
+    try {
+        await html5QrScanner.stop();
+        const qrConfig = {
+            fps: 15,
+            qrbox: function(viewfinderWidth, viewfinderHeight) {
+                const edge = Math.min(viewfinderWidth, viewfinderHeight) * 0.80;
+                return { width: Math.floor(edge), height: Math.floor(edge) };
+            },
+            aspectRatio: 1.0
+        };
+        await html5QrScanner.start(nextCamId, qrConfig, onCameraBarcodeScanned, () => {});
+        statusText.textContent = 'Canlı - Kamera: ' + (currentCameraIndex + 1);
+        checkTorchCapability();
+    } catch (err) {
+        console.error('Kamera değiştirilemedi:', err);
+    }
+}
+
+function checkTorchCapability() {
+    const torchBtn = document.getElementById('btn-toggle-torch');
+    if (torchBtn) {
+        torchBtn.style.display = 'inline-flex';
+        torchBtn.style.color = 'inherit';
+        torchBtn.style.borderColor = '';
+        torchBtn.style.background = '';
+    }
+    const inlineBtn = document.getElementById('btn-toggle-torch-inline');
+    if (inlineBtn) {
+        inlineBtn.style.background = 'rgba(245, 158, 11, 0.15)';
+        inlineBtn.style.color = '#fbbf24';
+    }
+}
+
+async function toggleTorch() {
+    const torchBtn = document.getElementById('btn-toggle-torch');
+    const inlineBtn = document.getElementById('btn-toggle-torch-inline');
+    const nextState = !isTorchOn;
+    let applied = false;
+
+    try {
+        const videoEl = document.querySelector('#camera-reader video');
+        const track = (videoEl && videoEl.srcObject && videoEl.srcObject.getVideoTracks)
+            ? videoEl.srcObject.getVideoTracks()[0]
+            : null;
+
+        if (track && track.applyConstraints) {
+            try {
+                await track.applyConstraints({ advanced: [{ torch: nextState }] });
+                applied = true;
+            } catch (_) {
+                try {
+                    await track.applyConstraints({ torch: nextState });
+                    applied = true;
+                } catch (_2) {}
+            }
+        }
+
+        if (!applied && html5QrScanner && typeof html5QrScanner.applyVideoConstraints === 'function') {
+            try {
+                await html5QrScanner.applyVideoConstraints({ advanced: [{ torch: nextState }] });
+                applied = true;
+            } catch (_) {}
+        }
+    } catch (_) {}
+
+    if (applied) {
+        isTorchOn = nextState;
+        if (torchBtn) {
+            torchBtn.style.color = isTorchOn ? '#f59e0b' : 'inherit';
+            torchBtn.style.borderColor = isTorchOn ? '#f59e0b' : '';
+            torchBtn.style.background = isTorchOn ? 'rgba(245, 158, 11, 0.18)' : '';
+        }
+        if (inlineBtn) {
+            inlineBtn.style.background = isTorchOn ? '#f59e0b' : 'rgba(245, 158, 11, 0.15)';
+            inlineBtn.style.color = isTorchOn ? '#0f172a' : '#fbbf24';
+        }
+    } else {
+        const statusText = document.getElementById('camera-status-text');
+        if (statusText) {
+            statusText.textContent = '⚠️ Bu kamera lensi flaşı desteklemiyor (Arka kamerayı seçin)';
+        }
+    }
+}
+
+/* 
+ * Kesintisiz, Durmadan ("Tak Tak") Barkod Okutma Geri Çağrısı 
+ * - Kamera ASLA kapanmaz (kullanıcı kapat butonuna basmadıkça sürekli çalışır)
+ * - Aynı kod için 2 saniye bekleme süresi (2 sn aralıkla tekrar okutulabilir)
+ * - Farklı kod için 0 ms (anında kesintisiz okuma)
+ */
+function onCameraBarcodeScanned(decodedText) {
+    if (!decodedText) return;
+
+    const cleanText = decodedText.trim();
+    if (!cleanText) return;
+
+    const now = Date.now();
+
+    // 1) Aynı barkod ise: 2 saniye (2000 ms) aralıkla tekrar okutulsun
+    // 2) Farklı barkod ise: Anında (gecikmesiz) okutulsun
+    if (cleanText === lastScannedBarcode && (now - lastScannedTime) < 2000) {
+        return;
+    }
+
+    if (isScanProcessing) {
+        return;
+    }
+
+    lastScannedBarcode = cleanText;
+    lastScannedTime = now;
+    isScanProcessing = true;
+
+    // Güvenlik: 1.5 saniye sonra okuma kilidini mutlaka serbest bırak (kamera asla takılmaz)
+    if (scanUnlockTimer) clearTimeout(scanUnlockTimer);
+    scanUnlockTimer = setTimeout(() => {
+        isScanProcessing = false;
+    }, 1500);
+
+    // Başarılı yakalama geri bildirimi (Ses + UI Lazer Parlama)
+    playBeep(true);
+
+    const laser = document.querySelector('.camera-laser-line');
+    if (laser) {
+        laser.style.background = 'linear-gradient(90deg, transparent, #10b981, #34d399, #10b981, transparent)';
+        laser.style.boxShadow = '0 0 16px #10b981';
+        setTimeout(() => {
+            laser.style.background = 'linear-gradient(90deg, transparent, #ef4444, #f87171, #ef4444, transparent)';
+            laser.style.boxShadow = '0 0 12px #ef4444';
+        }, 400);
+    }
+
+    // Kamera durum yazısını anlık yeşil yakalanan bilgi ile güncelle
+    const statusText = document.getElementById('camera-status-text');
+    if (statusText) {
+        statusText.innerHTML = '<span style="color:#10b981; font-weight:800;">⚡ Okundu: ' + esc(cleanText.substring(0, 16)) + '...</span>';
+        setTimeout(() => {
+            if (isCameraActive && statusText) {
+                statusText.textContent = 'Canlı - Barkod Gösterin (Kamera Açık)';
+            }
+        }, 1200);
+    }
+
+    // Input alanına da yazarak kaydet
+    barkodInput.value = cleanText;
+
+    // KAMERA ASLA KAPANMAZ: İstek arkada yapılır, kamera canlı akmaya devam eder
+    okutBarkod(cleanText)
+        .catch(err => {
+            console.error("Kamera okutma hatası:", err);
+        })
+        .finally(() => {
+            setTimeout(() => {
+                isScanProcessing = false;
+            }, 200);
+        });
+}
+    </script>
+
+    <!-- SÜRÜM & GÜNCELLEME MODALI -->
+    <div id="versionModal" class="modal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px);">
+        <div style="background:#1e293b; color:#fff; max-width:450px; margin:10% auto; padding:24px; border-radius:16px; border:1px solid rgba(255,255,255,0.1); box-shadow:0 20px 25px -5px rgba(0,0,0,0.5);">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:12px; margin-bottom:16px;">
+                <h3 style="margin:0; font-size:1.15rem; color:#38bdf8; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-circle-info"></i> Uygulama Sürüm Bilgisi
+                </h3>
+                <span onclick="closeVersionModal()" style="cursor:pointer; font-size:1.4rem; color:#94a3b8;">&times;</span>
+            </div>
+            <div style="font-size:0.95rem; line-height:1.8;">
+                <p style="margin:6px 0;"><strong>📦 Sürüm Kodu:</strong> <span id="modalCommitHash" style="color:#38bdf8; font-family:monospace; font-weight:bold;">{{ current_app_commit }}</span></p>
+                <p style="margin:6px 0;"><strong>📅 Son Güncelleme:</strong> <span id="modalCommitDate" style="color:#f1f5f9;">{{ current_app_date }}</span></p>
+                <p style="margin:6px 0;"><strong>📝 Son Değişiklik Notu:</strong></p>
+                <div id="modalCommitMsg" style="background:#0f172a; padding:10px 14px; border-radius:8px; font-size:0.85rem; color:#cbd5e1; border:1px solid rgba(255,255,255,0.05); margin-top:4px;">{{ current_app_msg }}</div>
+                <div style="margin-top:16px; background:rgba(34, 197, 94, 0.15); border:1px solid rgba(34, 197, 94, 0.3); color:#4ade80; padding:8px 12px; border-radius:8px; text-align:center; font-size:0.85rem; font-weight:600;">
+                    🟢 GitHub Sunucusu ile Eşitlendi & Güncel
+                </div>
+            </div>
+            <div style="margin-top:16px; text-align:right;">
+                <button onclick="closeVersionModal()" style="background:#3b82f6; color:#fff; border:none; padding:8px 18px; border-radius:8px; font-weight:600; cursor:pointer;">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📱 MOBİL SAYIM & 1 GÜNLÜK HIZLI QR GİRİŞ MODALI -->
+    <div id="mobileQrModal" class="modal" style="display:none; position:fixed; z-index:99999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.75); backdrop-filter:blur(6px); align-items:center; justify-content:center;">
+        <div class="mobile-modal-content" style="max-width:480px; width:92%; margin:4% auto; padding:26px; border-radius:20px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.7); position:relative; text-align:center;">
+            <span onclick="closeMobileQrModal()" style="position:absolute; right:20px; top:18px; cursor:pointer; font-size:1.6rem; color:#94a3b8; transition:color 0.2s;" title="Kapat">&times;</span>
+            
+            <div style="display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; border-radius:14px; background:rgba(99, 102, 241, 0.2); border:1px solid rgba(99, 102, 241, 0.4); color:#818cf8; font-size:1.6rem; margin-bottom:12px;">
+                <i class="fa-solid fa-qrcode"></i>
+            </div>
+
+            <h3 style="font-family:var(--font-outfit); font-size:1.3rem; font-weight:800; color:#fff; margin-bottom:4px;">
+                Mobil Depo Sayımı - Hızlı QR Giriş
+            </h3>
+            <p style="font-size:0.85rem; color:#94a3b8; margin-bottom:14px;">
+                Personelinize şifre vermeden, telefon kamerasından bu karekodu okutarak sayım oturumu açtırabilirsiniz.
+            </p>
+
+            <!-- Oturum Süresi Seçici -->
+            <div style="margin-bottom:12px; text-align:left;">
+                <label style="font-size:0.75rem; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.04em; display:block; margin-bottom:6px;">
+                    <i class="fa-solid fa-clock"></i> Oturum Süresi:
+                </label>
+                <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:6px;">
+                    <button type="button" class="qr-duration-btn" data-hours="1" onclick="selectQrDuration(1)">1 Saat</button>
+                    <button type="button" class="qr-duration-btn" data-hours="3" onclick="selectQrDuration(3)">3 Saat</button>
+                    <button type="button" class="qr-duration-btn active" data-hours="12" onclick="selectQrDuration(12)">12 Saat</button>
+                    <button type="button" class="qr-duration-btn" data-hours="24" onclick="selectQrDuration(24)">24 Saat</button>
+                    <button type="button" class="qr-duration-btn" data-hours="168" onclick="selectQrDuration(168)">1 Hafta</button>
+                </div>
+            </div>
+
+            <!-- QR Code Container -->
+            <div style="background:#fff; padding:16px; border-radius:16px; display:inline-block; margin-bottom:14px; box-shadow:0 10px 25px rgba(0,0,0,0.3); min-width:210px; min-height:210px;" id="qr-display-box">
+                <div id="qr-loading-spinner" style="padding:70px 0; color:#64748b;">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size:2.2rem; color:#4f46e5;"></i>
+                    <div style="font-size:0.82rem; margin-top:10px; font-weight:600;">Karekod Üretiliyor...</div>
+                </div>
+                <img id="qr-image" src="" alt="Giriş Karekodu" style="display:none; width:200px; height:200px; margin:0 auto;">
+            </div>
+
+            <div class="qr-info-box" style="border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px; font-size:0.82rem; margin-bottom:12px; text-align:left;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                    <span style="color:#94a3b8;">Yetkili Bayi:</span>
+                    <span id="qr-dealer-name" style="font-weight:700; color:#38bdf8;">Yükleniyor...</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                    <span style="color:#94a3b8;">Geçerlilik:</span>
+                    <span id="qr-duration-label" style="font-weight:700; color:#34d399;">12 Saat (Şifresiz Giriş)</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="color:#94a3b8;">Bitiş Zamanı:</span>
+                    <span id="qr-expires-at" style="font-family:monospace; color:#cbd5e1;">-</span>
+                </div>
+            </div>
+
+            <!-- 🛑 Personel Oturumu Sonlandırma / Yetki İptali -->
+            <div style="background:rgba(239, 68, 68, 0.1); border:1px solid rgba(239, 68, 68, 0.35); border-radius:12px; padding:12px; margin-bottom:14px; text-align:left;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                    <span style="font-weight:700; font-size:0.83rem; color:#fca5a5; display:flex; align-items:center; gap:6px;">
+                        <i class="fa-solid fa-user-xmark"></i> Personel Oturumu Yönetimi
+                    </span>
+                    <span style="font-size:0.72rem; background:rgba(239,68,68,0.25); color:#fca5a5; padding:2px 7px; border-radius:6px; font-weight:700;">
+                        Anında İptal
+                    </span>
+                </div>
+                <p style="font-size:0.77rem; color:#94a3b8; margin:0 0 9px; line-height:1.4;">
+                    Personelin işi bittiğinde bu butona basarak personelin telefonundaki oturumunu derhal sonlandırabilir ve bağlantısını kapatabilirsiniz.
+                </p>
+                <button type="button" onclick="terminateAllStaffSessions()" class="btn" style="width:100%; background:linear-gradient(135deg, #ef4444, #b91c1c); color:#fff; border:none; padding:8px 12px; border-radius:9px; font-size:0.8rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 3px 10px rgba(239,68,68,0.35);">
+                    <i class="fa-solid fa-power-off"></i> 🛑 Personel Oturumunu Kapat (Bağlantıyı Kes)
+                </button>
+            </div>
+
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline" onclick="copyMobileLoginLink()" style="font-size:0.82rem; padding:8px 14px; border-radius:10px; display:inline-flex; align-items:center; gap:6px;">
+                    <i class="fa-solid fa-copy"></i> Bağlantıyı Kopyala
+                </button>
+                <button type="button" class="btn btn-outline" onclick="loadMobileQrToken(selectedDurationHours)" style="font-size:0.82rem; padding:8px 14px; border-radius:10px; display:inline-flex; align-items:center; gap:6px;">
+                    <i class="fa-solid fa-arrows-rotate"></i> Yeni Karekod Oluştur
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .qr-duration-btn {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #94a3b8;
+            padding: 7px 4px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        .qr-duration-btn:hover {
+            background: rgba(51, 65, 85, 0.95);
+            color: #fff;
+            border-color: rgba(99, 102, 241, 0.6);
+        }
+        .qr-duration-btn.active {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: #ffffff;
+            border-color: #818cf8;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+            font-weight: 700;
+        }
+    </style>
+
+    <script>
+        let currentMobileLoginUrl = "";
+        let currentLocalLoginUrl = "";
+        let currentLanLoginUrl = "";
+        let selectedDurationHours = 12;
+
+        function selectQrDuration(hours) {
+            selectedDurationHours = hours;
+            document.querySelectorAll('.qr-duration-btn').forEach(btn => {
+                if (parseInt(btn.getAttribute('data-hours')) === hours) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            loadMobileQrToken(selectedDurationHours);
+        }
+
+        function openMobileQrModal() {
+            const modal = document.getElementById('mobileQrModal');
+            if (modal) modal.style.display = 'flex';
+            loadMobileQrToken(selectedDurationHours);
+        }
+
+        function closeMobileQrModal() {
+            const modal = document.getElementById('mobileQrModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        let currentActiveToken = '';
+        let currentActiveBayiKodu = '';
+
+        async function loadMobileQrToken(hours) {
+            const h = hours || selectedDurationHours || 12;
+            const spinner = document.getElementById('qr-loading-spinner');
+            const img = document.getElementById('qr-image');
+            const dealerEl = document.getElementById('qr-dealer-name');
+            const expEl = document.getElementById('qr-expires-at');
+            const durEl = document.getElementById('qr-duration-label');
+
+            if (spinner) {
+                spinner.style.display = 'block';
+                spinner.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="font-size:2.2rem; color:#4f46e5;"></i><div style="font-size:0.82rem; margin-top:10px; font-weight:600; color:#cbd5e1;">Yeni Karekod Üretiliyor...</div>';
+            }
+            if (img) img.style.display = 'none';
+
+            try {
+                const res = await fetch('/api/auth/generate_mobile_qr?duration_hours=' + h, { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    currentActiveToken = data.token || '';
+                    currentActiveBayiKodu = data.bayi_kodu || '';
+                    currentMobileLoginUrl = data.cloud_login_url || data.login_url;
+                    currentLocalLoginUrl = data.local_login_url || (window.location.origin + '/mobile_login?token=' + data.token);
+                    currentLanLoginUrl = data.lan_login_url || currentLocalLoginUrl;
+
+                    if (img && data.qr_data_url) {
+                        img.src = data.qr_data_url;
+                        img.style.display = 'block';
+                    }
+                    if (spinner) spinner.style.display = 'none';
+                    if (dealerEl) dealerEl.textContent = data.dealer_name || data.bayi_kodu;
+                    if (expEl) expEl.textContent = data.expires_at || '-';
+                    if (durEl) {
+                        const durText = h === 168 ? '1 Hafta (168 Saat)' : (h + ' Saat');
+                        durEl.textContent = durText + ' (Şifresiz Giriş)';
+                    }
+                } else {
+                    if (spinner) spinner.innerHTML = '<div style="color:#ef4444; padding:35px 0;"><i class="fa-solid fa-triangle-exclamation" style="font-size:2rem;"></i><br>' + (data.error || 'Karekod üretilemedi') + '</div>';
+                }
+            } catch (err) {
+                console.error("QR üretme hatası:", err);
+                if (spinner) spinner.innerHTML = '<div style="color:#ef4444; padding:50px 0;"><i class="fa-solid fa-triangle-exclamation" style="font-size:2rem;"></i><br>Sunucuya bağlanılamadı</div>';
+            }
+        }
+
+        function copyMobileLoginLink() {
+            // Canlı internet tünel adresini kesin olarak önceliklendir (Dışarıdan ve personelin telefonundan şifresiz giriş için)
+            let urlToCopy = currentMobileLoginUrl;
+            if (!urlToCopy || urlToCopy.includes('localhost') || urlToCopy.includes('127.0.0.1')) {
+                urlToCopy = currentLanLoginUrl || currentLocalLoginUrl;
+            }
+            if (!urlToCopy) {
+                alert("Henüz karekod bağlantısı üretilmedi.");
+                return;
+            }
+            navigator.clipboard.writeText(urlToCopy)
+                .then(() => alert("✅ Canlı Mobil Giriş Bağlantısı Kopyalandı!\n\n" + urlToCopy + "\n\nPersonelinize bu bağlantıyı gönderdiğinizde (WhatsApp vb.), herhangi bir şifre girmesine gerek kalmadan doğrudan mobil sayım ekranına giriş yapacaktır."))
+                .catch(() => prompt("Canlı Giriş Bağlantısı:", urlToCopy));
+        }
+
+        async function terminateAllStaffSessions() {
+            if (!confirm("Personelin telefonundaki açık oturumu sonlandırmak ve merkez sunucu bağlantısını derhal kesmek istiyor musunuz?")) return;
+            const btn = document.querySelector('button[onclick="terminateAllStaffSessions()"]');
+            const originalBtnHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Bağlantı Kesiliyor & Sunucu Doğrulanıyor...';
+            }
+            try {
+                const res = await fetch('/api/dealer/terminate_staff_sessions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    body: JSON.stringify({
+                        token: currentActiveToken || '',
+                        bayi_kodu: currentActiveBayiKodu || ''
+                    })
+                });
+                const rawText = await res.text();
+                let data = null;
+                try {
+                    data = JSON.parse(rawText);
+                } catch (parseErr) {
+                    if (res.status === 401 || res.status === 403 || rawText.includes('/login')) {
+                        alert("Oturum süreniz dolmuş olabilir. Lütfen sayfayı yenileyip tekrar deneyin.");
+                        return;
+                    }
+                    throw new Error("Sunucu geçersiz yanıt döndürdü (HTTP " + res.status + ").");
+                }
+                if (data && data.success) {
+                    alert("✓ " + (data.message || "Personel oturumu başarıyla kapatıldı. Şimdi yeni bir karekod hazırlanıyor."));
+                    currentActiveToken = '';
+                    currentMobileLoginUrl = '';
+                    currentLocalLoginUrl = '';
+                    currentLanLoginUrl = '';
+
+                    // 🔄 Personel oturumu kapatıldıktan sonra bekletmeden anında yepyeni bir QR kod oluştur ve göster!
+                    await loadMobileQrToken(selectedDurationHours);
+                } else {
+                    alert("❌ Bağlantı Kesilemedi: " + ((data && data.error) || "İşlem başarısız"));
+                }
+            } catch (err) {
+                alert("❌ Sunucuya ulaşılamadı: " + (err.message || err));
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalBtnHtml;
+                }
+            }
+        }
+
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('mobileQrModal');
+            if (e.target === modal) closeMobileQrModal();
+        });
+    </script>
+
+        <!-- MOBİL ALT MENÜ (DOCK NAV) -->
+    <nav class="global-mobile-nav">
+        <a href="/cikis" class="global-nav-item{{ ' active' if request.path == '/cikis' else '' }}">
+            <i class="fa-solid fa-box-open"></i>
+            <span>Çıkış Okut</span>
+        </a>
+        <a href="/stok-esitleme" class="global-nav-item{{ ' active' if request.path in ['/', '/stok-esitleme'] else '' }}">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Eşitleme</span>
+        </a>
+        <a href="/depo_stoklari" class="global-nav-item{{ ' active' if request.path in ['/depo_stoklari', '/depo-stoklari'] else '' }}">
+            <i class="fa-solid fa-warehouse"></i>
+            <span>Stoklar</span>
+        </a>
+        <a href="/depo_kabul" class="global-nav-item{{ ' active' if request.path == '/depo_kabul' else '' }}">
+            <i class="fa-solid fa-boxes-packing"></i>
+            <span>Kabul</span>
+        </a>
+        {% if not session.get('mobile_quick_login') %}
+        <a href="/cikis-islemleri" class="global-nav-item{{ ' active' if request.path in ['/cikis-islemleri', '/cikis_islemleri', '/kullaniciya-satis', '/bayiye-cikis'] else '' }}">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+            <span>Satış/İade</span>
+        </a>
+        {% endif %}
+    </nav>
+
+    <script src="/static/app.js?v=20261119_v470"></script>
+    <script src="/static/device_tracker.js?v=20261020_v391"></script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanıcıya Reçetesiz Satış & Tarla Yönetimi | ERP Kurumsal Kokpit</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .mode-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .mode-btn {
+            background: var(--bg-surface);
+            border: 2px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 120ms ease;
+        }
+        .mode-btn:hover {
+            border-color: var(--primary);
+        }
+        .mode-btn.active {
+            border-color: var(--success);
+            background: var(--success-light);
+        }
+        .mode-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .mode-status-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: var(--success);
+            color: #fff;
+        }
+        .step-heading {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .parcel-card {
+            background: var(--bg-surface-subtle);
+            border: 1.5px solid #10b981;
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sms-box {
+            background: rgba(37, 99, 235, 0.05);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ÜST İNCE BİLGİ ŞERİDİ -->
+    <div class="impersonation-bar" id="impersonationBar">
+        <div class="impersonation-info">
+            <span class="impersonation-badge">👑 YÖNETİCİ TEST MODU</span>
+            <span>Temsil Edilen Bayi: <strong>Antalya Tarım A.Ş.</strong> (GLN: 8680001234567)</span>
+        </div>
+        <div class="impersonation-actions">
+            <a href="index.html" class="btn btn-sm btn-ghost-white">Admin Paneline Dön</a>
+            <button class="btn btn-sm" style="background: rgba(0,0,0,0.3); color: #fff; border: 1px solid rgba(255,255,255,0.2);" onclick="exitImpersonation()">Temsilden Çık</button>
+        </div>
+    </div>
+
+    <!-- 2. ANA YERLEŞİM -->
+    <div class="app-container">
+        
+        <!-- YAN MENÜ (Masaüstü Uygulama ile Birebir Aynı İsimler) -->
+        <aside class="app-sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">QC</div>
+                <div class="brand-text">
+                    <h1>QR COMPARE</h1>
+                    <span>Akıllı Stok ERP v3.9</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-crown" style="color:#d97706;"></i>
+                    <span>👑 Yönetim Paneli</span>
+                </a>
+                <a href="cikis.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Barkod Okut & Çıkış</span>
+                </a>
+                <a href="stok_esitleme.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Stok & Eşitleme</span>
+                </a>
+                <a href="cikis_islemleri.html" class="sidebar-nav-item active">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Çıkış İşlemleri</span>
+                </a>
+                <a href="depo_stoklari.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Depomdaki Stoklar</span>
+                </a>
+                <a href="depo_kabul.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-boxes-packing"></i>
+                    <span>Bildirim Listesi</span>
+                </a>
+                <a href="istatistikler.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>İstatistikler & Raporlar</span>
+                </a>
+                <a href="ayarlar.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sync-status" onclick="triggerCentralSync()">
+                    <span class="sync-pulse" id="syncPulse"></span>
+                    <div>
+                        <div class="sync-title">Merkezi Sunucu: Çevrimiçi</div>
+                        <div class="sync-sub">Eşitlemek için tıklayın</div>
+                    </div>
+                </div>
+
+                <div class="user-card">
+                    <div class="user-info">
+                        <div class="user-avatar">AT</div>
+                        <div>
+                            <div class="user-name">Ahmet Yılmaz</div>
+                            <div class="user-role">Yetkili Bayi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- SAĞ ANA İÇERİK ALANI -->
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1 class="page-title">🌾 Kullanıcıya Reçetesiz Satış & Tarla Yönetimi</h1>
+                    <div class="breadcrumb">Çıkış İşlemleri / Nihai Üretici Perakende Satış Ekranı</div>
+                </div>
+
+                <div class="header-tools">
+                    <button class="btn btn-secondary btn-sm" onclick="resetCustomerForm()">
+                        <span>👤 Yeni Müşteri (Sıfırla)</span>
+                    </button>
+                    <a href="cikis_islemleri.html" class="btn btn-secondary btn-sm">
+                        <span>&larr; Çıkış İşlemleri</span>
+                    </a>
+                </div>
+            </header>
+
+            <div style="padding: 24px 28px; max-width: 1400px; width: 100%; margin: 0 auto;">
+                
+                <!-- SATIŞ MODLARI SEÇİCİ -->
+                <div class="mode-selector-grid">
+                    <div class="mode-btn active">
+                        <div class="mode-title">
+                            <span>Reçetesiz Satış</span>
+                            <span class="mode-status-badge">AKTİF</span>
+                        </div>
+                        <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 4px;">ÇKS ve Beyan Usulü Doğrudan Satış</span>
+                    </div>
+                    <div class="mode-btn" style="opacity: 0.65;" onclick="showToast('Reçeteli Satış demo modunda incelenebilir.', 'info')">
+                        <div class="mode-title">
+                            <span>Reçeteli Satış</span>
+                            <span style="font-size: 10px; color: var(--text-muted);">E-REÇETE</span>
+                        </div>
+                        <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 4px;">Bakanlık Reçete No ile Satış</span>
+                    </div>
+                    <div class="mode-btn" style="opacity: 0.65;" onclick="showToast('Taahhütlü Satış demo modunda incelenebilir.', 'info')">
+                        <div class="mode-title">
+                            <span>Taahhütlü Satış</span>
+                        </div>
+                        <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 4px;">Özel Kullanım Beyannamesi</span>
+                    </div>
+                    <div class="mode-btn" style="opacity: 0.65;" onclick="showToast('Kapsam Dışı Satış demo modunda incelenebilir.', 'info')">
+                        <div class="mode-title">
+                            <span>Kapsam Dışı Satış</span>
+                        </div>
+                        <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 4px;">Park, Bahçe & Belediyeler</span>
+                    </div>
+                </div>
+
+                <!-- 1. MÜŞTERİ (ÜRETİCİ) T.C. & SMS DOĞRULAMA KARTI -->
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="step-heading">
+                        <span class="step-num">1</span>
+                        <span>Müşteri (Üretici) T.C. Kimlik & SMS Doğrulama</span>
+                        <div style="margin-left: auto; display: flex; gap: 8px;">
+                            <button class="btn btn-secondary btn-sm" onclick="openFarmerDirectoryModal()">👥 Çiftçi Rehberi (24)</button>
+                            <button class="btn btn-secondary btn-sm" onclick="openNewFarmerModal()">+ Yeni Çiftçi Ekle</button>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 240px 1fr 200px 120px; gap: 14px; align-items: flex-end;">
+                        <div>
+                            <label style="display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Müşteri T.C. Kimlik / Vergi No *</label>
+                            <input type="text" id="custTc" value="34189012345" class="barcode-input" style="height: 40px; font-size: 13.5px;" onkeyup="handleTcLookup(this)">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Ad Soyad *</label>
+                            <input type="text" id="custName" value="Mehmet Özkan" class="barcode-input" style="height: 40px; font-size: 13.5px;">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Cep Telefonu *</label>
+                            <input type="text" id="custPhone" value="0500 000 00 01" class="barcode-input" style="height: 40px; font-size: 13.5px;">
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" style="height: 40px; width: 100%; font-size: 12.5px;" onclick="sendVerificationSms()">
+                                <span>📲 SMS Gönder</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SMS Kodu Girişi Satırı (Canlı Sistemdeki Birebir Fonksiyon) -->
+                    <div class="sms-box" id="smsVerificationBox">
+                        <div style="font-size: 12.5px; color: var(--text-main);">
+                            <span>Üreticinin telefonuna 5 haneli SMS kodu iletildi:</span>
+                        </div>
+                        <input type="text" id="smsCodeInput" value="48291" placeholder="SMS Kodu" style="width: 110px; height: 34px; padding: 0 10px; font-size: 14px; font-weight: 700; font-family: monospace; border: 1px solid var(--border-strong); border-radius: 4px; text-align: center;">
+                        <button class="btn btn-excel btn-sm" onclick="verifySmsCode()">
+                            <span>✅ Doğrula</span>
+                        </button>
+                        <span id="smsVerifiedBadge" style="font-size: 12px; color: var(--success); font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">
+                            ✓ T.C. Kimlik ve SMS Onaylandı (Bakanlık Kaydı Geçerli)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 2. ÇİFTÇİNİN BİTKİ VE TARLA SEÇİMİ (ÇKS OTOMATİK YÜKLENİR - ELLE SEÇİLMEZ!) -->
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="step-heading">
+                        <span class="step-num">2</span>
+                        <span>Çiftçinin Bitki ve Tarla Seçimi (Bakanlık ÇKS / TÜKAS Otomatik Kayıtları)</span>
+                        <div style="margin-left: auto;">
+                            <button class="btn btn-secondary btn-sm" onclick="refreshParcels()">🔄 Tarlaları Yenile</button>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+                        Müşterinin T.C. kimlik numarasına tanımlı resmi Bakanlık ÇKS / KOBUKS parselleri otomatik olarak aşağıya yüklenmiştir.
+                    </p>
+
+                    <!-- Otomatik ÇKS Tarla Kartı -->
+                    <div class="parcel-card" id="autoParcelCard">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+                                <strong style="font-size: 14px; color: var(--text-main);">Antalya / Serik / Yukarıkocayatak Mahallesi</strong>
+                                <span style="background: rgba(16, 185, 129, 0.15); color: #059669; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px;">✓ ÇKS Kayıtlı Tarla</span>
+                            </div>
+                            <div style="font-size: 12px; color: var(--text-muted);">
+                                Ada: <strong>142</strong> • Parsel: <strong>8</strong> • Alan: <strong>45 Dönüm</strong> • Kayıtlı Bitkisel Ürün: <strong style="color: var(--primary);">Buğday (Ekmeklik) [BKST Kod: 101]</strong>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="font-size: 12px; font-weight: 700; color: var(--success);">Otomatik Eşleşti</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. HEDEF ZARARLI & BAKANLIK YÖNETMELİK AYARLARI -->
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="step-heading">
+                        <span class="step-num">3</span>
+                        <span>Hedef Zararlı & Bakanlık Yönetmelik Eşleşmesi (Otomatik Reçetesiz Satış)</span>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+                        <div>
+                            <label style="display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Bitkisel Ürün (Bakanlık Kodu):</label>
+                            <input type="text" readonly value="Buğday (Ekmeklik) - KOD: 101" class="barcode-input" style="height: 38px; font-size: 12.5px; background: var(--bg-surface-subtle);">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Zararlı Organizma / Yabancı Ot:</label>
+                            <select class="barcode-input" style="height: 38px; font-size: 12.5px;">
+                                <option>Geniş Yapraklı Yabancı Otlar (Sinapis arvensis vb.)</option>
+                                <option>Süne ve Kımıl Zararlısı</option>
+                                <option>Külleme ve Pas Hastalıkları</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Ruhsatlı BKU İlacı & Dozaj:</label>
+                            <input type="text" readonly value="KORFOSAT 48 SL (300 cc/da)" class="barcode-input" style="height: 38px; font-size: 12.5px; background: var(--bg-surface-subtle); color: var(--primary); font-weight: 700;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. ÇIKIŞ YAPILACAK İLAÇLAR VE KAREKODLAR -->
+                <div class="card" style="margin-bottom: 24px;">
+                    <div class="step-heading">
+                        <span class="step-num">4</span>
+                        <span>Satılacak İlaçlar & Karekodlar</span>
+                        <div style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
+                            <label style="font-size: 12px; color: var(--text-muted);">İrsaliye / Fatura No:</label>
+                            <input type="text" id="fatNo" value="FAT-2026-00481" style="height: 32px; width: 140px; padding: 0 8px; font-size: 12px; border: 1px solid var(--border-strong); border-radius: 4px;">
+                            <button class="btn btn-secondary btn-sm" onclick="genRandFat()">Rastgele No Üret</button>
+                        </div>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Karekod Seri No</th>
+                                <th>Ürün Adı</th>
+                                <th>GTIN / Barkod</th>
+                                <th>Koli No</th>
+                                <th>Bakanlık Durumu</th>
+                                <th style="text-align: right;">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="satisTbody">
+                            <tr>
+                                <td style="font-weight: 700;">1</td>
+                                <td style="font-family: monospace; font-weight: 700; color: var(--primary);">21SN774829104</td>
+                                <td><strong>KORFOSAT 48 SL 5LT</strong> (Hektaş)</td>
+                                <td style="font-family: monospace;">08693814003538</td>
+                                <td>KOLI-04</td>
+                                <td><span style="color: var(--success); font-weight: 600;">✓ Ruhsatlı Dozaj Eşleşti</span></td>
+                                <td style="text-align: right;"><button class="btn-row-del" onclick="this.closest('tr').remove()">&times;</button></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 700;">2</td>
+                                <td style="font-family: monospace; font-weight: 700; color: var(--primary);">21SN774829103</td>
+                                <td><strong>KORFOSAT 48 SL 5LT</strong> (Hektaş)</td>
+                                <td style="font-family: monospace;">08693814003538</td>
+                                <td>KOLI-04</td>
+                                <td><span style="color: var(--success); font-weight: 600;">✓ Ruhsatlı Dozaj Eşleşti</span></td>
+                                <td style="text-align: right;"><button class="btn-row-del" onclick="this.closest('tr').remove()">&times;</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- BİRİNCİL RESMİ BAKANLIK SATIŞ ONAY BUTONU -->
+                <button class="btn-proceed-exit" onclick="finishFarmerSale()" style="height: 52px; font-size: 15px; background: #059669;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    <span>⚡ İŞLEMİ TAMAMLA & BAKANLIĞA BİLDİR (2 KUTU) &rarr;</span>
+                </button>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ÇİFTÇİ REHBERİ MODALI -->
+    <div class="modal-backdrop" id="farmerDirectoryModal" style="display: none;">
+        <div class="modal-box" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3 class="modal-title">👥 Kayıtlı Çiftçi & Müşteri Rehberi</h3>
+                <button class="btn-row-del" onclick="closeFarmerDirectoryModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" placeholder="Ad, T.C. veya Köy Ara..." style="width: 100%; height: 36px; padding: 0 10px; margin-bottom: 12px; border: 1px solid var(--border-strong); border-radius: 4px;">
+                <div style="max-height: 240px; overflow-y: auto;">
+                    <div style="padding: 10px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <strong>Mehmet Özkan</strong> (T.C: 34189012345)<br>
+                            <span style="font-size: 11px; color: var(--text-muted);">Antalya / Serik - 0500 000 00 01</span>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="selectFarmerFromList('34189012345', 'Mehmet Özkan', '0500 000 00 01')">Seç</button>
+                    </div>
+                    <div style="padding: 10px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <strong>Ali Vural</strong> (T.C: 11298412891)<br>
+                            <span style="font-size: 11px; color: var(--text-muted);">Antalya / Korkuteli - 0500 000 00 02</span>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="selectFarmerFromList('11298412891', 'Ali Vural', '0500 000 00 02')">Seç</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary btn-sm" onclick="closeFarmerDirectoryModal()">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST BİLDİRİM KAPSAYICISI -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        function sendVerificationSms() {
+            showToast("📲 Üretici cep telefonuna 5 haneli SMS kodu gönderildi.", "info");
+        }
+
+        function verifySmsCode() {
+            const code = document.getElementById('smsCodeInput').value;
+            if (code.length === 5) {
+                document.getElementById('smsVerifiedBadge').style.display = 'inline-flex';
+                showToast("✅ SMS Doğrulandı! Satış bildirimi kilidi açıldı.", "success");
+            } else {
+                showToast("Lütfen 5 haneli geçerli SMS kodunu giriniz.", "warning");
+            }
+        }
+
+        function refreshParcels() {
+            showToast("🔄 Bakanlık ÇKS sunucusundan parsel bilgileri güncelleniyor...", "info");
+            setTimeout(() => {
+                showToast("✓ ÇKS Parsel bilgileri güncel.", "success");
+            }, 600);
+        }
+
+        function genRandFat() {
+            document.getElementById('fatNo').value = "FAT-2026-" + Math.floor(10000 + Math.random() * 90000);
+            showToast("Yeni fatura numarası üretildi.", "info");
+        }
+
+        function finishFarmerSale() {
+            showToast("🚀 Bakanlığa (BKST) perakende satış kaydı iletiliyor...", "info");
+            setTimeout(() => {
+                showToast("✅ TEBRİKLER! Satış onaylandı. Bildirim No: BLD-2026-9912", "success");
+                setTimeout(() => {
+                    window.location.href = "depo_kabul.html";
+                }, 900);
+            }, 1200);
+        }
+
+        function resetCustomerForm() {
+            document.getElementById('custTc').value = '';
+            document.getElementById('custName').value = '';
+            document.getElementById('custPhone').value = '';
+            showToast("Müşteri formu sıfırlandı.", "info");
+        }
+
+        function openFarmerDirectoryModal() { document.getElementById('farmerDirectoryModal').style.display = 'flex'; }
+        function closeFarmerDirectoryModal() { document.getElementById('farmerDirectoryModal').style.display = 'none'; }
+        
+        function selectFarmerFromList(tc, name, phone) {
+            document.getElementById('custTc').value = tc;
+            document.getElementById('custName').value = name;
+            document.getElementById('custPhone').value = phone;
+            closeFarmerDirectoryModal();
+            showToast(`Çiftçi seçildi: ${name}`, "success");
+        }
+
+        function triggerCentralSync() {
+            const pulse = document.getElementById('syncPulse');
+            pulse.style.background = "#eab308";
+            setTimeout(() => {
+                pulse.style.background = "#10b981";
+                showToast("🔄 Çevrimdışı veriler eşitlendi.", "success");
+            }, 700);
+        }
+
+        function exitImpersonation() {
+            document.getElementById('impersonationBar').style.display = 'none';
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 200);
+            }, 2600);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konsept 3: Kompakt Kokpit - İstatistik & Analitik</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="concept-switcher-bar">
+    <div style="font-weight: 700; color: #10b981;">DEMO PROTOTİP: Kompakt Sıfır-Kaydırma (100vh) Depo Kokpiti</div>
+    <nav class="concept-nav-links" aria-label="Konseptler">
+      <span style="font-size: 11px; color: #64748b; margin-right: 4px;">Konsept Değiştir:</span>
+      <a href="../konsept_1_kurumsal_erp/istatistikler.html">1. Kurumsal ERP</a>
+      <a href="../konsept_2_fluent_desktop/istatistikler.html">2. Fluent Desktop</a>
+      <a href="istatistikler.html" class="active">3. Kompakt Kokpit</a>
+      <a href="../KARŞILASTIRMA.md" style="color: #f59e0b; font-weight: 600;">📊 Karşılaştırma Raporu</a>
+    </nav>
+  </header>
+
+  <header class="cockpit-topbar">
+    <div class="cockpit-brand">
+      <div class="cockpit-logo">KOKPİT</div>
+      <div>
+        <div style="font-weight: 700; font-size: 14px;">SEVKİYAT İSTATİSTİKLERİ & ANALİTİK</div>
+        <div style="font-size: 11px; color: var(--cockpit-text-muted);">Performans Göstergeleri ve Sevkiyat Hacimleri</div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <a href="cikis.html" class="cockpit-btn cockpit-btn-primary" style="height: 38px;">Çıkış İstasyonuna Dön</a>
+    </div>
+  </header>
+
+  <main style="padding: 12px; height: calc(100vh - 84px); display: flex; flex-direction: column; gap: 12px; overflow: hidden;">
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+      <div class="cockpit-counter-box">
+        <div class="cockpit-counter-lbl">Bu Ay Çıkış</div>
+        <div class="cockpit-counter-val" style="color: #38bdf8;">1.482 Kutu</div>
+      </div>
+      <div class="cockpit-counter-box">
+        <div class="cockpit-counter-lbl">Hatasızlık Oranı</div>
+        <div class="cockpit-counter-val" style="color: var(--cockpit-success);">%99.8</div>
+      </div>
+      <div class="cockpit-counter-box">
+        <div class="cockpit-counter-lbl">Okutma İvmesi</div>
+        <div class="cockpit-counter-val">1.2 sn / Kutu</div>
+      </div>
+    </div>
+
+    <div class="cockpit-table-scroll">
+      <table class="cockpit-table">
+        <thead>
+          <tr>
+            <th>Ürün Adı</th>
+            <th>GTIN Barkod</th>
+            <th>Çıkış Miktarı</th>
+            <th>Koli Hacmi</th>
+            <th>Son Çıkış Tarihi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>KORFOSAT 48 SL 5LT</strong></td>
+            <td>08693814003538</td>
+            <td><strong style="color: #38bdf8;">480 Adet</strong></td>
+            <td>120 Koli</td>
+            <td>03.11.2026 23:41</td>
+          </tr>
+          <tr>
+            <td><strong>Agnoround 20x1 LT</strong></td>
+            <td>08699258170119</td>
+            <td><strong style="color: #38bdf8;">320 Adet</strong></td>
+            <td>16 Koli</td>
+            <td>03.11.2026 23:40</td>
+          </tr>
+          <tr>
+            <td><strong>ALCINE EXTRA 1 Lt</strong></td>
+            <td>08697450553730</td>
+            <td><strong style="color: #38bdf8;">280 Adet</strong></td>
+            <td>14 Koli</td>
+            <td>03.11.2026 23:40</td>
+          </tr>
+          <tr>
+            <td><strong>KORTAC 100 EC 1 LT</strong></td>
+            <td>08693814003187</td>
+            <td><strong style="color: #38bdf8;">210 Adet</strong></td>
+            <td>21 Koli</td>
+            <td>03.11.2026 23:39</td>
+          </tr>
+          <tr>
+            <td><strong>EMALDA 1000 ML.</strong></td>
+            <td>08681128520308</td>
+            <td><strong style="color: #38bdf8;">192 Adet</strong></td>
+            <td>16 Koli</td>
+            <td>03.11.2026 23:39</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</body>
+</html>

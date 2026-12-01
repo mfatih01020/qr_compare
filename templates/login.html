@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Compare</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon.png">
+    <link rel="shortcut icon" href="/static/favicon.ico">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="QR Compare">
+    <meta name="theme-color" content="#0f172a">
+    <!-- Google Fonts Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{var __t=localStorage.getItem("app_theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+    <link rel="stylesheet" href="/static/style.css?v=20261119_v470h">
+    <script src="/static/html5-qrcode.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--bg-dark);
+            overflow: hidden;
+        }
+
+        .login-card-wrapper {
+            width: 100%;
+            max-width: 440px;
+            padding: 2.5rem;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-brand {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-brand i {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.4));
+        }
+
+        .login-brand h1 {
+            font-family: var(--font-outfit);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .login-brand p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.85rem 1.1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            color: #ffffff;
+            font-family: var(--font-inter);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 0.95rem;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: #ffffff;
+            font-family: var(--font-outfit);
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 1.8rem;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.45);
+        }
+
+        .login-alert {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-bg-decor1"></div>
+    <div class="glass-bg-decor2"></div>
+
+    <div class="login-card-wrapper">
+        <div class="login-brand">
+            <i class="fa-solid fa-qrcode"></i>
+            <h1>QR Compare</h1>
+            <p>Bakanlık BKST Giriş Paneli</p>
+        </div>
+
+        <div id="loginAlert" class="login-alert"></div>
+
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+            <div class="form-group">
+                <label class="form-label" for="username">
+                    <i class="fa-solid fa-user" style="color:#38bdf8;"></i> Bakanlık T.C. / Kullanıcı Adı
+                </label>
+                <input type="text" id="username" class="form-input" placeholder="T.C. Kimlik Numaranızı girin..." required autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">
+                    <i class="fa-solid fa-lock" style="color:#34d399;"></i> Bakanlık Şifresi
+                </label>
+                <input type="password" id="password" class="form-input" placeholder="BKST şifrenizi girin..." required autocomplete="off">
+            </div>
+
+            <button type="submit" id="btnLoginSubmit" class="btn-login">
+                <i class="fa-solid fa-right-to-bracket"></i> Giriş Yap ve Kaydet
+            </button>
+        </form>
+
+        <div style="margin-top: 1.4rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.2rem;">
+            <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 0.75rem;">
+                Depo personeli misiniz? Şifre girmeden giriş yapın:
+            </p>
+            <button type="button" onclick="openWorkerQrScanner()" style="width: 100%; padding: 0.85rem; background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none; border-radius: 12px; color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.35); transition: opacity 0.2s;">
+                <i class="fa-solid fa-qrcode" style="font-size: 1.15rem;"></i>
+                <span>📷 Personel QR Kodu ile Giriş</span>
+            </button>
+        </div>
+
+        <div style="margin-top: 1rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+            <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 0.6rem;">
+                Henüz bayilik hesabınız yok mu?
+            </p>
+            <a href="/kayit_ol" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 0.8rem; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; color: #38bdf8; font-weight: 700; font-size: 0.92rem; text-decoration: none; box-sizing: border-box; transition: all 0.2s;">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Yeni Bayi Kayıt Başvurusu Yap</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const err = params.get('error');
+            if (err === 'cihaz_oturum_kapatildi' || err === 'cihaz_silindi') {
+                showAlert('ℹ️ Bu cihazdaki oturumunuz sistem yöneticisi tarafından sonlandırılmıştır. Bilgilerinizi girerek tekrar giriş yapabilirsiniz.', false);
+                const ab = document.getElementById('loginAlert');
+                if (ab) {
+                    ab.style.background = 'rgba(56, 189, 248, 0.18)';
+                    ab.style.border = '1px solid rgba(56, 189, 248, 0.45)';
+                    ab.style.color = '#7dd3fc';
+                }
+            } else if (err === 'oturum_sonlandi') {
+                showAlert('⚠️ Oturum süreniz doldu veya sonlandırıldı. Lütfen tekrar giriş yapın.', true);
+            }
+        });
+
+        async function handleLoginSubmit(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const btn = document.getElementById('btnLoginSubmit');
+            const alertBox = document.getElementById('loginAlert');
+
+            if (!username || !password) {
+                showAlert('Lütfen Kullanıcı Adı ve Şifre alanlarını doldurun.', true);
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Doğrulanıyor...';
+            alertBox.style.display = 'none';
+
+            try {
+                const cidVal = (typeof getOrCreateDeviceId === 'function') 
+                    ? getOrCreateDeviceId() 
+                    : (localStorage.getItem('bkst_device_id') || '');
+                const totpInp = document.getElementById('admin-2fa-input');
+                const totpCodeVal = totpInp ? totpInp.value.trim() : '';
+                const res = await fetch('/api/system/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password, cihaz_id: cidVal, totp_code: totpCodeVal })
+                });
+                const data = await res.json();
+
+                if (data.requires_2fa) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Giriş Yap';
+                    openAdmin2FAModal(data.error || data.message || 'Lütfen Authenticator uygulamanızdaki 6 haneli kodu giriniz.');
+                    return;
+                }
+
+                if (data.success) {
+                    // NEDEN: Token yalnizca HttpOnly cerezde tutulur, localStorage'a yazilmaz (Madde 7)
+                    sessionStorage.removeItem('app_launch_synced');
+                    sessionStorage.removeItem('bkst_last_count');
+                    localStorage.removeItem('bkst_last_count');
+                    sessionStorage.setItem('startup_update_checked', 'true');
+                    sessionStorage.setItem('just_logged_in', 'true');
+                    sessionStorage.setItem('dealer_stock_toast_required', 'true');
+                    localStorage.setItem('dealer_stock_sync_needed', 'true');
+                    sessionStorage.removeItem('startup_toast_delivered');
+                    sessionStorage.removeItem('stock_toast_shown');
+                    sessionStorage.removeItem('bkst_last_toast_ts');
+                    
+                    if (data.is_admin) {
+                        // NEDEN: Admin token HttpOnly cerezle backend tarafindan set edilir, client tarafina yazilmaz (Madde 6 & 7)
+                        showAlert('👑 Yönetici girişi başarılı! Admin paneline yönlendiriliyorsunuz...', false);
+                        setTimeout(() => {
+                            window.location.href = data.redirect || '/admin';
+                        }, 600);
+                        return;
+                    }
+
+                    showAlert('🟢 Giriş başarılı! Yönlendiriliyorsunuz...', false);
+                    setTimeout(() => {
+                        window.location.href = '/cikis?force_sync=1';
+                    }, 800);
+                } else {
+                    const isUnauth = data.unauthorized && (data.error && (data.error.includes('sonlandırılmıştır') || data.error.includes('onaylanmamıştır') || data.error.includes('bulunmamaktadır')));
+                    if (isUnauth) {
+                        showAlert(`<div style="display:flex;align-items:center;gap:10px;text-align:left;"><i class="fa-solid fa-ban" style="font-size:1.5rem;color:#ef4444;flex-shrink:0;"></i><div><div style="font-size:0.92rem;font-weight:700;color:#f87171;">UYGULAMA YETKİNİZ BULUNMAMAKTADIR!</div><div style="font-size:0.82rem;color:#cbd5e1;margin-top:2px;">${esc(data.error || 'Bu bayilik hesabının yetkisi bulunmamaktadır. Lütfen sistem yöneticisiyle iletişime geçiniz.')}</div></div></div>`, true);
+                    } else {
+                        showAlert('❌ ' + (data.error || 'Giriş yapılamadı. Bilgilerinizi kontrol edin.'), true);
+                    }
+                }
+            } catch (err) {
+                showAlert('❌ Bağlantı hatası: ' + err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Giriş Yap ve Kaydet';
+            }
+        }
+
+        function showAlert(msg, isError) {
+            const alertBox = document.getElementById('loginAlert');
+            alertBox.style.display = 'block';
+            if (isError) {
+                alertBox.style.background = 'rgba(239, 68, 68, 0.18)';
+                alertBox.style.border = '1px solid rgba(239, 68, 68, 0.45)';
+                alertBox.style.color = '#fca5a5';
+                alertBox.style.padding = '12px 14px';
+                alertBox.style.borderRadius = '14px';
+            } else {
+                alertBox.style.background = 'rgba(34, 197, 94, 0.18)';
+                alertBox.style.border = '1px solid rgba(34, 197, 94, 0.45)';
+                alertBox.style.color = '#4ade80';
+                alertBox.style.padding = '12px 14px';
+                alertBox.style.borderRadius = '14px';
+            }
+            alertBox.innerHTML = msg;
+        }
+
+        function esc(str) {
+            return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+
+
+        // Sayfa yüklendiğinde URL parametresini kontrol et
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('error') === 'yetkisiz') {
+                showAlert('<div style="display:flex;align-items:center;gap:10px;text-align:left;"><i class="fa-solid fa-triangle-exclamation" style="font-size:1.6rem;color:#ef4444;flex-shrink:0;"></i><div><div style="font-size:0.92rem;font-weight:700;color:#f87171;">UYGULAMA YETKİNİZ BULUNMAMAKTADIR!</div><div style="font-size:0.82rem;color:#cbd5e1;margin-top:2px;">Bayilik erişim yetkiniz yönetici tarafından sonlandırılmıştır. Yetki verilene kadar giriş yapılamaz.</div></div></div>', true);
+            }
+        });
+
+        // Heartbeat (Sunucunun login ekranındayken kapanmasını önler)
+        (function startHeartbeat() {
+            function sendPing() {
+                fetch('/api/system/heartbeat', { method: 'POST' }).catch(() => {});
+            }
+            sendPing();
+            setInterval(sendPing, 10000);
+        })();
+
+        let workerQrScanner = null;
+        let workerScannerRunning = false;
+        let workerScannerBusy = false;
+        let workerScanHandled = false;
+
+        // Okunan karekoddan yalnızca geçerli bir personel tokeni (qrm.) ayıklar; keyfi URL'ye yönlendirme yapılmaz
+        function resolveWorkerLoginUrl(decodedText) {
+            const raw = String(decodedText || '').trim();
+            let token = '';
+            let base = window.location.origin;
+            if (raw.startsWith('qrm.')) {
+                token = raw;
+            } else {
+                try {
+                    const u = new URL(raw);
+                    if ((u.protocol === 'https:' || u.protocol === 'http:') && u.pathname === '/mobile_login') {
+                        token = u.searchParams.get('token') || '';
+                        base = u.origin;
+                    }
+                } catch (parseErr) {
+                    console.debug('Karekod URL ayrıştırılamadı:', parseErr);
+                }
+            }
+            if (!token || !token.startsWith('qrm.') || !/^[A-Za-z0-9._~-]+$/.test(token)) return '';
+            return base + '/mobile_login?token=' + encodeURIComponent(token);
+        }
+
+        async function openWorkerQrScanner() {
+            const modal = document.getElementById('workerScannerModal');
+            if (modal) modal.style.display = 'flex';
+            const statusEl = document.getElementById('worker-scan-status');
+            if (workerScannerRunning || workerScannerBusy) return;
+            workerScannerBusy = true;
+            workerScanHandled = false;
+            try {
+                if (!workerQrScanner) {
+                    workerQrScanner = new Html5Qrcode("worker-qr-reader");
+                }
+                await workerQrScanner.start(
+                    { facingMode: "environment" },
+                    { fps: 20, qrbox: { width: 250, height: 250 } },
+                    (decodedText) => {
+                        if (workerScanHandled) return;
+                        const target = resolveWorkerLoginUrl(decodedText);
+                        if (target) {
+                            workerScanHandled = true;
+                            statusEl.innerHTML = '<span style="color:#10b981; font-weight:800;">⚡ Karekod Okundu! Giriş Yapılıyor...</span>';
+                            workerQrScanner.stop().catch((stopErr) => console.debug('Tarayıcı durdurma notu:', stopErr));
+                            workerScannerRunning = false;
+                            window.location.href = target;
+                        } else if (decodedText) {
+                            statusEl.innerHTML = '<span style="color:#f59e0b;">Bu bir personel giriş karekodu değil. Masaüstündeki personel QR kodunu okutunuz.</span>';
+                        }
+                    },
+                    () => {}
+                );
+                workerScannerRunning = true;
+                statusEl.textContent = "Karekod Bekleniyor... Masaüstündeki QR kodu gösteriniz.";
+            } catch (e) {
+                console.error("Camera error:", e);
+                workerScannerRunning = false;
+                statusEl.innerHTML = '<span style="color:#ef4444;">Kamera açılamadı. Kamera izinlerini kontrol ediniz.</span>';
+            } finally {
+                workerScannerBusy = false;
+            }
+        }
+
+        function closeWorkerQrScanner() {
+            const modal = document.getElementById('workerScannerModal');
+            if (modal) modal.style.display = 'none';
+            if (workerQrScanner && workerScannerRunning) {
+                workerScannerRunning = false;
+                workerQrScanner.stop().catch((stopErr) => console.debug('Tarayıcı durdurma notu:', stopErr));
+            }
+        }
+    </script>
+
+    <!-- PERSONEL QR TARAYICI MODALI -->
+    <div id="workerScannerModal" class="modal" style="display:none; position:fixed; z-index:99999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.8); backdrop-filter:blur(6px); align-items:center; justify-content:center;">
+        <div style="background:#1e293b; color:#fff; max-width:440px; width:92%; margin:5% auto; padding:22px; border-radius:20px; border:1px solid rgba(255,255,255,0.15); box-shadow:0 25px 50px rgba(0,0,0,0.7); position:relative; text-align:center;">
+            <span onclick="closeWorkerQrScanner()" style="position:absolute; right:18px; top:16px; cursor:pointer; font-size:1.6rem; color:#94a3b8;" title="Kapat">&times;</span>
+            <h3 style="font-family:var(--font-outfit); font-size:1.2rem; font-weight:700; margin-bottom:6px;">Personel QR Girişi</h3>
+            <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:14px;">Masaüstü ekranındaki 24 saatlik karekodu kameraya gösteriniz.</p>
+            <div id="worker-qr-reader" style="width:100%; min-height:260px; background:#000; border-radius:14px; overflow:hidden;"></div>
+            <div id="worker-scan-status" style="font-size:0.8rem; color:#38bdf8; margin-top:10px; font-weight:600;">Kamera Açılıyor...</div>
+        </div>
+    </div>
+
+    <script src="/static/device_tracker.js?v=20261020_v391"></script>
+
+    <!-- SÜPER ADMİN 2FA FONKSİYONLARI -->
+    <script>
+        function openAdmin2FAModal(msg) {
+            const m = document.getElementById('modalAdmin2FA');
+            if (m) m.style.display = 'flex';
+            const msgEl = document.getElementById('admin-2fa-msg');
+            if (msgEl && msg) msgEl.textContent = msg;
+            const inp = document.getElementById('admin-2fa-input');
+            if (inp) {
+                inp.value = '';
+                setTimeout(() => inp.focus(), 150);
+            }
+        }
+        function closeAdmin2FAModal() {
+            const m = document.getElementById('modalAdmin2FA');
+            if (m) m.style.display = 'none';
+        }
+        function submitAdmin2FA() {
+            const codeInp = document.getElementById('admin-2fa-input');
+            const code = codeInp ? codeInp.value.trim() : '';
+            if (!code || code.length !== 6) {
+                alert('Lütfen Authenticator uygulamanızdaki 6 haneli kodu giriniz.');
+                if (codeInp) codeInp.focus();
+                return;
+            }
+            closeAdmin2FAModal();
+            const form = document.getElementById('loginForm');
+            if (form) form.dispatchEvent(new Event('submit'));
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const inp = document.getElementById('admin-2fa-input');
+            if (inp) {
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        submitAdmin2FA();
+                    }
+                });
+            }
+        });
+    </script>
+
+    <!-- MODAL: ADMIN 2FA DOĞRULAMA (GOOGLE / MICROSOFT AUTHENTICATOR) -->
+    <div id="modalAdmin2FA" class="modal" style="display:none; position:fixed; z-index:999999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); align-items:center; justify-content:center;">
+        <div style="background:#0f172a; color:#fff; max-width:420px; width:90%; padding:26px; border-radius:20px; border:1px solid rgba(56,189,248,0.3); box-shadow:0 25px 60px rgba(0,0,0,0.8); text-align:center;">
+            <div style="width:64px; height:64px; background:rgba(56,189,248,0.15); border:1px solid #38bdf8; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px;">
+                <i class="fa-solid fa-shield-halved" style="font-size:1.8rem; color:#38bdf8;"></i>
+            </div>
+            <h3 style="font-family:var(--font-outfit); font-size:1.3rem; font-weight:800; margin-bottom:6px;">2FA İki Adımlı Doğrulama</h3>
+            <p id="admin-2fa-msg" style="font-size:0.84rem; color:#94a3b8; margin-bottom:18px;">Lütfen telefonunuzdaki Authenticator uygulamasından 6 haneli kodu giriniz.</p>
+            <input type="text" id="admin-2fa-input" maxlength="6" inputmode="numeric" placeholder="000 000" style="width:100%; text-align:center; font-size:1.6rem; letter-spacing:6px; font-weight:800; padding:12px; border-radius:12px; background:#1e293b; color:#38bdf8; border:2px solid #38bdf8; outline:none; margin-bottom:18px;">
+            <div style="display:flex; gap:10px;">
+                <button type="button" onclick="closeAdmin2FAModal()" style="flex:1; padding:12px; border-radius:12px; background:#334155; color:#cbd5e1; border:none; font-weight:700; cursor:pointer;">İptal</button>
+                <button type="button" onclick="submitAdmin2FA()" style="flex:1; padding:12px; border-radius:12px; background:#0284c7; color:#fff; border:none; font-weight:800; cursor:pointer; box-shadow:0 4px 15px rgba(2,132,199,0.4);">Onayla & Giriş</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "commit": "v4.7.1-guvenlik-temizligi",
+  "message": "Gomulu anahtarlar kaldirildi, Firebase yazma kimligi, port/guncelleme duzeltmeleri",
+  "version": "v4.7.1",
+  "date": "01.12.2026",
+  "commit_msg": "v4.7.1: guvenlik temizligi, otomatik guncelleme, yol haritasi ve sifre cozme duzeltmeleri"
+}

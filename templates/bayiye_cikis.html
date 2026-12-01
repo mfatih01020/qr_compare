@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Compare - Bayiye Çıkış İşlemleri (BKST)</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon.png">
+    <link rel="shortcut icon" href="/static/favicon.ico">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="QR Compare">
+    <meta name="theme-color" content="#0f172a">
+    <!-- Google Fonts Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{var __t=localStorage.getItem("app_theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+    <link rel="stylesheet" href="/static/style.css?v=20261119_v470h">
+    <script src="/static/html5-qrcode.min.js"></script>
+    <style>
+        .main-content {
+            margin-left: 270px !important;
+            max-width: calc(100% - 270px) !important;
+            padding: 1.25rem 1.75rem !important;
+            box-sizing: border-box !important;
+            min-height: 100vh;
+        }
+        @media (max-width: 900px) {
+            .main-content {
+                margin-left: 0 !important;
+                max-width: 100% !important;
+                padding: 1rem 0.8rem 5rem 0.8rem !important;
+            }
+        }
+        .form-card {
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            backdrop-filter: blur(10px);
+        }
+        .form-grid-compact {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .form-label-compact {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .form-input-compact, .form-select-compact {
+            width: 100%;
+            height: 38px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 6px 11px;
+            color: #f8fafc;
+            font-size: 0.86rem;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+        .form-input-compact:focus, .form-select-compact:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+        }
+        .op-pills-bar {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .op-pill-btn {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            padding: 6px 13px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .op-pill-btn:hover {
+            border-color: #38bdf8;
+            color: #f8fafc;
+        }
+        .op-pill-btn.active {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            border-color: #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(2, 132, 199, 0.4);
+        }
+        .scan-action-box-compact {
+            background: rgba(14, 165, 233, 0.05);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+        }
+        .carrier-badge-pill {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .badge-palet { background: rgba(168, 85, 247, 0.18); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); }
+        .badge-koli { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+        .badge-kutu { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+
+        .items-table-compact {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.82rem;
+        }
+        .items-table-compact th {
+            background: #0b1329;
+            color: #94a3b8;
+            font-weight: 700;
+            padding: 9px 12px;
+            text-align: left;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .items-table-compact td {
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #f1f5f9;
+        }
+        .items-table-compact tr:hover td {
+            background: rgba(30, 41, 59, 0.4);
+        }
+        .btn-delete-row {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+            padding: 3px 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+        .btn-delete-row:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+        .custom-modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            z-index: 9999999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .custom-modal.active { display: flex; }
+        .modal-card {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            width: 760px;
+            max-width: 95%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        }
+    </style>
+</head>
+<body class="sidebar-layout">
+    <div class="glass-bg-decor1"></div>
+    <div class="glass-bg-decor2"></div>
+
+    <div class="app-wrapper">
+        <!-- SOL SIDEBAR NAVİGASYON -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fa-solid fa-qrcode logo-icon"></i>
+                    <div>
+                        <h2>QR Compare</h2>
+                        <p>Akıllı Stok Sistemi</p>
+                    </div>
+                </div>
+                <div class="mobile-top-user-wrap" style="display:none; align-items:center; gap:8px;">
+                    <span style="font-size:0.75rem; color:#cbd5e1; background:rgba(255,255,255,0.08); padding:5px 9px; border-radius:8px; font-weight:600; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        <i class="fa-solid fa-user-circle" style="color:#38bdf8;"></i> {{ current_user_name or user_name or 'Yetkili Bayi' }}
+                    </span>
+                    <a href="/logout" onclick="logoutUser(); return false;" style="background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.4); color:#fca5a5; font-size:0.78rem; font-weight:700; padding:5px 11px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:5px;" title="Oturumu Kapat">
+                        <i class="fa-solid fa-power-off"></i> Çıkış
+                    </a>
+                </div>
+            </div>
+
+                        <nav class="sidebar-menu">
+                <a href="/cikis" class="sidebar-link">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Barkod Okut & Çıkış</span>
+                </a>
+                <a href="/stok-esitleme" class="sidebar-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Stok & Eşitleme</span>
+                </a>
+                {% if not session.get('mobile_quick_login') %}
+                <a href="/cikis-islemleri" class="sidebar-link active" title="Çıkış İşlemleri (Çiftçi & Bayi)">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Çıkış İşlemleri</span>
+                </a>
+                {% endif %}
+                <a href="/depo_stoklari" class="sidebar-link">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Depomdaki Stoklar</span>
+                </a>
+                <a href="/depo_kabul" class="sidebar-link">
+                    <i class="fa-solid fa-boxes-packing"></i>
+                    <span>Bildirim Listesi</span>
+                </a>
+                <a href="/istatistikler" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>İstatistikler & Raporlar</span>
+                </a>
+                <a href="/ayarlar" class="sidebar-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-card">
+                    <div class="user-profile-info">
+                        <i class="fa-solid fa-user-circle user-avatar-icon"></i>
+                        <span id="sidebar-user-name" class="user-name-title">{{ current_user_name or user_name or 'Yetkili Bayi' }}</span>
+                    </div>
+                    <button type="button" class="btn-logout-icon" onclick="logoutUser()" title="Oturumdan Çıkış Yap">
+                        <i class="fa-solid fa-power-off"></i>
+                    </button>
+                </div>
+                <!-- 🌐 TEK VE SABİT MERKEZ SUNUCU CANLI ROZETİ -->
+                <div id="global-network-badge" class="network-badge sidebar-net-badge system-status-pill" onclick="handleNetworkBadgeClick()" title="Merkez Sunucu ve Canlı Senkronizasyon Durumu (Tıklayarak Şimdi Eşitleyin)">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="net-pulse-dot status-indicator"></span>
+                        <i class="fa-solid fa-circle-notch fa-spin net-icon" style="color: #38bdf8;"></i>
+                        <span id="network-status-text" class="net-text">Sunucu Kontrol Ediliyor...</span>
+                    </div>
+                    <span id="pending-sync-badge" class="pending-count-pill" style="display:none;">0</span>
+                </div>
+                <script>
+                    (function(){
+                        try {
+                            var raw = sessionStorage.getItem('bkst_net_pill_state');
+                            if (raw) {
+                                var st = JSON.parse(raw);
+                                if (st && (Date.now() - (st.ts || 0) < 15000)) {
+                                    var b = document.getElementById('global-network-badge');
+                                    var t = document.getElementById('network-status-text');
+                                    var ind = b ? (b.querySelector('.status-indicator') || b.querySelector('.net-pulse-dot')) : null;
+                                    var ic = b ? b.querySelector('.net-icon') : null;
+                                    if (b && t) {
+                                        b.className = 'network-badge sidebar-net-badge system-status-pill ' + (st.isOnline === true ? 'online' : (st.isOnline === 'local' ? 'waiting-tunnel' : (st.isOnline === false ? 'offline' : 'fetching')));
+                                        t.textContent = st.statusText || '';
+                                        if (ind) ind.className = 'net-pulse-dot status-indicator ' + (st.isOnline === true ? 'online' : (st.isOnline === 'local' ? 'waiting-tunnel' : (st.isOnline === false ? 'offline' : 'fetching')));
+                                        if (ic) {
+                                            if (st.isOnline === true) { ic.className = 'fa-solid fa-wifi net-icon'; ic.style.color = '#4ade80'; }
+                                            else if (st.isOnline === 'local') { ic.className = 'fa-solid fa-network-wired net-icon'; ic.style.color = '#fbbf24'; }
+                                            else if (st.isOnline === false) { ic.className = 'fa-solid fa-wifi-slash net-icon'; ic.style.color = '#f87171'; }
+                                        }
+                                    }
+                                }
+                            }
+                        } catch(e){}
+                    })();
+                </script>
+                <div class="version-pill" onclick="showVersionModal()" title="Sürüm Bilgisi">
+                    <i class="fa-solid fa-code-branch" style="color: #38bdf8;"></i>
+                    <span id="versionText">{{ current_app_version or version_code or 'v3.9.0' }}</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- SAĞ ANA İÇERİK ALANI -->
+        <main class="main-content">
+
+            <!-- 🔀 ÇIKIŞ İŞLEMLERİ KOMPAKT HIZLI GEÇİŞ SEKMESİ -->
+            <div class="cikis-mode-switcher-container">
+                <a href="/kullaniciya-satis" class="cikis-switch-btn notif-tab-btn">
+                    <i class="fa-solid fa-user-tag"></i>
+                    <span>🌾 Çiftçiye Satış (Perakende)</span>
+                </a>
+                <a href="/bayiye-cikis" class="cikis-switch-btn notif-tab-btn active">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>🏢 Bayiye Çıkış & Toptancıya İade</span>
+                </a>
+            </div>
+
+            <!-- KOMPAKT BAŞLIK VE AKILLI ROZET -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:8px;">
+                <div>
+                    <h1 style="font-size:1.15rem; font-weight:800; color:#fff; margin:0; display:flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-truck-ramp-box" style="color:#38bdf8;"></i> Bayiye Çıkış & İade İşlemleri (BKST)
+                    </h1>
+                    <p style="font-size:0.78rem; color:#94a3b8; margin:2px 0 0 0;">
+                        Toptan satış, toptancıya iade, depo transferi ve deaktivasyon bildirim motoru
+                    </p>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="carrier-badge-pill badge-kutu" id="smartModeBadge" title="Okutulan barkodun Kutu, Koli veya Palet olduğunu otomatik anlar">
+                        ⚡ Akıllı Paket Ayrıştırıcı Aktif
+                    </span>
+                </div>
+            </div>
+
+            <!-- 1. İŞLEM TİPİ VE FORM ALANLARI (TEK DERLİ TOPLU KART) -->
+            <div class="form-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <div class="op-pills-bar" id="operationPills">
+                        <button type="button" class="op-pill-btn active" data-val="1">
+                            <i class="fa-solid fa-handshake"></i> 1 - Bayiye Satış
+                        </button>
+                        <button type="button" class="op-pill-btn" data-val="2">
+                            <i class="fa-solid fa-rotate-left"></i> 2 - Toptancıya İade
+                        </button>
+                        <button type="button" class="op-pill-btn" data-val="4">
+                            <i class="fa-solid fa-arrows-split-up-and-left"></i> 3 - Depolar Arası Transfer
+                        </button>
+                        <button type="button" class="op-pill-btn" data-val="5">
+                            <i class="fa-solid fa-ban"></i> 4 - Deaktivasyon (Fire/İmha)
+                        </button>
+                    </div>
+
+                    <!-- Toptancıya İade Hızlı Seçim Butonu -->
+                    <button type="button" id="btnQuickInboundSelect" onclick="openInboundNotifModal()" class="btn btn-sm" style="display:none; background:linear-gradient(135deg, #059669, #047857); color:#fff; font-size:0.8rem; font-weight:700; padding:5px 12px; border-radius:7px; border:1px solid #34d399; box-shadow:0 2px 8px rgba(5,150,105,0.3);">
+                        <i class="fa-solid fa-boxes-packing"></i> 📦 Gelen Mal Alımından İade Seç
+                    </button>
+                </div>
+
+                <!-- FORM ALANLARI GRID -->
+                <div class="form-grid-compact">
+                    <div>
+                        <label class="form-label-compact" id="lblDocNo">Belge No (Fatura / İrsaliye)</label>
+                        <input type="text" id="documentNo" class="form-input-compact" placeholder="Örn: GIB2026000001234">
+                    </div>
+                    <div>
+                        <label class="form-label-compact">Belge Tarihi</label>
+                        <input type="date" id="documentDate" class="form-input-compact">
+                    </div>
+                    <div id="receiverBox">
+                        <label class="form-label-compact">Alıcı Firma / Bayi</label>
+                        <div style="display:flex; gap:6px;">
+                            <input type="text" id="receiverFirmDisplay" class="form-input-compact" placeholder="Firma seçiniz..." readonly onclick="openFirmModal()" style="cursor:pointer;">
+                            <input type="hidden" id="receiverGln">
+                            <button type="button" class="btn btn-primary" onclick="openFirmModal()" style="white-space:nowrap; padding:0 11px; height:38px; font-size:0.82rem; font-weight:700; border-radius:8px;">
+                                <i class="fa-solid fa-magnifying-glass"></i> Ara
+                            </button>
+                        </div>
+                    </div>
+                    <div id="returnBox" style="display:none;">
+                        <label class="form-label-compact">İade Sebebi</label>
+                        <select id="returnCause" class="form-select-compact">
+                            <option value="10">10 - Anlaşmazlık</option>
+                            <option value="20">20 - Şarj iptali</option>
+                            <option value="30">30 - Miat sebebiyle iade</option>
+                        </select>
+                    </div>
+                    <div id="deactivationBox" style="display:none;">
+                        <label class="form-label-compact">Deaktivasyon Sebebi</label>
+                        <select id="deactivationCause" class="form-select-compact">
+                            <option value="10">10 - Fire</option>
+                            <option value="20">20 - Geri çekme sebebi ile imha</option>
+                            <option value="30">30 - Miat sebebiyle imha</option>
+                            <option value="40">40 - Numune alma</option>
+                            <option value="50">50 - Sistemden çıkarma</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label-compact">Açıklama (Opsiyonel)</label>
+                        <input type="text" id="descriptionText" class="form-input-compact" placeholder="Referans notu...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. AKILLI PAKET ALGILAMALI TARAMA KUTUSU -->
+            <div class="scan-action-box-compact">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <label class="form-label-compact" style="color:#38bdf8; margin:0; display:flex; align-items:center; gap:6px;">
+                        <i class="fa-solid fa-barcode"></i> Karekod, Koli veya Palet Numarası Okutun
+                    </label>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span id="carrierTypeBadge" style="display:none;" class="carrier-badge-pill badge-kutu">KUTU</span>
+                        <label style="font-size:0.78rem; color:#94a3b8; cursor:pointer; display:flex; align-items:center; gap:5px; user-select:none;">
+                            <input type="checkbox" id="cbAutoAdd" checked> Otomatik Ekle
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input type="text" id="scanInput" class="form-input-compact" style="flex:1; height:42px; font-size:0.95rem; font-family:'Consolas', monospace; color:#38bdf8; font-weight:700; background:#090d16; border-color:#0284c7;" placeholder="Karekod / Koli / Palet okutunuz veya yapıştırınız..." autofocus autocomplete="off">
+                    <button type="button" class="btn btn-primary" id="btnAddScan" onclick="processScanInput()" style="height:42px; padding:0 18px; font-weight:700; font-size:0.86rem; border-radius:8px;">
+                        <i class="fa-solid fa-plus"></i> Ekle
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="toggleCameraScanner()" id="btnCamera" style="height:42px; padding:0 14px; border-radius:8px;" title="Kameradan Tara">
+                        <i class="fa-solid fa-camera"></i>
+                    </button>
+                </div>
+
+                <div id="cameraPreviewBox" style="display:none; margin-top:10px; border-radius:10px; overflow:hidden; border:2px solid #0284c7;">
+                    <div id="camera-reader" style="width:100%; max-height:240px;"></div>
+                </div>
+
+                <div id="scanFeedback" style="margin-top:8px; font-size:0.82rem; font-weight:600; display:none;"></div>
+            </div>
+
+            <!-- 3. ÇIKIŞ LİSTESİ TABLOSU -->
+            <div class="form-card" style="padding:12px 14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <h3 style="margin:0; font-size:0.98rem; color:#f8fafc; font-weight:700;">
+                            <i class="fa-solid fa-list-check" style="color:#38bdf8;"></i> Çıkış Yapılacak Ürünler
+                        </h3>
+                        <span class="carrier-badge-pill badge-kutu" id="tableCountBadge">0 Ürün</span>
+                    </div>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="clearItemsList()" style="padding:4px 10px; font-size:0.78rem; border-radius:6px;">
+                        <i class="fa-solid fa-trash"></i> Listeyi Temizle
+                    </button>
+                </div>
+
+                <div style="overflow-x:auto; max-height:300px; border:1px solid rgba(255,255,255,0.06); border-radius:8px;">
+                    <table class="items-table-compact" id="itemsTable">
+                        <thead>
+                            <tr>
+                                <th style="width:40px; text-align:center;">#</th>
+                                <th style="width:90px;">Paket Türü</th>
+                                <th>Ürün Adı</th>
+                                <th>Barkod (GTIN)</th>
+                                <th>Seri No</th>
+                                <th>Parti No</th>
+                                <th>Koli / Palet</th>
+                                <th>SKT</th>
+                                <th style="width:45px; text-align:center;">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                            <tr id="emptyTableRow">
+                                <td colspan="9" style="text-align:center; padding:30px 15px; color:#64748b;">
+                                    <i class="fa-solid fa-box-open" style="font-size:1.8rem; margin-bottom:8px; display:block; opacity:0.4;"></i>
+                                    Henüz ürün okutulmadı. Yukarıdaki kutudan karekod, koli veya palet okutarak listeye ekleyiniz.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- BİLDİRİMİ TAMAMLA VE GÖNDER -->
+                <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:10px; align-items:center;">
+                    <span id="submitStatusText" style="font-size:0.84rem; font-weight:600; color:#94a3b8;"></span>
+                    <button type="button" class="btn btn-success" id="btnSubmitNotification" onclick="submitNotification()" style="padding:9px 24px; font-size:0.92rem; font-weight:800; background:linear-gradient(135deg, #10b981, #059669); border:none; border-radius:8px; box-shadow:0 3px 12px rgba(16, 185, 129, 0.35);">
+                        <i class="fa-solid fa-paper-plane"></i> Bildirimi Tamamla ve Gönder
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 🌟 FİRMA ARAMA MODALI 🌟 -->
+    <div class="custom-modal" id="firmSearchModal">
+        <div class="modal-card">
+            <div style="padding:14px 18px; border-bottom:1px solid #1e293b; display:flex; align-items:center; justify-content:space-between; background:#1e293b;">
+                <h3 style="margin:0; font-size:1rem; color:#f8fafc; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-building" style="color:#38bdf8;"></i> Alıcı Firma / Bayi Ara & Seç
+                </h3>
+                <button type="button" onclick="closeFirmModal()" style="background:none; border:none; color:#94a3b8; font-size:1.3rem; cursor:pointer;">&times;</button>
+            </div>
+            <div style="padding:14px 18px; overflow-y:auto; flex:1;">
+                <div style="margin-bottom:10px;">
+                    <input type="text" id="firmSearchInput" class="form-input-compact" placeholder="Bakanlıkta kayıtlı firma adı, GLN veya Vergi No yazınız (Canlı Arama)..." oninput="onLiveFirmSearch()">
+                </div>
+                <div style="max-height:300px; overflow-y:auto; border:1px solid #1e293b; border-radius:8px;">
+                    <table class="items-table-compact">
+                        <thead>
+                            <tr>
+                                <th>GLN No</th>
+                                <th>Firma / Bayi Adı</th>
+                                <th>İl / İlçe</th>
+                                <th style="width:70px; text-align:center;">Seç</th>
+                            </tr>
+                        </thead>
+                        <tbody id="firmSearchResultsBody">
+                            <tr>
+                                <td colspan="4" style="text-align:center; color:#64748b; padding:16px;">Yükleniyor...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div style="padding:10px 18px; border-top:1px solid #1e293b; display:flex; justify-content:flex-end;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="closeFirmModal()">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📦 GELEN MAL ALIM BİLDİRİMLERİ İADE MODALI (2 AŞAMALI SEÇİM) -->
+    <div class="custom-modal" id="inboundNotifModal">
+        <div class="modal-card" style="width:900px; max-width:96%;">
+            <div style="padding:14px 18px; border-bottom:1px solid #1e293b; display:flex; align-items:center; justify-content:space-between; background:#1e293b;">
+                <h3 style="margin:0; font-size:1rem; color:#f8fafc; display:flex; align-items:center; gap:8px;" id="inboundModalTitle">
+                    <i class="fa-solid fa-boxes-packing" style="color:#38bdf8;"></i> Gelen Mal Alım Bildiriminden İade Seç
+                </h3>
+                <button type="button" onclick="closeInboundModal()" style="background:none; border:none; color:#94a3b8; font-size:1.3rem; cursor:pointer;">&times;</button>
+            </div>
+
+            <!-- ADIM 1: BİLDİRİM LİSTESİ -->
+            <div id="inboundStepList" style="padding:14px 18px; overflow-y:auto; flex:1;">
+                <p style="font-size:0.8rem; color:#94a3b8; margin:0 0 10px 0;">
+                    Deponuza gelen onaylı bir mal alım bildirimini seçiniz. İade sebebi ve ürün detayları bir sonraki adımda seçilecektir.
+                </p>
+                <div style="max-height:360px; overflow-y:auto; border:1px solid #1e293b; border-radius:8px;">
+                    <table class="items-table-compact">
+                        <thead>
+                            <tr>
+                                <th>Bildirim No</th>
+                                <th>Gönderen Toptancı / Firma</th>
+                                <th>Belge No & Tarih</th>
+                                <th>Miktar</th>
+                                <th style="text-align:right; width:130px;">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inboundNotifListBody">
+                            <tr><td colspan="5" style="text-align:center; padding:20px; color:#94a3b8;"><i class="fa-solid fa-circle-notch fa-spin"></i> Bildirimler sorgulanıyor...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ADIM 2: İADE NEDENİ VE KOLİ / KUTU SEÇİM PANELİ -->
+            <div id="inboundStepItems" style="display:none; padding:14px 18px; overflow-y:auto; flex:1;">
+                <div style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.25); border-radius:10px; padding:10px 14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <div style="font-size:0.75rem; color:#94a3b8;">Seçilen Mal Alım Bildirimi</div>
+                        <strong id="inboundSumDoc" style="color:#38bdf8; font-size:0.95rem;">-</strong>
+                        <span id="inboundSumFirm" style="color:#f8fafc; font-size:0.85rem; margin-left:10px;">-</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <label style="font-size:0.8rem; font-weight:700; color:#cbd5e1; margin:0;">İade Sebebi:</label>
+                        <select id="inboundStepReturnCause" class="form-input-compact" style="width:220px; font-weight:600;">
+                            <option value="10">10 - Satış İadesi (BKST Standart)</option>
+                            <option value="11">11 - Hatalı Mal / Fazla Sevkiyat</option>
+                            <option value="12">12 - SKT Yaklaşan / Kusurlu Ürün</option>
+                            <option value="13">13 - Ticari İptal / Anlaşmazlık</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- KOLİ FİLTRESİ VE TOPLU SEÇİM ARAÇLARI -->
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px; background:rgba(15,23,42,0.6); padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:0.84rem; font-weight:700; color:#fff; margin:0;">
+                            <input type="checkbox" id="inboundSelectAllChk" checked onchange="toggleAllInboundItems(this.checked)">
+                            Tümünü Seç / Kaldır
+                        </label>
+                        <div style="display:inline-flex; align-items:center; gap:6px;">
+                            <span style="font-size:0.78rem; color:#94a3b8;">Koli Filtresi:</span>
+                            <select id="inboundPackageFilterSelect" onchange="filterInboundItemsByPackage()" class="form-input-compact" style="width:160px; padding:3px 6px; font-size:0.78rem;">
+                                <option value="__ALL__">📦 Tüm Koliler & Kutular</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <span id="inboundSelectedBadge" style="background:rgba(16,185,129,0.2); color:#34d399; padding:4px 10px; border-radius:6px; font-weight:700; font-size:0.82rem;">0 / 0 Kutu Seçili</span>
+                    </div>
+                </div>
+
+                <div style="max-height:300px; overflow-y:auto; border:1px solid #1e293b; border-radius:8px;">
+                    <table class="items-table-compact">
+                        <thead>
+                            <tr>
+                                <th style="width:36px; text-align:center;">Seç</th>
+                                <th>Ürün Adı</th>
+                                <th>Barkod (GTIN)</th>
+                                <th>Seri No</th>
+                                <th>Parti / SKT</th>
+                                <th>Koli / Paket</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inboundItemsDetailTbody">
+                            <tr><td colspan="6" style="text-align:center; padding:20px; color:#94a3b8;"><i class="fa-solid fa-spinner fa-spin"></i> Ürün karekodları alınıyor...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="padding:10px 18px; border-top:1px solid #1e293b; display:flex; justify-content:space-between; align-items:center;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnInboundBackStep" onclick="backToInboundListStep()" style="display:none;">
+                    <i class="fa-solid fa-arrow-left"></i> Bildirim Listesine Dön
+                </button>
+                <div style="display:flex; gap:8px; margin-left:auto;">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="closeInboundModal()">Kapat</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btnApplyInboundReturn" onclick="applySelectedInboundItems()" style="display:none; background:linear-gradient(135deg, #059669, #047857); border-color:#34d399;">
+                        <i class="fa-solid fa-check"></i> Seçilenleri İade Listesine Aktar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBİL ALT NAVİGASYON -->
+        <!-- MOBİL ALT MENÜ (DOCK NAV) -->
+    <nav class="global-mobile-nav">
+        <a href="/cikis" class="global-nav-item{{ ' active' if request.path == '/cikis' else '' }}">
+            <i class="fa-solid fa-box-open"></i>
+            <span>Çıkış Okut</span>
+        </a>
+        <a href="/stok-esitleme" class="global-nav-item{{ ' active' if request.path in ['/', '/stok-esitleme'] else '' }}">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Eşitleme</span>
+        </a>
+        <a href="/depo_stoklari" class="global-nav-item{{ ' active' if request.path in ['/depo_stoklari', '/depo-stoklari'] else '' }}">
+            <i class="fa-solid fa-warehouse"></i>
+            <span>Stoklar</span>
+        </a>
+        <a href="/depo_kabul" class="global-nav-item{{ ' active' if request.path == '/depo_kabul' else '' }}">
+            <i class="fa-solid fa-boxes-packing"></i>
+            <span>Kabul</span>
+        </a>
+        {% if not session.get('mobile_quick_login') %}
+        <a href="/cikis-islemleri" class="global-nav-item{{ ' active' if request.path in ['/cikis-islemleri', '/cikis_islemleri', '/kullaniciya-satis', '/bayiye-cikis'] else '' }}">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+            <span>Satış/İade</span>
+        </a>
+        {% endif %}
+    </nav>
+
+    <script src="/static/app.js?v=20261119_v470"></script>
+    <script src="/static/device_tracker.js?v=20261020_v391"></script>
+    <script>
+        function logoutUser() {
+            if (typeof window.logoutUserFromApp === 'function') {
+                return window.logoutUserFromApp();
+            }
+            window.location.href = '/logout';
+        }
+
+        function esc(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        window.esc = esc;
+
+        let scannedItemsList = [];
+        let currentOperationType = '1';
+        let firmsCache = [];
+        let html5QrScanner = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInp = document.getElementById('documentDate');
+            if (dateInp) dateInp.value = today;
+
+            // Rastgele 8 haneli Belge No
+            const randNo = 'BEL' + Math.floor(10000000 + Math.random() * 90000000);
+            const docInp = document.getElementById('documentNo');
+            if (docInp && !docInp.value) docInp.value = randNo;
+
+            // ── İŞLEM TİPLERİ ARASI İZOLE FORM VE LİSTE STATE YÖNETİMİ ──
+            const opFormStates = {
+                '1': { docNo: '', docDate: '', firmDisplay: '', gln: '', desc: '', returnCause: '10', deactCause: '1', items: [] },
+                '2': { docNo: '', docDate: '', firmDisplay: '', gln: '', desc: '', returnCause: '10', deactCause: '1', items: [] },
+                '4': { docNo: '', docDate: '', firmDisplay: '', gln: '', desc: '', returnCause: '10', deactCause: '1', items: [] },
+                '5': { docNo: '', docDate: '', firmDisplay: '', gln: '', desc: '', returnCause: '10', deactCause: '1', items: [] }
+            };
+
+            function saveCurrentOpFormState(opType) {
+                if (!opFormStates[opType]) return;
+                opFormStates[opType] = {
+                    docNo: document.getElementById('documentNo')?.value || '',
+                    docDate: document.getElementById('documentDate')?.value || '',
+                    firmDisplay: document.getElementById('receiverFirmDisplay')?.value || '',
+                    gln: document.getElementById('receiverGln')?.value || '',
+                    desc: document.getElementById('description')?.value || '',
+                    returnCause: document.getElementById('returnCause')?.value || '10',
+                    deactCause: document.getElementById('deactivationCause')?.value || '1',
+                    items: [...scannedItemsList]
+                };
+            }
+
+            function loadOpFormState(opType) {
+                const st = opFormStates[opType];
+                if (!st) return;
+                const docInp = document.getElementById('documentNo');
+                const dateInp = document.getElementById('documentDate');
+                const firmInp = document.getElementById('receiverFirmDisplay');
+                const glnInp = document.getElementById('receiverGln');
+                const descInp = document.getElementById('description');
+                const retInp = document.getElementById('returnCause');
+                const deactInp = document.getElementById('deactivationCause');
+
+                if (docInp) docInp.value = st.docNo || ('BEL' + Math.floor(10000000 + Math.random() * 90000000));
+                if (dateInp) dateInp.value = st.docDate || new Date().toISOString().split('T')[0];
+                if (firmInp) firmInp.value = st.firmDisplay || '';
+                if (glnInp) glnInp.value = st.gln || '';
+                if (descInp) descInp.value = st.desc || '';
+                if (retInp && st.returnCause) retInp.value = st.returnCause;
+                if (deactInp && st.deactCause) deactInp.value = st.deactCause;
+
+                scannedItemsList = [...(st.items || [])];
+                renderItemsTable();
+            }
+
+            // İşlem Tipi Değiştirici
+            document.querySelectorAll('#operationPills .op-pill-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const newOp = btn.getAttribute('data-val');
+                    if (newOp === currentOperationType) return;
+                    saveCurrentOpFormState(currentOperationType);
+
+                    document.querySelectorAll('#operationPills .op-pill-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentOperationType = newOp;
+                    loadOpFormState(newOp);
+                    updateOperationSections();
+                });
+            });
+
+            // Enter tuşu ile hızlı ekleme
+            const scanInput = document.getElementById('scanInput');
+            if (scanInput) {
+                scanInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        processScanInput();
+                    }
+                });
+            }
+        });
+
+        function updateOperationSections() {
+            const retBox = document.getElementById('returnBox');
+            const deactBox = document.getElementById('deactivationBox');
+            const recBox = document.getElementById('receiverBox');
+            const btnQuickInbound = document.getElementById('btnQuickInboundSelect');
+
+            if (retBox) retBox.style.display = (currentOperationType === '2') ? 'block' : 'none';
+            if (btnQuickInbound) btnQuickInbound.style.display = (currentOperationType === '2') ? 'inline-flex' : 'none';
+            if (deactBox) deactBox.style.display = (currentOperationType === '5') ? 'block' : 'none';
+            if (recBox) recBox.style.display = (currentOperationType === '5') ? 'none' : 'block';
+        }
+
+        // BARKOD ÇÖZÜMLEME & LİSTEYE EKLEME
+        async function processScanInput() {
+            const inp = document.getElementById('scanInput');
+            const rawVal = inp.value.trim();
+            if (!rawVal) return;
+
+            showFeedback('⏳ Barkod çözümleniyor ve depodaki stok kontrol ediliyor...', '#38bdf8');
+
+            try {
+                const res = await fetch('/api/bkst/bayiye_cikis/coz', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    body: JSON.stringify({ barcode: rawVal, karekod: rawVal })
+                });
+
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    showFeedback('❌ Hata: ' + (data.error || 'Barkod deponuzdaki stoklarda bulunamadı!'), '#ef4444');
+                    inp.select();
+                    return;
+                }
+
+                const resolved = data.items || [];
+                let addedCount = 0;
+                let dupCount = 0;
+
+                resolved.forEach(item => {
+                    const hk = item.karekod || item.ham_karekod || '';
+                    if (!hk) return;
+                    const exists = scannedItemsList.some(x => (x.karekod || x.ham_karekod) === hk);
+                    if (exists) {
+                        dupCount++;
+                    } else {
+                        scannedItemsList.push(item);
+                        addedCount++;
+                    }
+                });
+
+                renderItemsTable();
+                inp.value = '';
+
+                // Canlı paket rozeti gösterimi
+                const badge = document.getElementById('carrierTypeBadge');
+                if (badge && data.carrier_type) {
+                    badge.style.display = 'inline-flex';
+                    badge.textContent = data.carrier_type.toUpperCase();
+                    badge.className = 'carrier-badge-pill badge-' + (data.carrier_type.toLowerCase() === 'palet' ? 'palet' : (data.carrier_type.toLowerCase() === 'koli' ? 'koli' : 'kutu'));
+                }
+
+                if (addedCount > 0) {
+                    showFeedback(`✅ ${addedCount} ürün listeye eklendi (${data.carrier_type || 'Kutu'}). ${dupCount > 0 ? dupCount + ' mükerrer atlandı.' : ''}`, '#34d399');
+                } else if (dupCount > 0) {
+                    showFeedback(`⚠️ Bu ürün(ler) zaten listede mevcut!`, '#fbbf24');
+                }
+            } catch (err) {
+                showFeedback('Bağlantı hatası: ' + err.message, '#ef4444');
+            }
+        }
+
+        function showFeedback(msg, color) {
+            const fb = document.getElementById('scanFeedback');
+            if (!fb) return;
+            fb.style.display = 'block';
+            fb.style.color = color || '#38bdf8';
+            fb.innerHTML = msg;
+        }
+
+        function renderItemsTable() {
+            const tbody = document.getElementById('itemsTableBody');
+            const countBadge = document.getElementById('tableCountBadge');
+            if (!tbody) return;
+
+            if (countBadge) {
+                countBadge.textContent = `${scannedItemsList.length} Ürün`;
+            }
+
+            if (scannedItemsList.length === 0) {
+                tbody.innerHTML = `
+                    <tr id="emptyTableRow">
+                        <td colspan="9" style="text-align:center; padding:30px 15px; color:#64748b;">
+                            <i class="fa-solid fa-box-open" style="font-size:1.8rem; margin-bottom:8px; display:block; opacity:0.4;"></i>
+                            Henüz ürün okutulmadı. Yukarıdaki kutudan karekod, koli veya palet okutarak listeye ekleyiniz.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            let html = '';
+            scannedItemsList.forEach((itm, idx) => {
+                const cType = (itm.carrier_type || 'kutu').toLowerCase();
+                const badgeCls = cType === 'palet' ? 'badge-palet' : (cType === 'koli' ? 'badge-koli' : 'badge-kutu');
+                const badgeLbl = cType === 'palet' ? 'PALET' : (cType === 'koli' ? 'KOLİ' : 'KUTU');
+
+                html += `
+                    <tr>
+                        <td style="text-align:center; color:#94a3b8; font-weight:700;">${idx + 1}</td>
+                        <td><span class="carrier-badge-pill ${badgeCls}">${badgeLbl}</span></td>
+                        <td style="font-weight:700; color:#f8fafc;">${esc(itm.urun_adi || 'BKÜ İlaç')}</td>
+                        <td style="font-family:monospace; color:#38bdf8;">${esc(itm.barkod || itm.gtin || '-')}</td>
+                        <td style="font-family:monospace;">${esc(itm.seri_no || '-')}</td>
+                        <td>${esc(itm.parti_no || '-')}</td>
+                        <td>${esc(itm.koli_no || itm.palet_no || itm.koli_kodu || '-')}</td>
+                        <td>${esc(itm.skt || '-')}</td>
+                        <td style="text-align:center;">
+                            <button type="button" class="btn-delete-row" onclick="removeRow(${idx})" title="Ürünü Listeden Çıkar">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function removeRow(idx) {
+            scannedItemsList.splice(idx, 1);
+            renderItemsTable();
+        }
+
+        function clearItemsList() {
+            if (scannedItemsList.length === 0) return;
+            if (confirm("Listedeki tüm ürünler temizlenecektir, onaylıyor musunuz?")) {
+                scannedItemsList = [];
+                renderItemsTable();
+                showFeedback('Liste temizlendi.', '#94a3b8');
+            }
+        }
+
+        // KAMERA İLE TARAMA
+        function toggleCameraScanner() {
+            const box = document.getElementById('cameraPreviewBox');
+            if (box.style.display === 'none') {
+                box.style.display = 'block';
+                if (!html5QrScanner) {
+                    html5QrScanner = new Html5Qrcode("camera-reader");
+                }
+                html5QrScanner.start(
+                    { facingMode: "environment" },
+                    { fps: 10, qrbox: { width: 250, height: 180 } },
+                    (decodedText) => {
+                        document.getElementById('scanInput').value = decodedText;
+                        if (document.getElementById('cbAutoAdd').checked) {
+                            processScanInput();
+                        }
+                    },
+                    () => {}
+                ).catch(err => {
+                    alert("Kamera başlatılamadı: " + err);
+                    box.style.display = 'none';
+                });
+            } else {
+                box.style.display = 'none';
+                if (html5QrScanner) {
+                    html5QrScanner.stop().catch(() => {});
+                }
+            }
+        }
+
+        // ── 🏢 BAKANLIK (BKST) CANLI FİRMA VE BAYİ ARAMA MOTORU ──
+        let liveSearchTimer = null;
+
+        function openFirmModal() {
+            document.getElementById('firmSearchModal').classList.add('active');
+            const inp = document.getElementById('firmSearchInput');
+            onLiveFirmSearch();
+            setTimeout(() => {
+                if (inp) { inp.focus(); inp.select(); }
+            }, 100);
+        }
+
+        function closeFirmModal() {
+            document.getElementById('firmSearchModal').classList.remove('active');
+        }
+
+        function onLiveFirmSearch() {
+            clearTimeout(liveSearchTimer);
+            const q = (document.getElementById('firmSearchInput')?.value || '').trim();
+            const tbody = document.getElementById('firmSearchResultsBody');
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#38bdf8; padding:18px;"><i class="fa-solid fa-spinner fa-spin"></i> BKST Bakanlık firma listesi canlı sorgulanıyor...</td></tr>';
+            }
+
+            liveSearchTimer = setTimeout(async () => {
+                try {
+                    const res = await fetch(`/api/bkst/bayiye_cikis/firmalar?query=${encodeURIComponent(q)}`);
+                    const data = await res.json();
+                    if (data.success && data.firmalar && data.firmalar.length > 0) {
+                        firmsCache = data.firmalar;
+                        renderFirms(data.firmalar);
+                    } else {
+                        if (tbody) {
+                            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#94a3b8; padding:18px;">
+                                <i class="fa-solid fa-triangle-exclamation" style="color:#fbbf24; margin-bottom:6px; display:block;"></i>
+                                "${esc(q)}" adına uygun Bakanlık veya yerel bayi kaydı bulunamadı.
+                            </td></tr>`;
+                        }
+                    }
+                } catch (err) {
+                    if (tbody) {
+                        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#ef4444; padding:18px;">Arama hatası: ${esc(err.message)}</td></tr>`;
+                    }
+                }
+            }, 250);
+        }
+        window.onLiveFirmSearch = onLiveFirmSearch;
+
+        function renderFirms(list) {
+            const tbody = document.getElementById('firmSearchResultsBody');
+            if (!tbody) return;
+            if (!list || list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#64748b; padding:16px;">Kayıt bulunamadı.</td></tr>';
+                return;
+            }
+            let html = '';
+            list.slice(0, 50).forEach(f => {
+                const gln = esc(f.gln_no || f.bayi_kodu || '-');
+                const title = esc(f.bayi_adi || '-');
+                const il = esc(f.il || '');
+                const ilce = esc(f.ilce || '');
+                const loc = (il || ilce) ? `${il} / ${ilce}` : '-';
+
+                html += `
+                    <tr>
+                        <td style="font-family:monospace; color:#38bdf8; font-weight:700;">${gln}</td>
+                        <td style="font-weight:700; color:#f8fafc;">${title}</td>
+                        <td style="color:#94a3b8;">${loc}</td>
+                        <td style="text-align:center;">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="selectFirm('${gln}', '${title.replace(/'/g, "\\'")}')" style="padding:3px 10px; font-size:0.78rem;">
+                                Seç
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function selectFirm(gln, name) {
+            document.getElementById('receiverGln').value = gln;
+            document.getElementById('receiverFirmDisplay').value = `${gln} - ${name}`;
+            closeFirmModal();
+        }
+
+        // BİLDİRİMİ GÖNDER
+        async function submitNotification() {
+            if (scannedItemsList.length === 0) {
+                alert("Lütfen önce çıkış yapılacak ürünleri okutunuz!");
+                return;
+            }
+
+            const docNo = document.getElementById('documentNo').value.trim();
+            const docDate = document.getElementById('documentDate').value.trim();
+            const receiverGln = document.getElementById('receiverGln').value.trim();
+            const receiverFirm = document.getElementById('receiverFirmDisplay').value.trim();
+            const deactCause = document.getElementById('deactivationCause').value;
+            const retCause = document.getElementById('returnCause').value;
+            const desc = document.getElementById('descriptionText').value.trim();
+
+            if (currentOperationType !== '5' && !receiverGln && !receiverFirm) {
+                alert("Lütfen alıcı firmayı seçiniz!");
+                openFirmModal();
+                return;
+            }
+            if (!docNo) {
+                alert("Lütfen belge veya irsaliye numarasını giriniz!");
+                document.getElementById('documentNo').focus();
+                return;
+            }
+
+            const btn = document.getElementById('btnSubmitNotification');
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Bildiriliyor...';
+
+            try {
+                const res = await fetch('/api/bkst/bayiye_cikis/gonder', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    body: JSON.stringify({
+                        operation_type: currentOperationType,
+                        document_no: docNo,
+                        document_date: docDate,
+                        receiver_gln: receiverGln,
+                        receiver_firm_name: receiverFirm,
+                        deactivation_cause: deactCause,
+                        return_cause: retCause,
+                        description: desc,
+                        items: scannedItemsList
+                    })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    if (typeof window.showNetworkToast === 'function') {
+                        window.showNetworkToast(data.message, 'success', 8000, { title: 'Bayiye Çıkış Başarılı' });
+                    } else {
+                        alert(data.message);
+                    }
+                    scannedItemsList = [];
+                    renderItemsTable();
+                    document.getElementById('documentNo').value = 'BEL' + Math.floor(10000000 + Math.random() * 90000000);
+                    document.getElementById('descriptionText').value = '';
+                } else {
+                    alert("Hata: " + (data.error || 'Bildirim iletilemedi.'));
+                }
+            } catch (err) {
+                alert("Ağ hatası: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        }
+
+        // ── GELEN MAL ALIM BİLDİRİMLERİNDEN TOPTANCIYA İADE YÖNETİMİ ──
+        let _rawInboundList = [];
+        let _selectedInboundHeader = null;
+        let _currentInboundDetailItems = [];
+
+        async function openInboundNotifModal() {
+            const modal = document.getElementById('inboundNotifModal');
+            if (modal) modal.classList.add('active');
+            backToInboundListStep();
+
+            const tbody = document.getElementById('inboundNotifListBody');
+            if (!tbody) return;
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px; color:#94a3b8;"><i class="fa-solid fa-circle-notch fa-spin"></i> Bakanlık mal alım bildirimleri sorgulanıyor...</td></tr>';
+
+            try {
+                const res = await fetch('/api/depo_kabul/gelen_listesi', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest'},
+                    body: JSON.stringify({sayfa: 1, limit: 30})
+                });
+                const data = await res.json();
+                const list = data.notifications || data.items || data.bildirimler || [];
+                _rawInboundList = list;
+                if (!list || list.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px; color:#94a3b8;">Deponuza ait mal alım bildirimi bulunamadı.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = list.map((item, idx) => {
+                    const hId = item.HEADERID || item.header_id || item.id || item.HeaderId || '';
+                    const bNo = esc(item.WAYBILLNUMBER || item.belge_no || item.bildirim_no || hId || '-');
+                    const firma = esc(item.SENDER || item.gonderen_firma || item.CompanyTitle || 'Toptancı Firma');
+                    const gln = esc(item.SENDERGLN || item.gonderen_gln || '');
+                    const rawDate = item.WAYBILLDATE || item.belge_tarihi || '';
+                    const docDate = typeof formatBkstDate === 'function' ? formatBkstDate(rawDate) : esc(rawDate);
+                    const count = item.PRODUCTCOUNT || item.adet || 1;
+
+                    return `<tr>
+                        <td><strong style="color:#38bdf8;">${bNo}</strong></td>
+                        <td><strong>${firma}</strong><br><small style="color:#94a3b8;">GLN: ${gln || '-'}</small></td>
+                        <td>${bNo}<br><small style="color:#94a3b8;">${docDate}</small></td>
+                        <td><span style="background:rgba(56,189,248,0.15); color:#38bdf8; padding:2px 7px; border-radius:5px; font-weight:700; font-size:0.78rem;">${count} Adet</span></td>
+                        <td style="text-align:right;">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="chooseInboundForStepTwo(${idx})" style="padding:4px 10px; font-size:0.8rem;">
+                                <i class="fa-solid fa-arrow-right"></i> İade Seç
+                            </button>
+                        </td>
+                    </tr>`;
+                }).join('');
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:20px; color:#ef4444;">Bildirimler yüklenirken hata: ${err.message}</td></tr>`;
+            }
+        }
+
+        function closeInboundModal() {
+            const modal = document.getElementById('inboundNotifModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        function backToInboundListStep() {
+            document.getElementById('inboundStepList').style.display = 'block';
+            document.getElementById('inboundStepItems').style.display = 'none';
+            document.getElementById('btnInboundBackStep').style.display = 'none';
+            document.getElementById('btnApplyInboundReturn').style.display = 'none';
+            document.getElementById('inboundModalTitle').innerHTML = '<i class="fa-solid fa-boxes-packing" style="color:#38bdf8;"></i> Gelen Mal Alım Bildiriminden İade Seç';
+        }
+
+        async function chooseInboundForStepTwo(idx) {
+            const item = _rawInboundList[idx];
+            if (!item) return;
+            _selectedInboundHeader = item;
+
+            const hId = item.HEADERID || item.header_id || item.id || item.HeaderId || '';
+            const docNo = item.WAYBILLNUMBER || item.belge_no || item.bildirim_no || '-';
+            const firma = item.SENDER || item.gonderen_firma || item.CompanyTitle || 'Toptancı Firma';
+            const gln = item.SENDERGLN || item.gonderen_gln || '';
+
+            document.getElementById('inboundStepList').style.display = 'none';
+            document.getElementById('inboundStepItems').style.display = 'block';
+            document.getElementById('btnInboundBackStep').style.display = 'inline-flex';
+            document.getElementById('btnApplyInboundReturn').style.display = 'inline-flex';
+            document.getElementById('inboundModalTitle').innerHTML = '<i class="fa-solid fa-rotate-left" style="color:#34d399;"></i> İade Edilecek Ürünleri & Kolileri Seçin';
+
+            document.getElementById('inboundSumDoc').textContent = `Belge: ${docNo}`;
+            document.getElementById('inboundSumFirm').textContent = `${firma} ${gln ? '(' + gln + ')' : ''}`;
+
+            const tbody = document.getElementById('inboundItemsDetailTbody');
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:#94a3b8;"><i class="fa-solid fa-spinner fa-spin"></i> Bildirime ait ürün detayları getiriliyor...</td></tr>';
+
+            try {
+                const res = await fetch(`/api/depo_kabul/detay/${hId}`);
+                const data = await res.json();
+                const items = data.items || data.kalemler || data.products || [];
+                _currentInboundDetailItems = items;
+
+                if (!items || items.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:#fbbf24;">Bu bildirime ait ürün kalemi bulunamadı.</td></tr>';
+                    document.getElementById('inboundSelectedBadge').textContent = '0 Kutu';
+                    return;
+                }
+
+                // Koli listesini ve her kolide kaç kutu olduğunu say
+                const pkgCountMap = {};
+                items.forEach(it => {
+                    const pkg = it.koli_kodu || it.koli_no || it["Koli Numarası"] || it.CARRIERLABEL2 || it.CARRIERLABEL1 || it.PackageNo || '';
+                    if (pkg && pkg !== '-') {
+                        pkgCountMap[pkg] = (pkgCountMap[pkg] || 0) + 1;
+                    }
+                });
+
+                const pkgSelect = document.getElementById('inboundPackageFilterSelect');
+                pkgSelect.innerHTML = `<option value="__ALL__">📦 Tüm Koliler & Kutular (${items.length} Kutu)</option>`;
+                Object.keys(pkgCountMap).forEach(pkg => {
+                    pkgSelect.innerHTML += `<option value="${esc(pkg)}">📦 Koli: ${esc(pkg)} (${pkgCountMap[pkg]} Kutu)</option>`;
+                });
+
+                renderInboundDetailTable();
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:#ef4444;">Detaylar yüklenirken hata: ${err.message}</td></tr>`;
+            }
+        }
+
+        function renderInboundDetailTable() {
+            const tbody = document.getElementById('inboundItemsDetailTbody');
+            if (!tbody) return;
+            const filterPkg = document.getElementById('inboundPackageFilterSelect')?.value || '__ALL__';
+
+            let visibleCount = 0;
+            let checkedCount = 0;
+
+            tbody.innerHTML = _currentInboundDetailItems.map((itm, idx) => {
+                const pkg = itm.koli_kodu || itm.koli_no || itm["Koli Numarası"] || itm.CARRIERLABEL2 || itm.CARRIERLABEL1 || itm.PackageNo || '-';
+                if (filterPkg !== '__ALL__' && pkg !== filterPkg) {
+                    return '';
+                }
+                visibleCount++;
+                const isChecked = itm._selected !== false; // Varsayılan olarak SEÇİLİ!
+                if (isChecked) checkedCount++;
+
+                const qr = itm.karekod || itm.Karekod || itm["Karekod"] || itm.KAREKOD || itm.Barcode || itm.barkod || '';
+                const urun = esc(itm.urun_adi || itm["Ürün Adı"] || itm.STOCKNAME || itm.ProductName || 'BKÜ İlaç');
+                const gtin = esc(itm.gtin || itm.GTIN || itm["Gtin / Barkod"] || itm.barkod || itm.BARCODE || '-');
+                const seri = esc(itm.seri_no || itm["Seri Numarası"] || itm.SERIALNUMBER || itm.SerialNo || '-');
+                const parti = esc(itm.parti_no || itm["Parti Numarası"] || itm.LOTNUMBER || itm.LotNo || '-');
+                const rawSkt = itm.skt || itm["Son Kullanma Tarihi"] || itm.SKT || itm.ExpDate || '-';
+                const skt = typeof formatBkstDate === 'function' ? formatBkstDate(rawSkt) : esc(rawSkt);
+
+                return `<tr style="cursor:pointer; ${isChecked ? 'background:rgba(56,189,248,0.08);' : 'opacity:0.6;'}" onclick="toggleInboundRow(${idx})">
+                    <td style="text-align:center;" onclick="event.stopPropagation()">
+                        <input type="checkbox" class="inbound-item-chk" data-idx="${idx}" ${isChecked ? 'checked' : ''} onchange="onInboundItemCheckChange(${idx}, this.checked)">
+                    </td>
+                    <td><strong style="color:#f8fafc;">${urun}</strong></td>
+                    <td style="font-family:monospace; color:#38bdf8; font-weight:600;">${gtin}</td>
+                    <td style="font-family:monospace; color:#cbd5e1;">${seri}</td>
+                    <td><small style="color:#94a3b8;">${parti} / ${skt}</small></td>
+                    <td><span style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); padding:3px 8px; border-radius:5px; font-size:0.78rem; font-family:monospace; color:#e2e8f0;">${pkg}</span></td>
+                </tr>`;
+            }).join('');
+
+            updateInboundSelectedBadge();
+        }
+
+        function toggleInboundRow(idx) {
+            if (_currentInboundDetailItems[idx]) {
+                const cur = _currentInboundDetailItems[idx]._selected !== false;
+                _currentInboundDetailItems[idx]._selected = !cur;
+                renderInboundDetailTable();
+            }
+        }
+
+        function onInboundItemCheckChange(idx, checked) {
+            if (_currentInboundDetailItems[idx]) {
+                _currentInboundDetailItems[idx]._selected = checked;
+            }
+            updateInboundSelectedBadge();
+        }
+
+        function toggleAllInboundItems(checked) {
+            const filterPkg = document.getElementById('inboundPackageFilterSelect')?.value || '__ALL__';
+            _currentInboundDetailItems.forEach(itm => {
+                const pkg = itm.koli_kodu || itm.koli_no || itm["Koli Numarası"] || itm.CARRIERLABEL2 || itm.CARRIERLABEL1 || itm.PackageNo || '-';
+                if (filterPkg === '__ALL__' || pkg === filterPkg) {
+                    itm._selected = checked;
+                }
+            });
+            renderInboundDetailTable();
+        }
+
+        function filterInboundItemsByPackage() {
+            renderInboundDetailTable();
+        }
+
+        function updateInboundSelectedBadge() {
+            const filterPkg = document.getElementById('inboundPackageFilterSelect')?.value || '__ALL__';
+            const selectedCnt = _currentInboundDetailItems.filter(x => x._selected !== false).length;
+            const total = _currentInboundDetailItems.length;
+            
+            let filterPkgSelected = 0;
+            let filterPkgTotal = 0;
+            _currentInboundDetailItems.forEach(itm => {
+                const pkg = itm.koli_kodu || itm.koli_no || itm["Koli Numarası"] || itm.CARRIERLABEL2 || itm.CARRIERLABEL1 || itm.PackageNo || '-';
+                if (filterPkg === '__ALL__' || pkg === filterPkg) {
+                    filterPkgTotal++;
+                    if (itm._selected !== false) filterPkgSelected++;
+                }
+            });
+
+            const badge = document.getElementById('inboundSelectedBadge');
+            if (badge) {
+                if (filterPkg !== '__ALL__') {
+                    badge.textContent = `${filterPkgSelected} / ${filterPkgTotal} Koli İçi (${selectedCnt} Toplam Seçili)`;
+                } else {
+                    badge.textContent = `${selectedCnt} / ${total} Kutu Seçili`;
+                }
+            }
+            const allChk = document.getElementById('inboundSelectAllChk');
+            if (allChk) {
+                allChk.checked = (filterPkgTotal > 0 && filterPkgSelected === filterPkgTotal);
+            }
+        }
+
+        async function selectInboundForReturn(headerId, firma, gln, docNo, docDate) {
+            _selectedInboundHeader = { HEADERID: headerId, WAYBILLNUMBER: docNo, SENDER: firma, SENDERGLN: gln, WAYBILLDATE: docDate };
+            await chooseInboundForStepTwo(0);
+        }
+        window.selectInboundForReturn = selectInboundForReturn;
+
+        function applySelectedInboundItems() {
+            if (!_selectedInboundHeader) return;
+            const selectedItems = _currentInboundDetailItems.filter(x => x._selected !== false);
+            if (selectedItems.length === 0) {
+                alert('Lütfen iade edilecek en az bir ürün veya koli seçiniz.');
+                return;
+            }
+
+            const docNo = _selectedInboundHeader.WAYBILLNUMBER || _selectedInboundHeader.belge_no || _selectedInboundHeader.bildirim_no || '';
+            const rawDate = _selectedInboundHeader.WAYBILLDATE || _selectedInboundHeader.belge_tarihi || '';
+            const firma = _selectedInboundHeader.SENDER || _selectedInboundHeader.gonderen_firma || _selectedInboundHeader.CompanyTitle || '';
+            const gln = _selectedInboundHeader.SENDERGLN || _selectedInboundHeader.gonderen_gln || '';
+            const chosenCause = document.getElementById('inboundStepReturnCause')?.value || '10';
+
+            // Ana form alanlarını doldur
+            if (docNo) document.getElementById('documentNo').value = docNo;
+            if (rawDate) {
+                try {
+                    let dStr = rawDate.split(' ')[0];
+                    if (dStr.includes('.')) {
+                        const pts = dStr.split('.');
+                        if (pts.length === 3) dStr = `${pts[2]}-${pts[1]}-${pts[0]}`;
+                    }
+                    const d = new Date(dStr);
+                    if (!isNaN(d.getTime())) {
+                        document.getElementById('documentDate').value = d.toISOString().split('T')[0];
+                    }
+                } catch (_) {}
+            }
+            if (firma) document.getElementById('receiverFirmDisplay').value = firma + (gln ? ` (${gln})` : '');
+            if (gln) document.getElementById('receiverGln').value = gln;
+            const retCauseSelect = document.getElementById('returnCause');
+            if (retCauseSelect) retCauseSelect.value = chosenCause;
+
+            let addedCount = 0;
+            selectedItems.forEach(itm => {
+                let qr = itm.karekod || itm.Karekod || itm["Karekod"] || itm.KAREKOD || itm.Barcode || itm.barkod || '';
+                const urun = itm.urun_adi || itm["Ürün Adı"] || itm.STOCKNAME || itm.ProductName || 'BKÜ İlaç';
+                const gtin = itm.gtin || itm.GTIN || itm["Gtin / Barkod"] || itm.barkod || itm.BARCODE || '';
+                const seri = itm.seri_no || itm["Seri Numarası"] || itm.SERIALNUMBER || itm.SerialNo || '';
+                const parti = itm.parti_no || itm["Parti Numarası"] || itm.LOTNUMBER || itm.LotNo || '';
+                const skt = itm.skt || itm["Son Kullanma Tarihi"] || itm.SKT || itm.ExpDate || '';
+                const koli = itm.koli_kodu || itm.koli_no || itm["Koli Numarası"] || itm.CARRIERLABEL2 || itm.CARRIERLABEL1 || itm.PackageNo || '';
+
+                if (!qr && gtin && seri) {
+                    qr = `01${gtin.padStart(14, '0')}21${seri}`;
+                } else if (!qr && gtin) {
+                    qr = gtin;
+                }
+
+                if (qr && !scannedItemsList.some(x => (x.karekod || x.barkod) === qr)) {
+                    scannedItemsList.push({
+                        karekod: qr,
+                        urun_adi: urun,
+                        barkod: gtin,
+                        gtin: gtin,
+                        seri_no: seri,
+                        parti_no: parti,
+                        skt: skt,
+                        koli_no: koli,
+                        carrier_type: (koli && koli !== '-' ? 'koli' : 'kutu')
+                    });
+                    addedCount++;
+                }
+            });
+
+            closeInboundModal();
+            renderItemsTable();
+            saveCurrentOpFormState('2');
+            showFeedback(`✅ Mal alım faturasındaki ${addedCount} adet ürün ve belge bilgileri iade formuna aktarıldı.`, '#34d399');
+        }
+    </script>
+</body>
+</html>

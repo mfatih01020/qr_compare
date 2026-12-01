@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayi Kayıt Başvurusu - QR Compare</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon.png">
+    <link rel="shortcut icon" href="/static/favicon.ico">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <!-- Google Fonts Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{var __t=localStorage.getItem("app_theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+    <link rel="stylesheet" href="/static/style.css?v=20261119_v470h">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--bg-dark, #0a0b10);
+            padding: 2rem 1rem;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-bg-decor1, .glass-bg-decor2 {
+            position: fixed;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .glass-bg-decor1 {
+            background: #38bdf8;
+            top: 10%;
+            left: 15%;
+        }
+        .glass-bg-decor2 {
+            background: #818cf8;
+            bottom: 10%;
+            right: 15%;
+        }
+
+        .register-card-wrapper {
+            width: 100%;
+            max-width: 480px;
+            padding: 2.2rem;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .brand-header i {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.4rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.4));
+        }
+
+        .brand-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .brand-header p {
+            font-size: 0.86rem;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 0.85rem;
+            font-size: 0.84rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            margin-top: 2px;
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+            accent-color: #38bdf8;
+            flex-shrink: 0;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 0.95rem;
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-register:hover:not(:disabled) {
+            background: linear-gradient(135deg, #0369a1, #1d4ed8);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(2, 132, 199, 0.45);
+        }
+
+        .btn-register:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .register-alert {
+            display: none;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .footer-links {
+            margin-top: 1.4rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.1rem;
+            font-size: 0.84rem;
+            color: #94a3b8;
+        }
+
+        .footer-links a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+            color: #7dd3fc;
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-bg-decor1"></div>
+    <div class="glass-bg-decor2"></div>
+
+    <div class="register-card-wrapper">
+        <div class="brand-header">
+            <i class="fa-solid fa-user-plus"></i>
+            <h1>QR Compare</h1>
+            <p>Yeni Bayi Kayıt Başvurusu</p>
+        </div>
+
+        <div id="registerAlert" class="register-alert"></div>
+
+        <form id="registerForm" onsubmit="handleRegisterSubmit(event)">
+            <div class="form-group">
+                <label class="form-label" for="reg_tc">
+                    <i class="fa-solid fa-id-card" style="color:#38bdf8;"></i> T.C. Kimlik No / Kullanıcı Adı
+                </label>
+                <input type="text" id="reg_tc" class="form-input" placeholder="T.C. Kimlik Numaranızı girin..." maxlength="20" required autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="reg_password">
+                    <i class="fa-solid fa-lock" style="color:#34d399;"></i> Şifre
+                </label>
+                <input type="password" id="reg_password" class="form-input" placeholder="Hesap şifrenizi belirleyin..." required autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="reg_ad_soyad">
+                    <i class="fa-solid fa-user" style="color:#818cf8;"></i> Yetkili Adı Soyadı
+                </label>
+                <input type="text" id="reg_ad_soyad" class="form-input" placeholder="Ad Soyad..." required autocomplete="name">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="reg_bayi_adi">
+                    <i class="fa-solid fa-building" style="color:#fbbf24;"></i> Bayi / Firma Adı
+                </label>
+                <input type="text" id="reg_bayi_adi" class="form-input" placeholder="Firma / Bayi Resmi Ünvanı..." required autocomplete="organization">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="reg_telefon">
+                    <i class="fa-solid fa-phone" style="color:#f472b6;"></i> Telefon Numarası
+                </label>
+                <input type="tel" id="reg_telefon" class="form-input" placeholder="05XX XXX XX XX" required autocomplete="tel">
+            </div>
+
+            <div style="margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08);">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="chk_aydinlatma" required>
+                    <span>
+                        <a href="/aydinlatma_metni" target="_blank" style="color:#38bdf8; text-decoration:underline; font-weight:600;">Aydınlatma Metnini</a> okudum, anladım ve kabul ediyorum.
+                    </span>
+                </label>
+
+                <label class="checkbox-container">
+                    <input type="checkbox" id="chk_sorumluluk" required>
+                    <span style="font-weight: 500;">
+                        Sistem üzerinden yapılacak tüm karekod, stok ve bildirim işlemlerinde doğacak her türlü yasal ve operasyonel sorumluluğu kabul ediyorum.
+                    </span>
+                </label>
+            </div>
+
+            <button type="submit" id="btnRegisterSubmit" class="btn-register">
+                <i class="fa-solid fa-paper-plane"></i> Kayıt Başvurusunu Gönder
+            </button>
+        </form>
+
+        <div class="footer-links">
+            Zaten bir bayilik hesabınız var mı? <a href="/login"><i class="fa-solid fa-arrow-right-to-bracket"></i> Giriş Yap</a>
+        </div>
+    </div>
+
+    <script>
+        function showAlert(msg, isError) {
+            const ab = document.getElementById('registerAlert');
+            ab.style.display = 'block';
+            if (isError) {
+                ab.style.background = 'rgba(239, 68, 68, 0.18)';
+                ab.style.border = '1px solid rgba(239, 68, 68, 0.45)';
+                ab.style.color = '#fca5a5';
+            } else {
+                ab.style.background = 'rgba(34, 197, 94, 0.18)';
+                ab.style.border = '1px solid rgba(34, 197, 94, 0.45)';
+                ab.style.color = '#4ade80';
+            }
+            ab.innerHTML = msg;
+        }
+
+        async function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnRegisterSubmit');
+            const alertBox = document.getElementById('registerAlert');
+            alertBox.style.display = 'none';
+
+            const tc = document.getElementById('reg_tc').value.trim();
+            const sifre = document.getElementById('reg_password').value.trim();
+            const ad_soyad = document.getElementById('reg_ad_soyad').value.trim();
+            const bayi_adi = document.getElementById('reg_bayi_adi').value.trim();
+            const telefon = document.getElementById('reg_telefon').value.trim();
+            const aydinlatma = document.getElementById('chk_aydinlatma').checked;
+            const sorumluluk = document.getElementById('chk_sorumluluk').checked;
+
+            if (!tc || !sifre || !ad_soyad || !bayi_adi || !telefon) {
+                showAlert('❌ Lütfen tüm alanları eksiksiz doldurunuz.', true);
+                return;
+            }
+
+            if (!aydinlatma || !sorumluluk) {
+                showAlert('❌ Lütfen Aydınlatma Metnini ve Sorumluluk Beyanını onaylayınız.', true);
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Başvuru İletiliyor...';
+
+            try {
+                const res = await fetch('/api/system/kayit_ol', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        tc,
+                        sifre,
+                        ad_soyad,
+                        bayi_adi,
+                        telefon,
+                        aydinlatma_onay: aydinlatma,
+                        sorumluluk_onay: sorumluluk
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    showAlert('✅ ' + (data.message || 'Kayıt başvurunuz başarıyla alındı! Yönetici onayından sonra giriş yapabileceksiniz.'), false);
+                    document.getElementById('registerForm').reset();
+                    setTimeout(() => {
+                        window.location.href = '/login';
+                    }, 3000);
+                } else {
+                    showAlert('❌ ' + (data.error || 'Başvuru iletilemedi. Lütfen bilgilerinizi kontrol ediniz.'), true);
+                }
+            } catch (err) {
+                showAlert('❌ Sunucu iletişim hatası: ' + err.message, true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kayıt Başvurusunu Gönder';
+            }
+        }
+    </script>
+</body>
+</html>

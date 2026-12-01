@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Compare - Sistem & Uygulama Ayarları</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon.png">
+    <link rel="shortcut icon" href="/static/favicon.ico">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="QR Compare">
+    <meta name="theme-color" content="#0f172a">
+    <!-- Google Fonts Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{var __t=localStorage.getItem("app_theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+    <link rel="stylesheet" href="/static/style.css?v=20261119_v470h">
+    <style>
+        .settings-nav {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #1e293b;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+        }
+        .settings-tab-btn {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #94a3b8;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .settings-tab-btn:hover {
+            color: #f8fafc;
+            border-color: #38bdf8;
+        }
+        .settings-tab-btn.active {
+            background: linear-gradient(135deg, #0284c7, #0ea5e9);
+            color: #fff;
+            border-color: #38bdf8;
+            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+        }
+        .settings-pane {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+        .settings-pane.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .settings-section-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(12px);
+        }
+        .settings-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #1e293b;
+            gap: 20px;
+        }
+        .settings-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .settings-info h4 {
+            margin: 0 0 4px 0;
+            font-size: 0.98rem;
+            color: #f8fafc;
+            font-weight: 700;
+        }
+        .settings-info p {
+            margin: 0;
+            font-size: 0.84rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #334155;
+            transition: .3s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #0284c7; }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .settings-input, .settings-select {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 9px 14px;
+            color: #f8fafc;
+            font-size: 0.92rem;
+            outline: none;
+            width: 240px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .settings-input:focus, .settings-select:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .stat-box {
+            background: #0b1329;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 4px;
+            font-family: 'Consolas', monospace;
+        }
+        .stat-lbl {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="sidebar-layout">
+    {% if session.get('impersonating_dealer') %}
+    <div id="top-impersonation-bar" style="background:linear-gradient(90deg, #b45309, #d97706); color:#fff; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; font-weight:700; font-size:0.88rem; box-shadow:0 4px 15px rgba(0,0,0,0.3); z-index:999999; position:sticky; top:0; width:100%;">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-crown" style="color:#fef08a; font-size:1.2rem;"></i>
+            <span>👑 Bayi Temsil Modu: <strong style="color:#fef08a;">{{ session.get('active_bayi_adi', 'Bayi') }}</strong> (Yönetici Test Modu)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <a href="/admin" style="background:#ffffff; color:#b45309; text-decoration:none; padding:6px 14px; border-radius:8px; font-weight:800; font-size:0.82rem; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 4px rgba(0,0,0,0.15);">
+                <i class="fa-solid fa-shield-halved"></i> Yönetim Paneline Dön
+            </a>
+            <button onclick="exitDealerImpersonation()" style="background:rgba(0,0,0,0.35); color:#fff; border:1px solid rgba(255,255,255,0.4); padding:6px 14px; border-radius:8px; font-weight:800; cursor:pointer; font-size:0.82rem; display:inline-flex; align-items:center; gap:6px;">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Temsilden Çık
+            </button>
+        </div>
+    </div>
+    <script>
+    async function exitDealerImpersonation() {
+        try {
+            await fetch('/api/admin/bayi/exit_switch', { method: 'POST' });
+        } catch (e) {
+            console.debug("Exit impersonation notice:", e);
+        }
+        window.location.href = '/admin';
+    }
+    </script>
+    {% endif %}
+    <div class="glass-bg-decor1"></div>
+    <div class="glass-bg-decor2"></div>
+
+    <div class="app-wrapper">
+        <!-- SOL SIDEBAR NAVİGASYON -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fa-solid fa-qrcode logo-icon"></i>
+                    <div>
+                        <h2>QR Compare</h2>
+                        <p>Akıllı Stok Sistemi</p>
+                    </div>
+                </div>
+                <div class="mobile-top-user-wrap" style="display:none; align-items:center; gap:8px;">
+                    <span style="font-size:0.75rem; color:#cbd5e1; background:rgba(255,255,255,0.08); padding:5px 9px; border-radius:8px; font-weight:600; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        <i class="fa-solid fa-user-circle" style="color:#38bdf8;"></i> {{ current_user_name or user_name or 'Yetkili Bayi' }}
+                    </span>
+                    <a href="/logout" onclick="logoutUser(); return false;" style="background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.4); color:#fca5a5; font-size:0.78rem; font-weight:700; padding:5px 11px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:5px;" title="Oturumu Kapat">
+                        <i class="fa-solid fa-power-off"></i> Çıkış
+                    </a>
+                </div>
+            </div>
+
+                        <nav class="sidebar-menu">
+                {% if session.get('is_admin') %}
+                <a href="/admin" class="sidebar-link" style="color:#fbbf24; font-weight:700; border-left:3px solid #f59e0b;">
+                    <i class="fa-solid fa-shield-halved" style="color:#fbbf24;"></i>
+                    <span>👑 Yönetim Paneli</span>
+                </a>
+                {% endif %}
+                <a href="/cikis" class="sidebar-link">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Barkod Okut & Çıkış</span>
+                </a>
+                <a href="/stok-esitleme" class="sidebar-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Stok & Eşitleme</span>
+                </a>
+                {% if not session.get('mobile_quick_login') %}
+                <a href="/cikis-islemleri" class="sidebar-link" title="Çıkış İşlemleri (Çiftçi & Bayi)">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Çıkış İşlemleri</span>
+                </a>
+                {% endif %}
+                <a href="/depo_stoklari" class="sidebar-link">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Depomdaki Stoklar</span>
+                </a>
+                <a href="/depo_kabul" class="sidebar-link">
+                    <i class="fa-solid fa-boxes-packing"></i>
+                    <span>Bildirim Listesi</span>
+                </a>
+                <a href="/istatistikler" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>İstatistikler & Raporlar</span>
+                </a>
+                <a href="/ayarlar" class="sidebar-link active">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-card">
+                    <div class="user-profile-info">
+                        <i class="fa-solid fa-user-circle user-avatar-icon"></i>
+                        <span id="sidebar-user-name" class="user-name-title">{{ current_user_name or user_name or 'Yetkili Bayi' }}</span>
+                    </div>
+                    <button type="button" class="btn-logout-icon" onclick="logoutUser()" title="Oturumdan Çıkış Yap">
+                        <i class="fa-solid fa-power-off"></i>
+                    </button>
+                </div>
+                <!-- 🌐 TEK VE SABİT MERKEZ SUNUCU CANLI ROZETİ -->
+                <div id="global-network-badge" class="network-badge sidebar-net-badge system-status-pill" onclick="handleNetworkBadgeClick()" title="Merkez Sunucu ve Canlı Senkronizasyon Durumu (Tıklayarak Şimdi Eşitleyin)">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="net-pulse-dot status-indicator"></span>
+                        <i class="fa-solid fa-circle-notch fa-spin net-icon" style="color: #38bdf8;"></i>
+                        <span id="network-status-text" class="net-text">Sunucu Kontrol Ediliyor...</span>
+                    </div>
+                    <span id="pending-sync-badge" class="pending-count-pill" style="display:none;">0</span>
+                </div>
+                <script>
+                    (function(){
+                        try {
+                            var raw = sessionStorage.getItem('bkst_net_pill_state');
+                            if (raw) {
+                                var st = JSON.parse(raw);
+                                if (st && (Date.now() - (st.ts || 0) < 15000)) {
+                                    var b = document.getElementById('global-network-badge');
+                                    var t = document.getElementById('network-status-text');
+                                    var ind = b ? (b.querySelector('.status-indicator') || b.querySelector('.net-pulse-dot')) : null;
+                                    var ic = b ? b.querySelector('.net-icon') : null;
+                                    if (b && t) {
+                                        b.className = 'network-badge sidebar-net-badge system-status-pill ' + (st.isOnline === true ? 'online' : (st.isOnline === 'local' ? 'waiting-tunnel' : (st.isOnline === false ? 'offline' : 'fetching')));
+                                        t.textContent = st.statusText || '';
+                                        if (ind) ind.className = 'net-pulse-dot status-indicator ' + (st.isOnline === true ? 'online' : (st.isOnline === 'local' ? 'waiting-tunnel' : (st.isOnline === false ? 'offline' : 'fetching')));
+                                        if (ic) {
+                                            if (st.isOnline === true) { ic.className = 'fa-solid fa-wifi net-icon'; ic.style.color = '#4ade80'; }
+                                            else if (st.isOnline === 'local') { ic.className = 'fa-solid fa-network-wired net-icon'; ic.style.color = '#fbbf24'; }
+                                            else if (st.isOnline === false) { ic.className = 'fa-solid fa-wifi-slash net-icon'; ic.style.color = '#f87171'; }
+                                        }
+                                    }
+                                }
+                            }
+                        } catch(e){}
+                    })();
+                </script>
+                <div class="version-pill" onclick="showVersionModal()" title="Sürüm Bilgisi">
+                    <i class="fa-solid fa-code-branch" style="color: #38bdf8;"></i>
+                    <span id="versionText">{{ current_app_version or version_code or 'v3.9.0' }}</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- SAĞ ANA İÇERİK -->
+        <main class="main-content">
+            <header class="content-header" style="margin-bottom: 20px;">
+                <div class="header-title-box">
+                    <h1 style="display:flex; align-items:center; gap:10px;">
+                        <i class="fa-solid fa-sliders" style="color:#38bdf8;"></i>
+                        Sistem & Uygulama Ayarları
+                    </h1>
+                    
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button type="button" class="btn btn-success" onclick="saveAllSettings()" style="padding:10px 20px; font-weight:700;">
+                        <i class="fa-solid fa-floppy-disk"></i> Ayarları Kaydet
+                    </button>
+                </div>
+            </header>
+
+            <!-- AYARLAR SEKMELERİ -->
+            <div class="settings-nav">
+                <button type="button" class="settings-tab-btn active" onclick="switchTab('genel')">
+                    <i class="fa-solid fa-desktop"></i> 1. Genel & Arayüz
+                </button>
+                <button type="button" class="settings-tab-btn" onclick="switchTab('tarama')">
+                    <i class="fa-solid fa-barcode"></i> 2. Tarama & Donanım
+                </button>
+                <button type="button" class="settings-tab-btn" onclick="switchTab('sunucu')">
+                    <i class="fa-solid fa-cloud"></i> 3. Sunucu & Senkronizasyon
+                </button>
+                {% if session.get('is_admin') %}
+                <button type="button" class="settings-tab-btn" onclick="switchTab('bkst')">
+                    <i class="fa-solid fa-building-columns"></i> 4. Bakanlık (BKST)
+                </button>
+                <button type="button" class="settings-tab-btn" onclick="switchTab('ddos')">
+                    <i class="fa-solid fa-shield-halved"></i> 5. DDoS & Güvenlik Kalkanı
+                </button>
+                {% endif %}
+            </div>
+
+            <!-- TAB 1: GENEL & ARAYÜZ -->
+            <div class="settings-pane active" id="pane-genel">
+                <div class="settings-section-card">
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Barkod Okuma Ses Efekti (Bip / Çan)</h4>
+                            <p>Barkod veya karekod başarılı şekilde okutulduğunda sesli onay verir.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfg_ses_efekti_aktif" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Titreşimli Geri Bildirim</h4>
+                            <p>Mobil tarayıcı veya el terminallerinde okutma anında titreşimle uyarır.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfg_titresim_aktif" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Mükerrer (Tekrar) Okutma Uyarısı</h4>
+                            <p>Daha önce listeye eklenmiş bir ürün tekrar okutulduğunda sesli ve görsel ikaz verir.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfg_tekrar_okutma_uyarisi" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Tablolarda Sayfa Başına Kayıt</h4>
+                            <p>Çıkış ve depo listelerinde sayfa başına gösterilecek ürün adedi.</p>
+                        </div>
+                        <select id="cfg_sayfa_basi_kayit" class="settings-select">
+                            <option value="10">10 Kayıt</option>
+                            <option value="25" selected>25 Kayıt</option>
+                            <option value="50">50 Kayıt</option>
+                            <option value="100">100 Kayıt</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Arayüz Renk & Gece Teması</h4>
+                            <p>Ekran kontrastı ve renk paletini belirler.</p>
+                        </div>
+                        <select id="cfg_tema_rengi" class="settings-select">
+                            <option value="dark_neon" selected>🌌 Derin Gece & Siber Mavi (Önerilen)</option>
+                            <option value="deep_black">🖤 Saf Siyah (Zifiri OLED Siyahı)</option>
+                            <option value="emerald_nature">🌿 Zümrüt Doğa & Ziraat Teması (Özel Renk)</option>
+                            <option value="contrast">⚡ Yüksek Kontrast & Keskin Sarı</option>
+                            <option value="light">☀️ Aydınlık Tema (Gündüz Modu)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: TARAMA & AKILLI ALGILAMA -->
+            <div class="settings-pane" id="pane-tarama">
+                <div class="settings-section-card">
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Akıllı Otomatik Paket Algılama Motoru</h4>
+                            <p>Koli veya kutu seçimi sormadan; okutulan etiket formatından (Kutu, Koli veya Palet) olduğunu otomatik tespit eder.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfg_otomatik_paket_algilama" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Seri Hızlı Ekleme Modu</h4>
+                            <p>Karekod tarandığında Enter tuşuna basmaya gerek kalmadan ürünü otomatik ekler.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfg_seri_ekleme_modu" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Barkod Okuyucu Giriş Gecikmesi (Buffer)</h4>
+                            <p>Fiziksel el terminali ve USB optik okuyucularda karakter bekleme süresi (milisaniye).</p>
+                        </div>
+                        <select id="cfg_barkod_gecikme_ms" class="settings-select">
+                            <option value="50">50 ms (Çok Hızlı Lazer Okuyucu)</option>
+                            <option value="80" selected>80 ms (Standart USB Okuyucu)</option>
+                            <option value="150">150 ms (Bluetooth / Kablosuz Okuyucu)</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Kamera Tarama Çözünürlüğü</h4>
+                            <p>Dahili web kamerası veya telefon kamerası ile okuma çözünürlüğü.</p>
+                        </div>
+                        <select id="cfg_kamera_cozunurluk" class="settings-select">
+                            <option value="auto" selected>Otomatik (En İyi Performans)</option>
+                            <option value="720p">HD 720p</option>
+                            <option value="1080p">Full HD 1080p (Yüksek Hassasiyet)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: SUNUCU & SENKRONİZASYON -->
+            <div class="settings-pane" id="pane-sunucu">
+                <div class="settings-section-card">
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Merkez Sunucu Adresi (URL)</h4>
+                            <p>İstemcinin bağlanacağı yerel IP adresi veya Cloudflare tünel adresi.</p>
+                        </div>
+                        {% if session.get('is_admin') %}
+                        <input type="text" id="cfg_merkez_sunucu_url" class="settings-input" style="width:320px;" placeholder="Örn: https://sunucu-adresi.trycloudflare.com">
+                        {% else %}
+                        <input type="text" id="cfg_merkez_sunucu_url" class="settings-input" style="width:320px; background:#1e293b; color:#94a3b8; cursor:not-allowed;" readonly disabled title="Merkez sunucu adresi yalnızca sistem yöneticisi tarafından değiştirilebilir.">
+                        <small style="color:#64748b; margin-left:8px;">🔒 Sabit (Yalnızca Admin Değiştirebilir)</small>
+                        {% endif %}
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Akıllı Sunucu Keşfi (LAN + Firebase RTDB)</h4>
+                            <p>Sunucu tüneli veya IP adresi değiştiğinde istemcinin otomatik olarak yeni adresi keşfetmesini sağlar.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfg_otomatik_sunucu_kesfi" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Arka Plan Senkronizasyon Periyodu</h4>
+                            <p>İnternet varken bekleyen çıkışların ana sunucuya iletilme sıklığı.</p>
+                        </div>
+                        <select id="cfg_sync_interval_sec" class="settings-select">
+                            <option value="15">15 Saniye (Çok Hızlı)</option>
+                            <option value="20" selected>20 Saniye (Standart)</option>
+                            <option value="60">60 Saniye (Düşük Ağ Trafiği)</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Hemen Şimdi Sunucuyla Eşitle</h4>
+                            <p>Tüm bekleyen çıkış kayıtlarını ve depo verilerini anında merkez sunucu ile doğrular.</p>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="window.triggerServerSync()" style="padding:8px 16px;">
+                            <i class="fa-solid fa-arrows-rotate"></i> Şimdi Eşitle
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {% if session.get('is_admin') %}
+            <!-- TAB 4: BAKANLIK (BKST) -->
+            <div class="settings-pane" id="pane-bkst">
+                <div class="settings-section-card">
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Bakanlık Kullanıcı Adı (TC No / Vergi No)</h4>
+                            <p>BKST sistemine kayıtlı resmi yetkili kullanıcı adı.</p>
+                        </div>
+                        <input type="text" id="cfg_bkst_kullanici_adi" class="settings-input" placeholder="TC / Vergi No">
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Bakanlık Şifresi</h4>
+                            <p>BKST resmi giriş şifresi (AES-256 ile şifrelenerek güvenle saklanır).</p>
+                        </div>
+                        <input type="password" id="cfg_bkst_sifre" class="settings-input" placeholder="Değiştirmek için yeni şifre girin">
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Yetkili GLN Numarası</h4>
+                            <p>Bayinize ait 13 haneli resmi GLN (Global Location Number).</p>
+                        </div>
+                        <input type="text" id="cfg_bkst_gln_no" class="settings-input" placeholder="8680000000000">
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Bakanlık Depo Adres ID</h4>
+                            <p>Bakanlık sistemindeki yetkili depo adres GUID kimliği.</p>
+                        </div>
+                        <input type="text" id="cfg_bkst_adres_id" class="settings-input" placeholder="8aaf058e-...">
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Açılışta Otomatik Depo Stok Taraması</h4>
+                            <p>Uygulama başlatıldığında Bakanlık'taki güncel depo stoklarını arka planda sorgular.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfg_bkst_otomatik_tarama" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: DDOS & GÜVENLİK KALKANI -->
+            <div class="settings-pane" id="pane-ddos">
+                <div class="settings-section-card">
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>DDoS & Hacimsel Saldırı Kalkanı</h4>
+                            <p>Mikrosaniye seviyesinde (< 0.005 ms) çalışan yüksek performanslı token bucket filtresi. Sunucuyu yavaşlatmadan flood ve bot saldırılarını engeller.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="cfg_ddos_kalkan_aktif" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Dakikalık İstek Sınırı (IP Başına)</h4>
+                            <p>Tek bir istemci IP adresinin 1 dakikada yapabileceği maksimum istek adedi.</p>
+                        </div>
+                        <select id="cfg_ddos_limit_dakika" class="settings-select">
+                            <option value="120">120 İstek / Dakika</option>
+                            <option value="180" selected>180 İstek / Dakika (Standart)</option>
+                            <option value="300">300 İstek / Dakika (Yüksek)</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Ani Patlama (Burst) Eşiği</h4>
+                            <p>2 saniye içinde yapılabilecek maksimum ani istek sayısı. Eşiği aşan IP anında cezalandırılır.</p>
+                        </div>
+                        <select id="cfg_ddos_burst_limit" class="settings-select">
+                            <option value="25">25 İstek / 2 Saniye</option>
+                            <option value="35" selected>35 İstek / 2 Saniye (Önerilen)</option>
+                            <option value="50">50 İstek / 2 Saniye</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Ceza (Jail) ve Engelleme Süresi</h4>
+                            <p>Saldırı yapan veya limitleri aşan IP adresinin sistemden tamamen engelleneceği süre.</p>
+                        </div>
+                        <select id="cfg_ddos_ceza_suresi" class="settings-select">
+                            <option value="60">1 Dakika (60 sn)</option>
+                            <option value="180" selected>3 Dakika (180 sn)</option>
+                            <option value="300">5 Dakika (300 sn)</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h4>Aktif IP Engellerini Sıfırla</h4>
+                            <p>Kara listede bulunan tüm geçici IP engellemelerini derhal kaldırır.</p>
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="clearDdosBans()" style="padding:8px 16px;">
+                            <i class="fa-solid fa-unlock"></i> Engelleri Temizle
+                        </button>
+                    </div>
+
+                    <h4 style="margin:24px 0 10px 0; color:#38bdf8; font-size:1.05rem; display:flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-chart-line"></i> Canlı Güvenlik Kalkanı İstatistikleri
+                    </h4>
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <div class="stat-num" id="stat_inspected">0</div>
+                            <div class="stat-lbl">İncelenen Toplam İstek</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num" id="stat_blocked" style="color:#f87171;">0</div>
+                            <div class="stat-lbl">Engellenen Saldırı Sayısı</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num" id="stat_jailed" style="color:#fbbf24;">0</div>
+                            <div class="stat-lbl">Aktif Cezalı IP Sayısı</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+    <script src="/static/device_tracker.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAllSettings();
+        });
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.settings-tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.settings-pane').forEach(p => p.classList.remove('active'));
+
+            const activeBtn = Array.from(document.querySelectorAll('.settings-tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+            if (activeBtn) activeBtn.classList.add('active');
+
+            const targetPane = document.getElementById('pane-' + tabId);
+            if (targetPane) targetPane.classList.add('active');
+        }
+
+        // ── GÜVENLİ VE HATA VERMEYEN FORM YARDIMCILARI ──
+        function getVal(id, defaultVal = '') {
+            const el = document.getElementById(id);
+            return el ? el.value.trim() : defaultVal;
+        }
+        function getInt(id, defaultVal = 0) {
+            const el = document.getElementById(id);
+            return el ? parseInt(el.value, 10) || defaultVal : defaultVal;
+        }
+        function getChecked(id, defaultVal = false) {
+            const el = document.getElementById(id);
+            return el ? el.checked : defaultVal;
+        }
+        function setVal(id, val) {
+            const el = document.getElementById(id);
+            if (el && val !== undefined && val !== null) el.value = String(val);
+        }
+        function setChecked(id, val) {
+            const el = document.getElementById(id);
+            if (el) el.checked = !!val;
+        }
+
+        async function loadAllSettings() {
+            try {
+                const res = await fetch('/api/system/settings');
+                const data = await res.json();
+                if (!data.success) return;
+
+                const s = data.settings || {};
+
+                // Genel
+                setChecked('cfg_ses_efekti_aktif', s.ses_efekti_aktif !== false);
+                setChecked('cfg_titresim_aktif', s.titresim_aktif !== false);
+                setChecked('cfg_tekrar_okutma_uyarisi', s.tekrar_okutma_uyarisi !== false);
+                if (s.sayfa_basi_kayit) {
+                    setVal('cfg_sayfa_basi_kayit', s.sayfa_basi_kayit);
+                    localStorage.setItem('sayfa_basi_kayit', String(s.sayfa_basi_kayit));
+                }
+                if (s.tema_rengi) setVal('cfg_tema_rengi', s.tema_rengi);
+
+                // Tarama
+                setChecked('cfg_otomatik_paket_algilama', s.otomatik_paket_algilama !== false);
+                setChecked('cfg_seri_ekleme_modu', s.seri_ekleme_modu !== false);
+                if (s.barkod_gecikme_ms) setVal('cfg_barkod_gecikme_ms', s.barkod_gecikme_ms);
+                if (s.kamera_cozunurluk) setVal('cfg_kamera_cozunurluk', s.kamera_cozunurluk);
+
+                // Sunucu
+                if (s.merkez_sunucu_url) setVal('cfg_merkez_sunucu_url', s.merkez_sunucu_url);
+                setChecked('cfg_otomatik_sunucu_kesfi', s.otomatik_sunucu_kesfi !== false);
+                if (s.sync_interval_sec) setVal('cfg_sync_interval_sec', s.sync_interval_sec);
+
+                // BKST (Mevcutsa doldur)
+                if (s.bkst_kullanici_adi) setVal('cfg_bkst_kullanici_adi', s.bkst_kullanici_adi);
+                if (s.bkst_gln_no) setVal('cfg_bkst_gln_no', s.bkst_gln_no);
+                if (s.bkst_adres_id) setVal('cfg_bkst_adres_id', s.bkst_adres_id);
+                setChecked('cfg_bkst_otomatik_tarama', s.bkst_otomatik_tarama !== false);
+
+                // DDoS (Mevcutsa doldur)
+                setChecked('cfg_ddos_kalkan_aktif', s.ddos_kalkan_aktif !== false);
+                if (s.ddos_limit_dakika) setVal('cfg_ddos_limit_dakika', s.ddos_limit_dakika);
+                if (s.ddos_burst_limit) setVal('cfg_ddos_burst_limit', s.ddos_burst_limit);
+                if (s.ddos_ceza_suresi) setVal('cfg_ddos_ceza_suresi', s.ddos_ceza_suresi);
+
+                const dStats = s.ddos_stats || {};
+                const elInsp = document.getElementById('stat_inspected');
+                const elBlock = document.getElementById('stat_blocked');
+                const elJail = document.getElementById('stat_jailed');
+                if (elInsp) elInsp.textContent = (dStats.total_inspected || 0).toLocaleString('tr-TR');
+                if (elBlock) elBlock.textContent = (dStats.total_blocked || 0).toLocaleString('tr-TR');
+                if (elJail) elJail.textContent = (dStats.active_bans_count || 0).toLocaleString('tr-TR');
+            } catch (err) {
+                console.error("Ayarlar yüklenemedi:", err);
+            }
+        }
+
+        async function saveAllSettings() {
+            const btnSave = document.querySelector('button[onclick="saveAllSettings()"]');
+            const origHtml = btnSave ? btnSave.innerHTML : '';
+            if (btnSave) {
+                btnSave.disabled = true;
+                btnSave.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Kaydediliyor...';
+            }
+
+            const payload = {
+                // Genel
+                ses_efekti_aktif: getChecked('cfg_ses_efekti_aktif', true),
+                titresim_aktif: getChecked('cfg_titresim_aktif', true),
+                tekrar_okutma_uyarisi: getChecked('cfg_tekrar_okutma_uyarisi', true),
+                sayfa_basi_kayit: getInt('cfg_sayfa_basi_kayit', 50),
+                tema_rengi: getVal('cfg_tema_rengi', 'dark_neon'),
+
+                // Tarama
+                otomatik_paket_algilama: getChecked('cfg_otomatik_paket_algilama', true),
+                seri_ekleme_modu: getChecked('cfg_seri_ekleme_modu', true),
+                barkod_gecikme_ms: getInt('cfg_barkod_gecikme_ms', 50),
+                kamera_cozunurluk: getVal('cfg_kamera_cozunurluk', '1280x720'),
+
+                // Sunucu
+                merkez_sunucu_url: getVal('cfg_merkez_sunucu_url', ''),
+                otomatik_sunucu_kesfi: getChecked('cfg_otomatik_sunucu_kesfi', true),
+                sync_interval_sec: getInt('cfg_sync_interval_sec', 10)
+            };
+
+            // Yalnızca admin paneli / admin oturumu alanları DOM'da mevcutsa ekle:
+            if (document.getElementById('cfg_bkst_kullanici_adi')) {
+                payload.bkst_kullanici_adi = getVal('cfg_bkst_kullanici_adi');
+                payload.bkst_sifre = getVal('cfg_bkst_sifre');
+                payload.bkst_gln_no = getVal('cfg_bkst_gln_no');
+                payload.bkst_adres_id = getVal('cfg_bkst_adres_id');
+                payload.bkst_otomatik_tarama = getChecked('cfg_bkst_otomatik_tarama', true);
+            }
+
+            if (document.getElementById('cfg_ddos_kalkan_aktif')) {
+                payload.ddos_kalkan_aktif = getChecked('cfg_ddos_kalkan_aktif', true);
+                payload.ddos_limit_dakika = getInt('cfg_ddos_limit_dakika', 180);
+                payload.ddos_burst_limit = getInt('cfg_ddos_burst_limit', 35);
+                payload.ddos_ceza_suresi = getInt('cfg_ddos_ceza_suresi', 180);
+            }
+
+            try {
+                const res = await fetch('/api/system/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    if (typeof window.showNetworkToast === 'function') {
+                        window.showNetworkToast('✅ ' + (data.message || 'Ayarlar başarıyla kaydedildi.'), 'success', 5000, { title: 'Ayarlar Kaydedildi' });
+                    } else {
+                        alert(data.message || 'Ayarlar başarıyla kaydedildi.');
+                    }
+                    // 🎨 Temayı YALNIZCA KAYDET BUTONUNA BASILDIĞINDA uygula:
+                    if (window.applyAppTheme && payload.tema_rengi) {
+                        window.applyAppTheme(payload.tema_rengi);
+                    }
+                    if (payload.sayfa_basi_kayit) {
+                        localStorage.setItem('sayfa_basi_kayit', String(payload.sayfa_basi_kayit));
+                    }
+                    loadAllSettings();
+                } else {
+                    alert('Hata: ' + (data.error || 'Kaydedilemedi'));
+                }
+            } catch (err) {
+                alert('Ağ hatası: ' + err.message);
+            } finally {
+                if (btnSave) {
+                    btnSave.disabled = false;
+                    btnSave.innerHTML = origHtml;
+                }
+            }
+        }
+
+        async function clearDdosBans() {
+            if (!confirm("Tüm geçici DDoS engellerini kaldırmak istiyor musunuz?")) return;
+            try {
+                const res = await fetch('/api/system/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    body: JSON.stringify({ clear_ddos_bans: true })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert("Tüm IP engelleri başarıyla temizlendi.");
+                    loadAllSettings();
+                }
+            } catch (err) {
+                alert("Hata: " + err.message);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konsept 3: Kompakt Kokpit - Sistemden Çıkacaklar Listesi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="concept-switcher-bar">
+    <div style="font-weight: 700; color: #10b981;">DEMO PROTOTİP: Kompakt Sıfır-Kaydırma (100vh) Depo Kokpiti</div>
+    <nav class="concept-nav-links" aria-label="Konseptler">
+      <span style="font-size: 11px; color: #64748b; margin-right: 4px;">Konsept Değiştir:</span>
+      <a href="../konsept_1_kurumsal_erp/cikis_listesi.html">1. Kurumsal ERP</a>
+      <a href="../konsept_2_fluent_desktop/cikis_listesi.html">2. Fluent Desktop</a>
+      <a href="cikis_listesi.html" class="active">3. Kompakt Kokpit</a>
+      <a href="../KARŞILASTIRMA.md" style="color: #f59e0b; font-weight: 600;">📊 Karşılaştırma Raporu</a>
+    </nav>
+  </header>
+
+  <header class="cockpit-topbar">
+    <div class="cockpit-brand">
+      <a href="cikis.html" class="cockpit-btn cockpit-btn-secondary" style="height: 36px; gap: 6px;">
+        ← Barkod Okutmaya Dön
+      </a>
+      <div style="margin-left: 10px;">
+        <div style="font-weight: 700; font-size: 14px;">Sistemden Çıkacaklar Listesi (12 Adet)</div>
+        <div style="font-size: 11px; color: var(--cockpit-text-muted);">Bakanlığa Bildirim Öncesi Nihai Kontrol</div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <button class="cockpit-btn cockpit-btn-excel" onclick="alert('Excel İndirildi.')">Excel İndir</button>
+      <button class="cockpit-btn cockpit-btn-primary" onclick="alert('Bakanlık bildirimi tamamlandı.')">Bakanlığa Gönder (12)</button>
+    </div>
+  </header>
+
+  <main style="padding: 12px; height: calc(100vh - 84px); display: flex; flex-direction: column; gap: 12px; overflow: hidden;">
+
+    <!-- Özet Sayaç Barı -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+      <div class="cockpit-counter-box">
+        <div class="cockpit-counter-lbl">Toplam Çıkış</div>
+        <div class="cockpit-counter-val" style="color: #38bdf8;">12 Kutu</div>
+      </div>
+      <div class="cockpit-counter-box">
+        <div class="cockpit-counter-lbl">Ambalaj Sayısı</div>
+        <div class="cockpit-counter-val">3 Koli</div>
+      </div>
+      <div class="cockpit-counter-box">
+        <div class="cockpit-counter-lbl">Farklı Ürün</div>
+        <div class="cockpit-counter-val">5 Çeşit</div>
+      </div>
+      <div class="cockpit-counter-box">
+        <div class="cockpit-counter-lbl">BKST Doğrulama</div>
+        <div class="cockpit-counter-val" style="color: var(--cockpit-success);">%100 Tamam</div>
+      </div>
+    </div>
+
+    <!-- Tablo Alanı (Sadece Tablo Kayar) -->
+    <div class="cockpit-table-scroll">
+      <table class="cockpit-table">
+        <thead>
+          <tr>
+            <th style="width: 45px;">#</th>
+            <th>Ürün Adı</th>
+            <th>GTIN Barkod</th>
+            <th>Seri No</th>
+            <th>Parti No</th>
+            <th>Koli No</th>
+            <th>Son Kullanma Tarihi</th>
+            <th style="text-align: right; width: 90px;">İşlem</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>KORFOSAT 48 SL 5LT</strong></td>
+            <td>08693814003538</td>
+            <td><code>SN-20261103-8841</code></td>
+            <td>P-4402</td>
+            <td>KOLI-01</td>
+            <td>11.05.2030</td>
+            <td style="text-align: right;"><button class="cockpit-btn cockpit-btn-danger-soft" style="height: 26px; padding: 0 6px;" onclick="this.closest('tr').remove()">Kaldır</button></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>KORFOSAT 48 SL 5LT</strong></td>
+            <td>08693814003538</td>
+            <td><code>SN-20261103-8842</code></td>
+            <td>P-4402</td>
+            <td>KOLI-01</td>
+            <td>11.05.2030</td>
+            <td style="text-align: right;"><button class="cockpit-btn cockpit-btn-danger-soft" style="height: 26px; padding: 0 6px;" onclick="this.closest('tr').remove()">Kaldır</button></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>Agnoround 20x1 LT</strong></td>
+            <td>08699258170119</td>
+            <td><code>SN-20261103-8840</code></td>
+            <td>P-4401</td>
+            <td>KOLI-02</td>
+            <td>05.08.2030</td>
+            <td style="text-align: right;"><button class="cockpit-btn cockpit-btn-danger-soft" style="height: 26px; padding: 0 6px;" onclick="this.closest('tr').remove()">Kaldır</button></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>ALCINE EXTRA 1 Lt</strong></td>
+            <td>08697450553730</td>
+            <td><code>SN-20261103-8839</code></td>
+            <td>P-3912</td>
+            <td>KOLI-03</td>
+            <td>22.07.2027</td>
+            <td style="text-align: right;"><button class="cockpit-btn cockpit-btn-danger-soft" style="height: 26px; padding: 0 6px;" onclick="this.closest('tr').remove()">Kaldır</button></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>KORTAC 100 EC 1 LT</strong></td>
+            <td>08693814003187</td>
+            <td><code>SN-20261103-8838</code></td>
+            <td>P-1184</td>
+            <td>-</td>
+            <td>03.07.2027</td>
+            <td style="text-align: right;"><button class="cockpit-btn cockpit-btn-danger-soft" style="height: 26px; padding: 0 6px;" onclick="this.closest('tr').remove()">Kaldır</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</body>
+</html>

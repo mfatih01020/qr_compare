@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Compare - Bayi Kurulum Paketi</title>
+    <link rel="icon" type="image/png" href="/static/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-base: #090d16;
+            --card-bg: #0f172a;
+            --border-col: #1e293b;
+            --accent-blue: #0284c7;
+            --accent-cyan: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success-green: #10b981;
+            --warning-amber: #f59e0b;
+            --danger-red: #ef4444;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #1e293b 0%, var(--bg-base) 70%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 580px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-col);
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, #0284c7, #38bdf8, #10b981);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .logo-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px; height: 64px;
+            border-radius: 16px;
+            background: rgba(2, 132, 199, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent-cyan);
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+        .title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .info-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-col);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: var(--text-muted); }
+        .info-value { font-weight: 700; color: var(--text-main); }
+        .badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .btn-download {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 16px 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.4);
+            transition: all 0.2s ease;
+            margin-bottom: 24px;
+        }
+        .btn-download:hover {
+            background: linear-gradient(135deg, #0369a1, #0284c7);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(2, 132, 199, 0.6);
+        }
+        .steps {
+            background: rgba(2, 132, 199, 0.05);
+            border: 1px dashed rgba(56, 189, 248, 0.3);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+        }
+        .steps-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+        .step-item:last-child { margin-bottom: 0; }
+        .step-num {
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--accent-cyan);
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .footer-notice {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .error-card {
+            text-align: center;
+            padding: 30px 10px;
+        }
+        .error-icon {
+            font-size: 48px;
+            color: var(--danger-red);
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if is_valid %}
+            <div class="header">
+                <div class="logo-wrap">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <h1 class="title">QR Compare</h1>
+                <p class="subtitle">BKST Akıllı Stok ve Karekod Sistemi - Bayi Kurulumu</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-row">
+                    <span class="info-label"><i class="fa-solid fa-store"></i> Bayi Adı</span>
+                    <span class="info-value">{{ bayi_adi or 'Yetkili Bayi' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fa-solid fa-code-branch"></i> Kurulacak Sürüm</span>
+                    <span class="info-value"><span class="badge">{{ release_version or 'v4.6.4' }}</span></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fa-solid fa-clock"></i> Link Geçerlilik Süresi</span>
+                    <span class="info-value" style="color:var(--warning-amber);">{{ expires_in or '24 Saat' }}</span>
+                </div>
+            </div>
+
+            <a href="/download/bayi-kurulum/start?token={{ token }}" class="btn-download">
+                <i class="fa-solid fa-download"></i> QR Compare İndir ve Kur
+            </a>
+
+            <div class="steps">
+                <div class="steps-title">
+                    <i class="fa-solid fa-circle-info"></i> 3 Adımda Kolay Kurulum:
+                </div>
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <div>Yukarıdaki butona tıklayarak kurulum paketini bilgisayarınıza indirin.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <div>İndirilen ZIP dosyasını açıp içindeki <strong>Kurulum.bat</strong> veya <strong>QR_Compare.exe</strong> dosyasını çalıştırın.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <div>Masaüstünüzde otomatik oluşan <strong>"QR Compare"</strong> kısayoluna çift tıklayarak sistemi kullanmaya başlayın!</div>
+                </div>
+            </div>
+
+            <p class="footer-notice">
+                <i class="fa-solid fa-shield-halved"></i> Bu indirme bağlantısı yalnızca size özeldir ve tek kullanımlıktır.
+            </p>
+        {% else %}
+            <div class="error-card">
+                <div class="error-icon">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                </div>
+                <h2 style="font-family:'Outfit'; font-size:22px; margin-bottom:12px;">İndirme Bağlantısı Geçersiz</h2>
+                <p style="color:var(--text-muted); font-size:14px; line-height:1.6; margin-bottom:20px;">
+                    {{ error_msg or 'Bu indirme linkinin kullanım süresi dolmuş veya daha önce kullanılmış.' }}
+                </p>
+                <div style="background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); border-radius:12px; padding:14px; font-size:13px; color:#fca5a5;">
+                    Lütfen yeni bir indirme bağlantısı için sistem yöneticiniz ile iletişime geçiniz.
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

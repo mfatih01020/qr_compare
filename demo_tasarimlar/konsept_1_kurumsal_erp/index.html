@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 Yönetim & Depo Kokpiti | ERP Kurumsal Kokpit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. SÜPER ADMİN / BAYİ TEMSİL MODU BARI -->
+    <div class="impersonation-bar" id="impersonationBar">
+        <div class="impersonation-info">
+            <span class="impersonation-badge">👑 SÜPER ADMİN MODU</span>
+            <span>Şu an <strong>Antalya Tarım A.Ş. (GLN: 8680001234567)</strong> bayisi adına işlem yapıyorsunuz.</span>
+        </div>
+        <div class="impersonation-actions">
+            <a href="index.html" class="btn btn-sm btn-ghost-white">Süper Admin Paneline Dön</a>
+            <button class="btn btn-sm btn-danger" onclick="exitImpersonation()">Temsilden Çık</button>
+        </div>
+    </div>
+
+    <!-- 2. ANA YERLEŞİM -->
+    <div class="app-layout">
+        
+        <!-- YAN MENÜ -->
+        <aside class="sidebar" id="appSidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <div class="brand-icon">BK</div>
+                    <div class="brand-text">
+                        <span class="brand-name">BKST ERP</span>
+                        <span class="brand-tag">Masaüstü v3.9</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+    <a href="index.html" class="sidebar-nav-item active">
+        <i class="fa-solid fa-crown" style="color:#d97706;"></i>
+        <span>👑 Yönetim Paneli</span>
+    </a>
+    <a href="cikis.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-box-open"></i>
+        <span>Barkod Okut & Çıkış</span>
+    </a>
+    <a href="stok_esitleme.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Stok & Eşitleme</span>
+    </a>
+    <a href="cikis_islemleri.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-truck-ramp-box"></i>
+        <span>Çıkış İşlemleri</span>
+    </a>
+    <a href="depo_stoklari.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-warehouse"></i>
+        <span>Depomdaki Stoklar</span>
+    </a>
+    <a href="depo_kabul.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-boxes-packing"></i>
+        <span>Bildirim Listesi</span>
+    </a>
+    <a href="istatistikler.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>İstatistikler & Raporlar</span>
+    </a>
+    <a href="ayarlar.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-gear"></i>
+        <span>Ayarlar</span>
+    </a>
+</nav>
+
+            <div class="sidebar-footer">
+                <div class="sync-status" onclick="triggerCentralSync()">
+                    <span class="status-pulse-dot" id="syncPulse"></span>
+                    <div class="sync-text">
+                        <span class="sync-title" id="syncTitle">Merkezi Sunucu: Çevrimiçi</span>
+                        <span class="sync-sub">Eşitlemek için tıklayın</span>
+                    </div>
+                </div>
+
+                <div class="user-profile-card">
+                    <div class="user-avatar">AT</div>
+                    <div class="user-details">
+                        <span class="user-name">Ahmet Yılmaz</span>
+                        <span class="user-role">Depo Sorumlusu</span>
+                    </div>
+                    <button class="btn-icon" title="Oturumu Kapat" onclick="confirmLogout()">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </div>
+
+                <div class="app-version-pill" onclick="openVersionModal()">
+                    <span>Masaüstü İstemcisi v3.9.0</span>
+                    <span class="update-tag">Güncel</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ANA İÇERİK -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Yönetim ve Depo Kokpiti</h1>
+                    <div class="breadcrumb">
+                        <span>Kontrol Merkezi</span>
+                        <span class="sep">/</span>
+                        <span class="current">Canlı Durum Özeti</span>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <a href="cikis.html" class="btn btn-primary btn-hero-exit">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+                        <span>Barkod Okutmaya Başla</span>
+                    </a>
+                </div>
+            </header>
+
+            <div class="container-fluid" style="padding: 24px; max-width: 1400px; margin: 0 auto;">
+                
+                <!-- 4 Büyük ERP Metrik Kartı -->
+                <div class="stats-row" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 24px;">
+                    <div class="stat-box" style="text-align: left; padding: 18px;">
+                        <span class="stat-desc">Bakanlık Kayıtlı Stok</span>
+                        <span class="stat-number" style="font-size: 26px; color: var(--primary); margin: 6px 0;">1,573 Adet</span>
+                        <span style="font-size: 11.5px; color: var(--success);">✓ 18 Kalem İlaç Tam Senkron</span>
+                    </div>
+                    <div class="stat-box" style="text-align: left; padding: 18px;">
+                        <span class="stat-desc">Bugün Çıkış Yapılan</span>
+                        <span class="stat-number" style="font-size: 26px; color: var(--success); margin: 6px 0;">54 Adet</span>
+                        <span style="font-size: 11.5px; color: var(--text-muted);">6 Farklı Üretici Çiftçiye</span>
+                    </div>
+                    <div class="stat-box" style="text-align: left; padding: 18px;">
+                        <span class="stat-desc">Onay Bekleyen Liste</span>
+                        <span class="stat-number" style="font-size: 26px; color: var(--warning); margin: 6px 0;">12 Adet</span>
+                        <span style="font-size: 11.5px; color: var(--warning);">⚡ Bildirime Hazır</span>
+                    </div>
+                    <div class="stat-box" style="text-align: left; padding: 18px;">
+                        <span class="stat-desc">Yol Haritası Durumu</span>
+                        <span class="stat-number" style="font-size: 26px; color: var(--text-main); margin: 6px 0;">1,480 Yol</span>
+                        <span style="font-size: 11.5px; color: var(--success);">✓ Çevrimdışı Bellekte Hazır</span>
+                    </div>
+                </div>
+
+                <!-- Hızlı İşlem Kısayolları -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+                    
+                    <!-- Sol: Hızlı Aksiyon ve Modül Kılavuzu -->
+                    <div class="card">
+                        <h2 class="card-title" style="margin-bottom: 16px;">Hızlı İşlem Başlatıcı</h2>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <a href="cikis.html" style="text-decoration: none; padding: 16px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-surface-subtle); display: block;">
+                                <div style="font-weight: 700; color: var(--primary); margin-bottom: 4px;">⚡ USB Barkod Okut & Çıkış</div>
+                                <div style="font-size: 12px; color: var(--text-muted);">Fiziksel barkod okuyucu ile seri okutma yapın</div>
+                            </a>
+                            <a href="cikis_islemleri.html" style="text-decoration: none; padding: 16px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-surface-subtle); display: block;">
+                                <div style="font-weight: 700; color: var(--warning); margin-bottom: 4px;">📋 Çıkış Listesi (12 Ürün)</div>
+                                <div style="font-size: 12px; color: var(--text-muted);">Bakanlığa iletilmeyi bekleyen listeyi onaylayın</div>
+                            </a>
+                            <a href="depo_stoklari.html" style="text-decoration: none; padding: 16px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-surface-subtle); display: block;">
+                                <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">📦 Depomdaki Stoklar (18 Kalem)</div>
+                                <div style="font-size: 12px; color: var(--text-muted);">Bakanlık deposundaki tüm karekodları inceleyin</div>
+                            </a>
+                            <a href="cikis_islemleri.html" style="text-decoration: none; padding: 16px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-surface-subtle); display: block;">
+                                <div style="font-weight: 700; color: #8b5cf6; margin-bottom: 4px;">🌾 Çiftçiye & Bayiye Satış</div>
+                                <div style="font-size: 12px; color: var(--text-muted);">TC Kimlik veya GLN ile satış kaydı oluşturun</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Sağ: Donanım ve Sistem Sağlık Durumu -->
+                    <div class="card">
+                        <h2 class="card-title" style="margin-bottom: 16px;">Sistem & Cihaz Sağlığı</h2>
+                        <ul class="version-list">
+                            <li><strong>USB Okuyucu:</strong> <span class="badge badge-success">Bağlı & Aktif</span></li>
+                            <li><strong>Bakanlık BKST:</strong> <span class="badge badge-success">Çevrimiçi (42ms)</span></li>
+                            <li><strong>Yerel Veritabanı:</strong> <span class="badge badge-success">AES-256 Şifreli</span></li>
+                            <li><strong>Merkezi Senkron:</strong> <span class="badge badge-success">Eşitlendi</span></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- TOAST BİLDİRİMLERİ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        function triggerCentralSync() {
+            const pulse = document.getElementById('syncPulse');
+            const title = document.getElementById('syncTitle');
+            pulse.style.background = "#eab308";
+            title.innerText = "Eşitleniyor...";
+            setTimeout(() => {
+                pulse.style.background = "#10b981";
+                title.innerText = "Merkezi Sunucu: Çevrimiçi";
+                showToast("🔄 Çevrimdışı kayıtlar eşitlendi.", "success");
+            }, 800);
+        }
+
+        function exitImpersonation() {
+            document.getElementById('impersonationBar').style.display = 'none';
+            showToast("Bayi temsil modundan çıkıldı.", "info");
+        }
+
+        function confirmLogout() {
+            if (confirm("Masaüstü oturumunu kapatmak istediğinize emin misiniz?")) {
+                showToast("Oturum kapatıldı.", "info");
+            }
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 250);
+            }, 2800);
+        }
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+    </script>
+</body>
+</html>

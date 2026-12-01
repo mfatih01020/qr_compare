@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok & Eşitleme (Terek Sayımı) | QR Compare ERP</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .stat-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .stat-card-erp {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .stat-card-erp .val {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+        .stat-card-erp .lbl {
+            font-size: 0.76rem;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .stat-card-erp .icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .audit-hero-box {
+            background: #ffffff;
+            border: 2px solid #2563eb;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+        }
+        .audit-actions-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body class="theme-light">
+
+    <!-- 👑 SÜPER ADMİN / BAYİ TEMSİL BARI -->
+    <header class="impersonation-bar">
+        <div class="impersonation-content">
+            <div class="impersonation-left">
+                <i class="fa-solid fa-crown impersonation-icon"></i>
+                <span class="impersonation-text">Süper Admin Modu: <strong>Yetkili Bayi (0869999999999)</strong></span>
+                <span class="impersonation-badge">Kurumsal ERP v3.9</span>
+            </div>
+            <div class="impersonation-actions">
+                <a href="index.html" class="btn-impersonation-panel">
+                    <i class="fa-solid fa-gauge-high"></i> Yönetim Paneli
+                </a>
+                <button type="button" class="btn-impersonation-exit" onclick="alert('Admin modundan çıkış yapıldı.'); window.location.href='index.html';">
+                    <i class="fa-solid fa-right-from-bracket"></i> Temsili Sonlandır
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <!-- SOL SIDEBAR NAVİGASYON (MASAÜSTÜ BİREBİR) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand-box">
+                    <i class="fa-solid fa-qrcode sidebar-brand-icon"></i>
+                    <div class="sidebar-brand-text">
+                        <h2>QR Compare</h2>
+                        <span class="sidebar-brand-sub">Akıllı Stok ve Takip</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-crown" style="color:#d97706;"></i>
+                    <span>👑 Yönetim Paneli</span>
+                </a>
+                <a href="cikis.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Barkod Okut & Çıkış</span>
+                </a>
+                <a href="stok_esitleme.html" class="sidebar-nav-item active">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Stok & Eşitleme</span>
+                </a>
+                <a href="cikis_islemleri.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Çıkış İşlemleri</span>
+                </a>
+                <a href="depo_stoklari.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Depomdaki Stoklar</span>
+                </a>
+                <a href="depo_kabul.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-boxes-packing"></i>
+                    <span>Bildirim Listesi</span>
+                </a>
+                <a href="istatistikler.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>İstatistikler & Raporlar</span>
+                </a>
+                <a href="ayarlar.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info-card">
+                    <div class="user-avatar-circle">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-meta">
+                        <span class="user-name">Örnek Tarım Ltd.</span>
+                        <span class="user-role">Merkez Depo (GLN: 8690000000001)</span>
+                    </div>
+                </div>
+                <div class="connection-status-pill online" style="margin-top:10px;">
+                    <span class="pulse-dot"></span>
+                    <span class="status-label">Bakanlık BKST Canlı</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- SAĞ ANA İÇERİK ALANI -->
+        <main class="main-content">
+            <!-- 1. DÖRT KUTU İSTATİSTİK ŞERİDİ -->
+            <div class="stat-grid-4">
+                <div class="stat-card-erp">
+                    <div>
+                        <div class="val" style="color:#0f172a;">1.341 Adet</div>
+                        <div class="lbl">Bakanlık Envanter Stoğu</div>
+                    </div>
+                    <div class="icon-box" style="background:#e0f2fe; color:#0284c7;">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                </div>
+                <div class="stat-card-erp">
+                    <div>
+                        <div class="val" style="color:#16a34a;" id="countedVal">1.285 Adet</div>
+                        <div class="lbl">Terekte Sayılan (Uyuşan)</div>
+                    </div>
+                    <div class="icon-box" style="background:#dcfce7; color:#15803d;">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+                <div class="stat-card-erp">
+                    <div>
+                        <div class="val" style="color:#dc2626;" id="missingVal">56 Adet</div>
+                        <div class="lbl">Tereğimde Eksik / Olmayan</div>
+                    </div>
+                    <div class="icon-box" style="background:#fee2e2; color:#dc2626;">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                </div>
+                <div class="stat-card-erp">
+                    <div>
+                        <div class="val" style="color:#2563eb;">%95.8</div>
+                        <div class="lbl">Eşitleme Doğruluğu</div>
+                    </div>
+                    <div class="icon-box" style="background:#dbeafe; color:#1d4ed8;">
+                        <i class="fa-solid fa-percent"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. BARKOD SAYIM HERO GİRİŞ ALANI -->
+            <div class="audit-hero-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <label style="font-size:0.86rem; font-weight:700; color:#1e40af; display:flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-barcode"></i> Terekteki Fiziksel Ürün Karekodunu veya Kolisini Okutunuz
+                    </label>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSound(this)" style="font-weight:600;">
+                            <i class="fa-solid fa-volume-high"></i> Ses: Açık
+                        </button>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px;">
+                    <input type="text" id="auditInput" class="form-input" style="height:50px; font-size:1.05rem; font-family:'Consolas', monospace; font-weight:700; border:2px solid #2563eb;" placeholder="Barkod okuyucu ile terekteki ilacı okutunuz (Enter)..." autofocus autocomplete="off">
+                    <button type="button" class="btn btn-primary" onclick="processAuditScan()" style="height:50px; padding:0 24px; font-weight:800;">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> Eşleştir
+                    </button>
+                </div>
+                <div id="auditFeedback" style="margin-top:8px; font-size:0.85rem; font-weight:700; display:none; padding:8px 12px; border-radius:6px;"></div>
+            </div>
+
+            <!-- 3. AKSİYON BUTONLARI BARI -->
+            <div class="audit-actions-bar">
+                <button type="button" class="btn btn-primary" onclick="syncMinistryStock()" style="font-weight:700;">
+                    <i class="fa-solid fa-cloud-arrow-down"></i> 📥 Bakanlık Stoklarını Canlı Çek (BKST)
+                </button>
+                <button type="button" class="btn btn-danger" onclick="transferMissingToCikis()" style="font-weight:700;">
+                    <i class="fa-solid fa-box-open"></i> 🔴 Tereğimde Olmayanları Çıkış Listesine Aktar (56 Adet)
+                </button>
+                <button type="button" class="btn btn-success" onclick="downloadExcel()" style="font-weight:700; background:#16a34a; border-color:#15803d;">
+                    <i class="fa-solid fa-file-excel"></i> 📥 Tereğimde Olmayan Ürünleri İndir (Excel)
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="resetAuditCount()" style="font-weight:700; margin-left:auto;">
+                    <i class="fa-solid fa-rotate-left"></i> Sayımı Temizle
+                </button>
+            </div>
+
+            <!-- 4. KARŞILAŞTIRMA VE EŞİTLEME TABLOSU -->
+            <div class="card">
+                <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <h3 class="card-title">
+                            <i class="fa-solid fa-list-check" style="color:#2563eb;"></i> Terek Sayım ve Bakanlık Karşılaştırma Tablosu
+                        </h3>
+                        <div class="period-pills">
+                            <button type="button" class="btn-period-pill active" onclick="filterAuditTable(this, 'all')">Tüm Stoklar (1.341)</button>
+                            <button type="button" class="btn-period-pill" onclick="filterAuditTable(this, 'missing')" style="color:#dc2626;">Sadece Tereğimde Eksikler (56)</button>
+                            <button type="button" class="btn-period-pill" onclick="filterAuditTable(this, 'counted')" style="color:#15803d;">Sayılanlar / Uyuşanlar (1.285)</button>
+                        </div>
+                    </div>
+                    <input type="text" id="tableSearch" class="form-input" placeholder="Tabloda ara..." style="width:220px; height:34px; font-size:0.82rem;" oninput="searchInAuditTable(this.value)">
+                </div>
+
+                <div class="card-body" style="padding:0;">
+                    <div style="overflow-x:auto; max-height:450px;">
+                        <table class="data-table" id="auditTable">
+                            <thead>
+                                <tr>
+                                    <th style="width:40px; text-align:center;">#</th>
+                                    <th>Ürün Adı</th>
+                                    <th>Koli No</th>
+                                    <th>Karekod</th>
+                                    <th>Seri No</th>
+                                    <th>Parti No</th>
+                                    <th>Palet No</th>
+                                    <th style="text-align:center;">Terek Durumu</th>
+                                    <th>Açıklama</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditTableBody">
+                                <tr data-status="missing">
+                                    <td style="text-align:center;">1</td>
+                                    <td><strong>KORFOSAT 48 SL 5LT</strong></td>
+                                    <td>KOLI-08</td>
+                                    <td><code>010869381400353821SN8912401</code></td>
+                                    <td><code>SN8912401</code></td>
+                                    <td>PRT-2024/09</td>
+                                    <td>PLT-01</td>
+                                    <td style="text-align:center;"><span class="badge badge-danger">Tereğimde Eksik / Yok</span></td>
+                                    <td style="color:#64748b; font-size:0.80rem;">Bakanlıkta var, rafta bulunamadı</td>
+                                </tr>
+                                <tr data-status="missing">
+                                    <td style="text-align:center;">2</td>
+                                    <td><strong>ALCINE EXTRA 1 Lt</strong></td>
+                                    <td>KOLI-03</td>
+                                    <td><code>010869745055373021SN5512990</code></td>
+                                    <td><code>SN5512990</code></td>
+                                    <td>2024-AL-02</td>
+                                    <td>PLT-02</td>
+                                    <td style="text-align:center;"><span class="badge badge-danger">Tereğimde Eksik / Yok</span></td>
+                                    <td style="color:#64748b; font-size:0.80rem;">Bakanlıkta var, rafta bulunamadı</td>
+                                </tr>
+                                <tr data-status="counted">
+                                    <td style="text-align:center;">3</td>
+                                    <td><strong>EMALDA 1000 ML</strong></td>
+                                    <td>KOLI-01</td>
+                                    <td><code>010868112852030821SN1122334</code></td>
+                                    <td><code>SN1122334</code></td>
+                                    <td>EMD-2024</td>
+                                    <td>PLT-01</td>
+                                    <td style="text-align:center;"><span class="badge badge-success">Terekte Var (Uyuştu)</span></td>
+                                    <td style="color:#15803d; font-size:0.80rem;">Fiziksel sayımda doğrulandı</td>
+                                </tr>
+                                <tr data-status="counted">
+                                    <td style="text-align:center;">4</td>
+                                    <td><strong>KORTAC 100 EC 1 LT</strong></td>
+                                    <td>KOLI-02</td>
+                                    <td><code>010869381400318721SN9988776</code></td>
+                                    <td><code>SN9988776</code></td>
+                                    <td>KRT-2024/07</td>
+                                    <td>PLT-03</td>
+                                    <td style="text-align:center;"><span class="badge badge-success">Terekte Var (Uyuştu)</span></td>
+                                    <td style="color:#15803d; font-size:0.80rem;">Fiziksel sayımda doğrulandı</td>
+                                </tr>
+                                <tr data-status="counted">
+                                    <td style="text-align:center;">5</td>
+                                    <td><strong>KUNG-FU 5 EC 250 CC</strong></td>
+                                    <td>KOLI-04</td>
+                                    <td><code>010869381400297521SN4455667</code></td>
+                                    <td><code>SN4455667</code></td>
+                                    <td>KF-2024</td>
+                                    <td>PLT-01</td>
+                                    <td style="text-align:center;"><span class="badge badge-success">Terekte Var (Uyuştu)</span></td>
+                                    <td style="color:#15803d; font-size:0.80rem;">Fiziksel sayımda doğrulandı</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function toggleSound(btn) {
+            if (btn.textContent.includes('Açık')) {
+                btn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i> Ses: Kapalı';
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-volume-high"></i> Ses: Açık';
+            }
+        }
+
+        document.getElementById('auditInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') processAuditScan();
+        });
+
+        function processAuditScan() {
+            const inp = document.getElementById('auditInput');
+            const val = inp.value.trim();
+            if (!val) return;
+
+            const fb = document.getElementById('auditFeedback');
+            fb.style.display = 'block';
+            fb.style.background = '#dcfce7';
+            fb.style.color = '#15803d';
+            fb.style.border = '1px solid #86efac';
+            fb.innerHTML = `✅ Karekod Bakanlık Envanteri ile Eşleşti! (Terekte Doğrulandı: KORFOSAT 48 SL 5LT)`;
+
+            inp.value = '';
+            inp.focus();
+            setTimeout(() => { fb.style.display = 'none'; }, 2500);
+        }
+
+        function syncMinistryStock() {
+            alert('🔄 Bakanlık BKST sunucusuna canlı bağlanılıyor...
+
+18 kalem / 1.341 adet ürünün karekod yol haritaları ve bakanlık kayıtları başarıyla çekildi ve yerel veri tabanı eşitlendi.');
+        }
+
+        function transferMissingToCikis() {
+            if (confirm('Tereğinizde fiziksel olarak bulunmayan 56 adet eksik ürün "Barkod Okut & Çıkış" ekranındaki çıkış listesine aktarılsın mı?')) {
+                alert('✅ 56 adet eksik ürün çıkış listesine aktarıldı. Şimdi Çıkış İşlemleri ekranına yönlendiriliyorsunuz.');
+                window.location.href = 'cikis.html';
+            }
+        }
+
+        function downloadExcel() {
+            alert('📥 "Teregimde_Olmayan_Eksik_Urunler_20261104.xlsx" dosyası bilgisayarınıza indirildi.');
+        }
+
+        function resetAuditCount() {
+            if (confirm('Fiziksel terek sayım verileri sıfırlansın mı?')) {
+                alert('Sayım temizlendi.');
+            }
+        }
+
+        function filterAuditTable(btn, mode) {
+            btn.parentElement.querySelectorAll('.btn-period-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('#auditTableBody tr').forEach(r => {
+                if (mode === 'all') {
+                    r.style.display = '';
+                } else {
+                    r.style.display = r.getAttribute('data-status') === mode ? '' : 'none';
+                }
+            });
+        }
+
+        function searchInAuditTable(val) {
+            val = val.toLowerCase();
+            document.querySelectorAll('#auditTableBody tr').forEach(r => {
+                r.style.display = r.textContent.toLowerCase().includes(val) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

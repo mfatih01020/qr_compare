@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsept 3: Kompakt Kokpit - Barkod Okut & Çıkış</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cockpit-impersonation-bar {
+            background: linear-gradient(90deg, #b45309 0%, #d97706 100%);
+            color: #ffffff;
+            padding: 6px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+        .cockpit-hero-exit-btn {
+            height: 46px;
+            padding: 0 20px;
+            background: #10b981;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+            transition: all 120ms ease;
+        }
+        .cockpit-hero-exit-btn:hover {
+            background: #059669;
+        }
+        .pulse-cockpit {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            display: inline-block;
+            box-shadow: 0 0 6px #10b981;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. BAYİ TEMSİL MODU BARI -->
+    <div class="cockpit-impersonation-bar" id="cockpitImpersonation">
+        <div>
+            <span style="background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-right: 6px;">👑 SÜPER ADMİN</span>
+            <span>Temsil: <strong>Antalya Tarım A.Ş. (GLN: 8680001234567)</strong></span>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <a href="index.html" class="cockpit-btn cockpit-btn-secondary" style="color: #fff; padding: 4px 10px; font-size: 11.5px;">Admin Paneli</a>
+            <button class="cockpit-btn cockpit-btn-danger" style="padding: 4px 10px; font-size: 11.5px;" onclick="exitCockpitImpersonation()">Temsilden Çık</button>
+        </div>
+    </div>
+
+    <!-- Kokpit Üst Barı (Tüm 8 Modül) -->
+    <header class="cockpit-topbar">
+        <div class="cockpit-brand">
+            <div class="cockpit-logo">KOKPİT</div>
+            <div>
+                <div style="font-weight: 700; font-size: 13px;">QR COMPARE • SEVKİYAT İSTASYONU</div>
+                <div style="font-size: 11px; color: var(--cockpit-text-muted);">Masaüstü USB Okuyucu • v3.9</div>
+            </div>
+        </div>
+
+        <nav class="cockpit-nav-pills">
+            <a href="cikis.html" class="cockpit-pill active">Barkod Okut (<span id="cockpit-pill-count">12</span>)</a>
+            <a href="cikis_listesi.html" class="cockpit-pill">Çıkış Listesi (12)</a>
+            <a href="../konsept_1_kurumsal_erp/cikis_islemleri.html" class="cockpit-pill">Çıkış İşlemleri</a>
+            <a href="../konsept_1_kurumsal_erp/depo_kabul.html" class="cockpit-pill">Depo Kabul</a>
+            <a href="depo_stoklari.html" class="cockpit-pill">Depomdaki Stoklar</a>
+            <a href="istatistikler.html" class="cockpit-pill">İstatistikler</a>
+            <a href="../konsept_1_kurumsal_erp/ayarlar.html" class="cockpit-pill">Ayarlar</a>
+            <a href="index.html" class="cockpit-pill">👑 Yönetim</a>
+        </nav>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <!-- Excel Yükle -->
+            <label class="cockpit-btn cockpit-btn-secondary" style="cursor: pointer; margin: 0; padding: 0 12px; height: 38px; display: inline-flex; align-items: center;">
+                <span>Excel Yükle</span>
+                <input type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelUploadCockpit(this)" style="display: none;">
+            </label>
+
+            <!-- Personel QR -->
+            <button class="cockpit-btn cockpit-btn-secondary" style="height: 38px;" onclick="openPersonnelQRCockpit()">
+                <span>📱 Personel QR</span>
+            </button>
+
+            <!-- BİRİNCİL 46PX SİSTEMDEN ÇIKACAKLAR LİSTESİ BUTONU -->
+            <a href="cikis_listesi.html" class="cockpit-hero-exit-btn">
+                <span>Sistemden Çıkacaklar Listesi (<span id="cockpit-hero-count">12</span>)</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 100VH SIFIR-KAYDIRMA KOKPİT ALANI -->
+    <main class="cockpit-viewport">
+
+        <!-- SOL PANEL: BARKOD GİRİŞİ, KOLİ, CANLI ÜRÜN KARTI VE SAYAÇLAR -->
+        <section class="cockpit-left-panel">
+
+            <!-- 1. USB BARKOD GİRİŞ ALANI -->
+            <div class="cockpit-card">
+                <div class="cockpit-card-title">
+                    <span>USB Barkod / Karekod Girişi</span>
+                    <span style="color: var(--cockpit-success); font-size: 11px;">● USB Aktif (Otomatik Odak)</span>
+                </div>
+
+                <form onsubmit="handleBarcodeSubmitCockpit(event)">
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="cockpit-barcode-input" class="cockpit-hero-input" placeholder="USB ile okutun veya yazıp Enter'a basın..." autofocus autocomplete="off">
+                        <button type="submit" class="cockpit-btn cockpit-btn-primary" style="height: 48px; padding: 0 16px;">Okut</button>
+                    </div>
+                </form>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 12px; color: var(--cockpit-text-muted);">
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                        <span>Koli:</span>
+                        <input type="text" id="cockpitKoliInput" value="KOLI-04" style="width: 75px; height: 28px; background: #0f172a; border: 1px solid var(--cockpit-border); border-radius: 4px; color: #fff; padding: 0 6px; font-size: 12px;">
+                        <button class="cockpit-btn cockpit-btn-secondary" style="padding: 2px 8px; font-size: 11px;" onclick="newKoliCockpit()">+ Yeni</button>
+                    </div>
+                    <label style="cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                        <input type="checkbox" id="cockpitSoundCheck" checked> Sesli Bip
+                    </label>
+                </div>
+            </div>
+
+            <!-- 2. CANLI GERİ BİLDİRİM VE MÜKERRER UYARISI -->
+            <div class="cockpit-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-size: 11px; font-weight: 700; color: var(--cockpit-accent);">SON OKUTULAN ÜRÜN</span>
+                    <span style="font-size: 11px; color: var(--cockpit-text-muted);">14:32:05</span>
+                </div>
+
+                <!-- Mükerrer Uyarı -->
+                <div id="duplicateAlertCockpit" style="display: none; background: rgba(217, 119, 6, 0.2); border: 1px solid #f59e0b; color: #fbbf24; padding: 8px 12px; border-radius: 4px; font-size: 12px; margin-bottom: 8px;">
+                    ⚠️ <strong>DİKKAT: MÜKERRER BARKOD!</strong> Bu ürün listede zaten var.
+                </div>
+
+                <div style="background: rgba(15, 23, 42, 0.6); padding: 10px; border-radius: 6px; margin-bottom: 10px; font-size: 12px;">
+                    <div style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px;">KORFOSAT 48 SL 5LT</div>
+                    <div style="color: var(--cockpit-text-muted); line-height: 1.5;">
+                        GTIN: 08693814003538 | Seri: <span style="font-family: monospace; color: #38bdf8;">21SN774829104</span><br>
+                        Parti: PRT-884 | SKT: 11.05.2030
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <button class="cockpit-btn cockpit-btn-danger" style="padding: 4px 10px; font-size: 11px;" onclick="undoCockpit()">
+                        Son Okumayı Geri Al
+                    </button>
+                    <div style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--cockpit-text-muted);">
+                        <span class="pulse-cockpit"></span>
+                        <span>Merkez Sunucu: Bağlı</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sayaçlar -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                <div class="cockpit-card" style="text-align: center; padding: 10px;">
+                    <div style="font-size: 20px; font-weight: 800; color: var(--cockpit-accent);" id="cockpitTotalBox">12</div>
+                    <div style="font-size: 10.5px; color: var(--cockpit-text-muted);">Okutulan Adet</div>
+                </div>
+                <div class="cockpit-card" style="text-align: center; padding: 10px;">
+                    <div style="font-size: 20px; font-weight: 800; color: var(--cockpit-success);">4</div>
+                    <div style="font-size: 10.5px; color: var(--cockpit-text-muted);">Farklı Kalem</div>
+                </div>
+                <div class="cockpit-card" style="text-align: center; padding: 10px;">
+                    <div style="font-size: 20px; font-weight: 800; color: #fff;">3</div>
+                    <div style="font-size: 10.5px; color: var(--cockpit-text-muted);">Koli Sayısı</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SAĞ PANEL: OKUTULANLAR TABLOSU -->
+        <section class="cockpit-right-panel">
+            <div class="cockpit-card" style="height: 100%; display: flex; flex-direction: column;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                    <div class="cockpit-card-title" style="margin: 0;">Okutulan Barkodlar Tablosu</div>
+                    <button class="cockpit-btn cockpit-btn-danger" style="padding: 4px 10px; font-size: 11.5px;" onclick="clearCockpit()">Tümünü Sil</button>
+                </div>
+
+                <div class="cockpit-table-scroll">
+                    <table class="cockpit-table" id="cockpitDataTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Ürün Adı</th>
+                                <th>GTIN</th>
+                                <th>Seri No</th>
+                                <th>Koli</th>
+                                <th>Saat</th>
+                                <th>Sil</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>12</td>
+                                <td><strong>KORFOSAT 48 SL 5LT</strong></td>
+                                <td style="font-family: monospace;">08693814003538</td>
+                                <td style="font-family: monospace; color: #38bdf8;">21SN774829104</td>
+                                <td>KOLI-04</td>
+                                <td>14:32</td>
+                                <td><button class="cockpit-btn cockpit-btn-danger" style="padding: 2px 6px;" onclick="this.closest('tr').remove()">&times;</button></td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td><strong>Agnoround 4x5 LT</strong></td>
+                                <td style="font-family: monospace;">08699258170126</td>
+                                <td style="font-family: monospace; color: #38bdf8;">21SN551940281</td>
+                                <td>KOLI-03</td>
+                                <td>14:30</td>
+                                <td><button class="cockpit-btn cockpit-btn-danger" style="padding: 2px 6px;" onclick="this.closest('tr').remove()">&times;</button></td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td><strong>ALCINE EXTRA 1 Lt</strong></td>
+                                <td style="font-family: monospace;">08697450553730</td>
+                                <td style="font-family: monospace; color: #38bdf8;">21SN901238491</td>
+                                <td>KOLI-02</td>
+                                <td>14:28</td>
+                                <td><button class="cockpit-btn cockpit-btn-danger" style="padding: 2px 6px;" onclick="this.closest('tr').remove()">&times;</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Personel QR Modalı Kokpit -->
+    <div id="cockpitPersonnelModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); align-items: center; justify-content: center; z-index: 3000;">
+        <div class="cockpit-card" style="max-width: 400px; width: 100%; text-align: center;">
+            <h3 style="font-size: 16px; margin-bottom: 8px;">📱 Personel Hızlı Giriş QR</h3>
+            <p style="font-size: 12px; color: var(--cockpit-text-muted); margin-bottom: 12px;">Depo görevlisi telefonla okutarak şifresiz başlayabilir.</p>
+            <div style="background: #fff; padding: 12px; display: inline-block; border-radius: 6px; margin-bottom: 12px;">
+                <svg viewBox="0 0 100 100" width="130" height="130">
+                    <rect width="100" height="100" fill="#fff"/>
+                    <rect x="10" y="10" width="30" height="30" fill="#0f172a"/>
+                    <rect x="60" y="10" width="30" height="30" fill="#0f172a"/>
+                    <rect x="10" y="60" width="30" height="30" fill="#0f172a"/>
+                    <rect x="45" y="45" width="20" height="20" fill="#10b981"/>
+                </svg>
+            </div>
+            <div style="display: flex; gap: 8px; justify-content: center;">
+                <button class="cockpit-btn cockpit-btn-secondary" onclick="closePersonnelQRCockpit()">Kapat</button>
+                <button class="cockpit-btn cockpit-btn-primary" onclick="alert('Bağlantı kopyalandı!')">Kopyala</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Web Audio API
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playBeep(success = true) {
+            if (!document.getElementById('cockpitSoundCheck').checked) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.frequency.setValueAtTime(success ? 1400 : 320, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            } catch(e) {}
+        }
+
+        let cCount = 12;
+        function handleBarcodeSubmitCockpit(e) {
+            e.preventDefault();
+            const input = document.getElementById('cockpit-barcode-input');
+            const val = input.value.trim();
+            if (!val) return;
+
+            if (val === '21SN774829104') {
+                playBeep(false);
+                document.getElementById('duplicateAlertCockpit').style.display = 'block';
+                input.value = '';
+                return;
+            }
+
+            playBeep(true);
+            document.getElementById('duplicateAlertCockpit').style.display = 'none';
+            cCount++;
+            document.getElementById('cockpit-pill-count').innerText = cCount;
+            document.getElementById('cockpit-hero-count').innerText = cCount;
+            document.getElementById('cockpitTotalBox').innerText = cCount;
+
+            const tbody = document.querySelector('#cockpitDataTable tbody');
+            const tr = document.createElement('tr');
+            const serial = "21SN" + Math.floor(100000000 + Math.random() * 900000000);
+            tr.innerHTML = `
+                <td>${cCount}</td>
+                <td><strong>KORFOSAT 48 SL 5LT</strong></td>
+                <td style="font-family: monospace;">08693814003538</td>
+                <td style="font-family: monospace; color: #38bdf8;">${serial}</td>
+                <td>${document.getElementById('cockpitKoliInput').value}</td>
+                <td>14:33</td>
+                <td><button class="cockpit-btn cockpit-btn-danger" style="padding: 2px 6px;" onclick="this.closest('tr').remove()">&times;</button></td>
+            `;
+            tbody.insertBefore(tr, tbody.firstChild);
+            input.value = '';
+        }
+
+        function newKoliCockpit() {
+            const inp = document.getElementById('cockpitKoliInput');
+            const num = parseInt(inp.value.replace(/\D/g, '')) || 4;
+            inp.value = "KOLI-0" + (num + 1);
+        }
+
+        function undoCockpit() {
+            const row = document.querySelector('#cockpitDataTable tbody tr');
+            if (row) row.remove();
+        }
+
+        function clearCockpit() {
+            if (confirm("Tüm liste silinsin mi?")) {
+                document.querySelector('#cockpitDataTable tbody').innerHTML = '';
+            }
+        }
+
+        function openPersonnelQRCockpit() { document.getElementById('cockpitPersonnelModal').style.display = 'flex'; }
+        function closePersonnelQRCockpit() { document.getElementById('cockpitPersonnelModal').style.display = 'none'; }
+        function exitCockpitImpersonation() { document.getElementById('cockpitImpersonation').style.display = 'none'; }
+        function handleExcelUploadCockpit(inp) { if (inp.files && inp.files[0]) alert(`${inp.files[0].name} başarıyla yüklendi!`); }
+    </script>
+</body>
+</html>

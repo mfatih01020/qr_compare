@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Çıkış İşlemleri - QR Compare</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{var __t=localStorage.getItem("app_theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+    <link rel="stylesheet" href="/static/style.css?v=20261119_v470h">
+</head>
+<body class="sidebar-layout">
+    {% if session.get('impersonating_dealer') %}
+    <div id="top-impersonation-bar" style="background:linear-gradient(90deg, #b45309, #d97706); color:#fff; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; font-weight:700; font-size:0.88rem; box-shadow:0 4px 15px rgba(0,0,0,0.3); z-index:999999; position:sticky; top:0; width:100%;">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-crown" style="color:#fef08a; font-size:1.2rem;"></i>
+            <span>👑 Bayi Temsil Modu: <strong style="color:#fef08a;">{{ session.get('active_bayi_adi', 'Bayi') }}</strong> (Yönetici Test Modu)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <a href="/admin" style="background:#ffffff; color:#b45309; text-decoration:none; padding:6px 14px; border-radius:8px; font-weight:800; font-size:0.82rem; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 4px rgba(0,0,0,0.15);">
+                <i class="fa-solid fa-shield-halved"></i> Yönetim Paneline Dön
+            </a>
+            <button onclick="exitDealerImpersonation()" style="background:rgba(0,0,0,0.35); color:#fff; border:1px solid rgba(255,255,255,0.4); padding:6px 14px; border-radius:8px; font-weight:800; cursor:pointer; font-size:0.82rem; display:inline-flex; align-items:center; gap:6px;">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Temsilden Çık
+            </button>
+        </div>
+    </div>
+    <script>
+    async function exitDealerImpersonation() {
+        try {
+            await fetch('/api/admin/bayi/exit_switch', { method: 'POST' });
+        } catch (e) {
+            console.debug("Exit impersonation notice:", e);
+        }
+        window.location.href = '/admin';
+    }
+    </script>
+    {% endif %}
+
+    <div class="glass-bg-decor1"></div>
+    <div class="glass-bg-decor2"></div>
+
+    <div class="app-wrapper">
+        <!-- SOL DİKİNE SIDEBAR NAVİGASYON -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <i class="fa-solid fa-qrcode logo-icon"></i>
+                    <div>
+                        <h2>QR Compare</h2>
+                        <p>Akıllı Stok Sistemi</p>
+                    </div>
+                </div>
+                <div class="mobile-top-user-wrap" style="display:none; align-items:center; gap:8px;">
+                    <span style="font-size:0.75rem; color:#cbd5e1; background:rgba(255,255,255,0.08); padding:5px 9px; border-radius:8px; font-weight:600; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                        <i class="fa-solid fa-user-circle" style="color:#38bdf8;"></i> {{ current_user_name or user_name or 'Yetkili Bayi' }}
+                    </span>
+                    <a href="/logout" onclick="logoutUser(); return false;" style="background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.4); color:#fca5a5; font-size:0.78rem; font-weight:700; padding:5px 11px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:5px;" title="Oturumu Kapat">
+                        <i class="fa-solid fa-power-off"></i> Çıkış
+                    </a>
+                </div>
+            </div>
+
+                        <nav class="sidebar-menu">
+                {% if session.get('is_admin') %}
+                <a href="/admin" class="sidebar-link" style="color:#fbbf24; font-weight:700; border-left:3px solid #f59e0b;">
+                    <i class="fa-solid fa-shield-halved" style="color:#fbbf24;"></i>
+                    <span>👑 Yönetim Paneli</span>
+                </a>
+                {% endif %}
+                <a href="/cikis" class="sidebar-link">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Barkod Okut & Çıkış</span>
+                </a>
+                <a href="/stok-esitleme" class="sidebar-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Stok & Eşitleme</span>
+                </a>
+                {% if not session.get('mobile_quick_login') %}
+                <a href="/cikis-islemleri" class="sidebar-link active" title="Çıkış İşlemleri (Çiftçi & Bayi)">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Çıkış İşlemleri</span>
+                </a>
+                {% endif %}
+                <a href="/depo_stoklari" class="sidebar-link">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Depomdaki Stoklar</span>
+                </a>
+                <a href="/depo_kabul" class="sidebar-link">
+                    <i class="fa-solid fa-boxes-packing"></i>
+                    <span>Bildirim Listesi</span>
+                </a>
+                <a href="/istatistikler" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>İstatistikler & Raporlar</span>
+                </a>
+                <a href="/ayarlar" class="sidebar-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-card">
+                    <div class="user-profile-info">
+                        <i class="fa-solid fa-user-circle user-avatar-icon"></i>
+                        <span id="sidebar-user-name" class="user-name-title">{{ current_user_name or user_name or 'Yetkili Bayi' }}</span>
+                    </div>
+                    <button type="button" class="btn-logout-icon" onclick="logoutUser()" title="Oturumdan Çıkış Yap">
+                        <i class="fa-solid fa-power-off"></i>
+                    </button>
+                </div>
+                <!-- 🌐 TEK VE SABİT MERKEZ SUNUCU CANLI ROZETİ -->
+                <div id="global-network-badge" class="network-badge sidebar-net-badge system-status-pill" onclick="handleNetworkBadgeClick()" title="Merkez Sunucu ve Canlı Senkronizasyon Durumu (Tıklayarak Şimdi Eşitleyin)">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="net-pulse-dot status-indicator"></span>
+                        <i class="fa-solid fa-circle-notch fa-spin net-icon" style="color: #38bdf8;"></i>
+                        <span id="network-status-text" class="net-text">Sunucu Kontrol Ediliyor...</span>
+                    </div>
+                    <span id="pending-sync-badge" class="pending-count-pill" style="display:none;">0</span>
+                </div>
+                <script>
+                    (function(){
+                        try {
+                            var raw = sessionStorage.getItem('bkst_net_pill_state');
+                            if (raw) {
+                                var st = JSON.parse(raw);
+                                if (st && (Date.now() - (st.ts || 0) < 15000)) {
+                                    var b = document.getElementById('global-network-badge');
+                                    var t = document.getElementById('network-status-text');
+                                    var ind = b ? (b.querySelector('.status-indicator') || b.querySelector('.net-pulse-dot')) : null;
+                                    var ic = b ? b.querySelector('.net-icon') : null;
+                                    if (b && t) {
+                                        b.className = 'network-badge sidebar-net-badge system-status-pill ' + (st.isOnline === true ? 'online' : (st.isOnline === 'local' ? 'waiting-tunnel' : (st.isOnline === false ? 'offline' : 'fetching')));
+                                        t.textContent = st.statusText || '';
+                                        if (ind) ind.className = 'net-pulse-dot status-indicator ' + (st.isOnline === true ? 'online' : (st.isOnline === 'local' ? 'waiting-tunnel' : (st.isOnline === false ? 'offline' : 'fetching')));
+                                        if (ic) {
+                                            if (st.isOnline === true) { ic.className = 'fa-solid fa-wifi net-icon'; ic.style.color = '#4ade80'; }
+                                            else if (st.isOnline === 'local') { ic.className = 'fa-solid fa-network-wired net-icon'; ic.style.color = '#fbbf24'; }
+                                            else if (st.isOnline === false) { ic.className = 'fa-solid fa-wifi-slash net-icon'; ic.style.color = '#f87171'; }
+                                        }
+                                    }
+                                }
+                            }
+                        } catch(e){}
+                    })();
+                </script>
+                <div class="version-pill" onclick="showVersionModal()" title="Sürüm Bilgisi">
+                    <i class="fa-solid fa-code-branch" style="color: #38bdf8;"></i>
+                    <span id="versionText">{{ current_app_version or version_code or 'v3.9.0' }}</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- SAĞ ANA İÇERİK ALANI -->
+        <main class="main-content">
+            <header class="content-header" style="width:100%; max-width:900px; margin:0 auto 1.5rem auto;">
+                <div>
+                    <h1 class="page-title"><i class="fa-solid fa-truck-ramp-box icon-purple"></i> Çıkış İşlemleri & Satış Bildirimi</h1>
+                </div>
+            </header>
+
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; max-width:850px; width:100%; text-align:center; margin:1.5rem auto; padding:1.5rem 0;">
+                <div style="width:64px; height:64px; border-radius:20px; background:rgba(99, 102, 241, 0.15); border:1px solid rgba(99, 102, 241, 0.35); display:flex; align-items:center; justify-content:center; margin-bottom:1.2rem; color:#818cf8; font-size:1.8rem; box-shadow:0 8px 24px rgba(99, 102, 241, 0.2);">
+                    <i class="fa-solid fa-arrows-split-up-and-left"></i>
+                </div>
+                <h2 style="font-family:var(--font-outfit); font-size:1.85rem; font-weight:800; color:#fff; margin-bottom:0.5rem;">İşlem Türünü Seçiniz</h2>
+                <p style="color:var(--text-muted); font-size:0.95rem; max-width:540px; margin-bottom:2.5rem; line-height:1.6;">
+                    Bakanlığa (BKST) yapılacak resmi çıkış bildirimi için lütfen aşağıdaki işlem türlerinden birini seçerek devam ediniz.
+                </p>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.6rem; width:100%;">
+                    <!-- Kart 1: Çiftçiye Satış -->
+                    <a href="/kullaniciya-satis" style="text-decoration:none; text-align:left; background:rgba(15, 23, 42, 0.85); border:1.5px solid rgba(56, 189, 248, 0.3); border-radius:18px; padding:2.2rem 1.8rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.4rem; transition:all 0.25s cubic-bezier(0.4, 0, 0.2, 1); box-shadow:0 8px 30px rgba(0,0,0,0.35); position:relative; overflow:hidden;" onmouseover="this.style.borderColor='#38bdf8'; this.style.transform='translateY(-4px)'; this.style.boxShadow='0 14px 40px rgba(56, 189, 248, 0.25)';" onmouseout="this.style.borderColor='rgba(56, 189, 248, 0.3)'; this.style.transform='none'; this.style.boxShadow='0 8px 30px rgba(0,0,0,0.35)';">
+                        <div style="position:absolute; top:-30px; right:-30px; width:120px; height:120px; background:radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%); border-radius:50%; pointer-events:none;"></div>
+                        <div>
+                            <div style="width:52px; height:52px; border-radius:14px; background:rgba(56, 189, 248, 0.15); border:1px solid rgba(56, 189, 248, 0.3); display:flex; align-items:center; justify-content:center; color:#38bdf8; font-size:1.5rem; margin-bottom:1.2rem;">
+                                <i class="fa-solid fa-wheat-awn"></i>
+                            </div>
+                            <h3 style="font-family:var(--font-outfit); font-size:1.35rem; font-weight:800; color:#fff; margin-bottom:0.5rem; display:flex; align-items:center; gap:8px;">
+                                🌾 Çiftçiye Satış (Perakende)
+                            </h3>
+                            <p style="color:#94a3b8; font-size:0.88rem; line-height:1.5; margin:0;">
+                                T.C. Kimlik No veya ÇKS Belgesi ile nihai üreticiye (çiftçiye) doğrudan perakende satış bildirimi yapın.
+                            </p>
+                        </div>
+                        <div style="display:flex; align-items:center; justify-content:space-between; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.06); font-weight:800; font-size:0.92rem; color:#38bdf8;">
+                            <span>Satışı Başlat</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </a>
+
+                    <!-- Kart 2: Bayiye Çıkış & Toptancıya İade -->
+                    <a href="/bayiye-cikis" style="text-decoration:none; text-align:left; background:rgba(15, 23, 42, 0.85); border:1.5px solid rgba(167, 139, 250, 0.3); border-radius:18px; padding:2.2rem 1.8rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.4rem; transition:all 0.25s cubic-bezier(0.4, 0, 0.2, 1); box-shadow:0 8px 30px rgba(0,0,0,0.35); position:relative; overflow:hidden;" onmouseover="this.style.borderColor='#a78bfa'; this.style.transform='translateY(-4px)'; this.style.boxShadow='0 14px 40px rgba(167, 139, 250, 0.25)';" onmouseout="this.style.borderColor='rgba(167, 139, 250, 0.3)'; this.style.transform='none'; this.style.boxShadow='0 8px 30px rgba(0,0,0,0.35)';">
+                        <div style="position:absolute; top:-30px; right:-30px; width:120px; height:120px; background:radial-gradient(circle, rgba(167, 139, 250, 0.15) 0%, transparent 70%); border-radius:50%; pointer-events:none;"></div>
+                        <div>
+                            <div style="width:52px; height:52px; border-radius:14px; background:rgba(167, 139, 250, 0.15); border:1px solid rgba(167, 139, 250, 0.3); display:flex; align-items:center; justify-content:center; color:#a78bfa; font-size:1.5rem; margin-bottom:1.2rem;">
+                                <i class="fa-solid fa-truck-ramp-box"></i>
+                            </div>
+                            <h3 style="font-family:var(--font-outfit); font-size:1.35rem; font-weight:800; color:#fff; margin-bottom:0.5rem; display:flex; align-items:center; gap:8px;">
+                                🏢 Bayiye Çıkış & Toptancıya İade
+                            </h3>
+                            <p style="color:#94a3b8; font-size:0.88rem; line-height:1.5; margin:0;">
+                                GLN Numarası ile başka bir bayiye toptan ürün sevk edin veya ana tedarikçi firmaya resmi iade bildirimi yapın.
+                            </p>
+                        </div>
+                        <div style="display:flex; align-items:center; justify-content:space-between; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.06); font-weight:800; font-size:0.92rem; color:#a78bfa;">
+                            <span>Çıkışı Başlat</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <footer class="app-footer-bottom" style="margin-top:auto; padding-top:2rem;">
+                <p>&copy; 2026 QR Compare - Tüm Hakları Saklıdır.</p>
+            </footer>
+        </main>
+    </div>
+
+        <!-- MOBİL ALT MENÜ (DOCK NAV) -->
+    <nav class="global-mobile-nav">
+        <a href="/cikis" class="global-nav-item{{ ' active' if request.path == '/cikis' else '' }}">
+            <i class="fa-solid fa-box-open"></i>
+            <span>Çıkış Okut</span>
+        </a>
+        <a href="/stok-esitleme" class="global-nav-item{{ ' active' if request.path in ['/', '/stok-esitleme'] else '' }}">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Eşitleme</span>
+        </a>
+        <a href="/depo_stoklari" class="global-nav-item{{ ' active' if request.path in ['/depo_stoklari', '/depo-stoklari'] else '' }}">
+            <i class="fa-solid fa-warehouse"></i>
+            <span>Stoklar</span>
+        </a>
+        <a href="/depo_kabul" class="global-nav-item{{ ' active' if request.path == '/depo_kabul' else '' }}">
+            <i class="fa-solid fa-boxes-packing"></i>
+            <span>Kabul</span>
+        </a>
+        {% if not session.get('mobile_quick_login') %}
+        <a href="/cikis-islemleri" class="global-nav-item{{ ' active' if request.path in ['/cikis-islemleri', '/cikis_islemleri', '/kullaniciya-satis', '/bayiye-cikis'] else '' }}">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+            <span>Satış/İade</span>
+        </a>
+        {% endif %}
+    </nav>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

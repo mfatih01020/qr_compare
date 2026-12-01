@@ -1,0 +1,63 @@
+# ── KAREKOD & STOK YÖNETİM SİSTEMİ GITIGNORE ──────────────────────────────
+
+# Kullanıcıya Özel Veriler ve Veritabanı (Kesinlikle GitHub'a Yüklenmez)
+cikis_kayitlari.db
+stok_takip.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Excel ve Veri Dosyaları
+bkst_depo_verileri.xlsx
+kalan_sistem_envanteri_guncel.xlsx
+terek_eksik_urunler_bakanlik_cikis.xlsx
+*.xlsx
+*.xls
+*.csv
+
+# Özel Kullanıcı Notları ve Şifreler
+PROJE_KODLARI_VE_MIMARI.md
+bakanlik_giris_bilgileri.txt
+günlük satışlar.txt
+.session_token
+.flask_secret
+.dev_mode
+*.log
+Hosts_Duzelt.bat
+
+# Tarayıcı ve Sürücü Dosyaları (Her Bilgisayarda Otomatik İndirilir)
+msedgedriver.exe
+chromedriver.exe
+driver_version.txt
+edgedriver_tmp/
+edgedriver.zip
+
+# Python Geçici Dosyaları
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+scratch/
+.venv/
+env/
+venv/
+cloudflared.exe
+*.zip
+app_backup_monolith.py
+TUNEL_BAGLANTI_ADRESI.txt
+sunucu_adresi.txt
+package_update.py
+data/*
+!data/*.py
+tools/signed_out/
+tools/release_signed/
+
+# APK imza parolasi
+tools/qrcompare.pass
+
+# Otomatik uretilen kod dokumleri (tools/build_ai_docs.py ile yeniden olusur)
+PROJE_KODLARI_VE_TESTLER.md
+DOKUMAN_*.md
+docs/symbols.json
+*.log.[0-9]

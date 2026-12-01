@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Compare - Canlı Sunucu Tünel Yönlendirici</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #090d16;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 32px 28px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        .icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+        h1 { font-size: 1.35rem; margin-bottom: 8px; font-weight: 800; }
+        p { color: #94a3b8; font-size: 0.9rem; line-height: 1.4; margin-bottom: 24px; }
+        .url-box {
+            background: #1e293b;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 0.88rem;
+            color: #38bdf8;
+            word-break: break-all;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+        .status.online { background: rgba(16,185,129,0.15); color: #34d399; }
+        .status.offline { background: rgba(239,68,68,0.15); color: #f87171; }
+        .status.loading { background: rgba(245,158,11,0.15); color: #fbbf24; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">🚀</div>
+        <div id="statusBadge" class="status loading"><span class="dot"></span> Tünel Aranıyor...</div>
+        <h1>Merkez Sunucuya Bağlan</h1>
+        <p>En güncel Cloudflare güvenli tünel adresi otomatik olarak alınıyor ve yönlendiriliyorsunuz...</p>
+        <div id="urlBox" class="url-box">Canlı adres sorgulanıyor...</div>
+        <a id="connectBtn" href="#" class="btn" style="pointer-events:none; opacity:0.6;">Sunucuya Git</a>
+    </div>
+
+    <script>
+        const FB_URL = "https://qr-stok-64d79-default-rtdb.europe-west1.firebasedatabase.app/server_info.json";
+        
+        async function resolveTunnel() {
+            const badge = document.getElementById('statusBadge');
+            const urlBox = document.getElementById('urlBox');
+            const btn = document.getElementById('connectBtn');
+
+            try {
+                const resp = await fetch(FB_URL, { cache: 'no-store' });
+                const data = await resp.json();
+
+                if (data && data.tunnel_url && data.status !== 'OFFLINE') {
+                    const rawUrl = data.tunnel_url.trim().replace(/\/+$/, '');
+                    const targetAdmin = rawUrl + '/admin';
+
+                    badge.className = 'status online';
+                    badge.innerHTML = '<span class="dot"></span> CANLI (ONLINE)';
+                    urlBox.textContent = rawUrl;
+                    btn.href = targetAdmin;
+                    btn.style.pointerEvents = 'auto';
+                    btn.style.opacity = '1';
+                    btn.textContent = '🚀 Doğrudan Yönetim Paneline Git';
+
+                    // 1 saniye içinde otomatik yönlendir
+                    setTimeout(() => {
+                        window.location.href = targetAdmin;
+                    }, 1200);
+                } else {
+                    badge.className = 'status offline';
+                    badge.innerHTML = '<span class="dot"></span> SUNUCU KAPALI (OFFLINE)';
+                    urlBox.textContent = 'Sunucu şu anda aktif bir tünel yayını yapmıyor.';
+                    btn.textContent = 'Tekrar Dene';
+                    btn.style.pointerEvents = 'auto';
+                    btn.style.opacity = '1';
+                    btn.onclick = () => location.reload();
+                }
+            } catch (err) {
+                badge.className = 'status offline';
+                badge.innerHTML = '<span class="dot"></span> BAĞLANTI HATASI';
+                urlBox.textContent = 'Hata: ' + err.message;
+            }
+        }
+
+        resolveTunnel();
+    </script>
+</body>
+</html>

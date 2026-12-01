@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konsept 2: Fluent Desktop - Genel Bakış</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="concept-switcher-bar">
+    <div style="font-weight: 700; color: #60cdff;">DEMO PROTOTİP: Windows 11 / Fluent Design Desktop</div>
+    <nav class="concept-nav-links" aria-label="Konseptler">
+      <span style="font-size: 11px; color: #64748b; margin-right: 4px;">Konsept Değiştir:</span>
+      <a href="../konsept_1_kurumsal_erp/index.html">1. Kurumsal ERP</a>
+      <a href="index.html" class="active">2. Fluent Desktop</a>
+      <a href="../konsept_3_kompakt_kokpit/index.html">3. Kompakt Kokpit</a>
+      <a href="../KARŞILASTIRMA.md" style="color: #f59e0b; font-weight: 600;">📊 Karşılaştırma Raporu</a>
+    </nav>
+  </header>
+
+  <div class="fluent-app-container">
+
+    <aside class="fluent-sidebar">
+      <div class="fluent-app-header-brand">
+        <div class="fluent-logo-badge">W11</div>
+        <div>
+          <div class="fluent-brand-title">QR Compare</div>
+          <div style="font-size: 11px; color: var(--fluent-text-tertiary);">Fluent Desktop v2.4</div>
+        </div>
+      </div>
+
+      <nav class="fluent-nav">
+        <a href="index.html" class="fluent-nav-item active">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Genel Bakış
+        </a>
+        <a href="cikis.html" class="fluent-nav-item">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+          Barkod Çıkış
+          <span class="fluent-nav-badge">12</span>
+        </a>
+        <a href="cikis_listesi.html" class="fluent-nav-item">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Çıkış Listesi
+        </a>
+        <a href="depo_stoklari.html" class="fluent-nav-item">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Depo Stokları
+        </a>
+        <a href="istatistikler.html" class="fluent-nav-item">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          İstatistikler
+        </a>
+      </nav>
+    </aside>
+
+    <main class="fluent-main">
+      <header class="fluent-commandbar">
+        <h2 style="font-size: 15px; font-weight: 600;">Depo Operasyon Merkezi</h2>
+        <div style="font-size: 12px; color: var(--fluent-text-tertiary);">Windows 11 Masaüstü İstasyonu</div>
+      </header>
+
+      <div class="fluent-content">
+
+        <!-- Hızlı İşlem Kartları -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+          <div class="fluent-card">
+            <div style="font-size: 11px; font-weight: 700; color: var(--fluent-accent-text); text-transform: uppercase;">Masaüstü Terminali</div>
+            <h3 style="font-size: 16px; font-weight: 600; margin: 4px 0 6px;">USB Barkod Okutma</h3>
+            <p style="font-size: 12.5px; color: var(--fluent-text-secondary); line-height: 1.5;">USB okuyucu ile el değmeden hızlı ve hatasız çıkış oturumu.</p>
+            <div style="margin-top: 14px;">
+              <a href="cikis.html" class="fluent-btn fluent-btn-primary" style="width: 100%; height: 42px;">Okumaya Başla →</a>
+            </div>
+          </div>
+
+          <div class="fluent-card">
+            <div style="font-size: 11px; font-weight: 700; color: var(--fluent-success-text); text-transform: uppercase;">Onay Bekleyenler</div>
+            <h3 style="font-size: 16px; font-weight: 600; margin: 4px 0 6px;">Sistemden Çıkacaklar (12)</h3>
+            <p style="font-size: 12.5px; color: var(--fluent-text-secondary); line-height: 1.5;">Bakanlığa bildirilmek üzere bekleyen 12 kutuluk sevkiyat listesi.</p>
+            <div style="margin-top: 14px;">
+              <a href="cikis_listesi.html" class="fluent-btn fluent-btn-secondary" style="width: 100%; height: 42px;">Listeyi Aç →</a>
+            </div>
+          </div>
+
+          <div class="fluent-card">
+            <div style="font-size: 11px; font-weight: 700; color: var(--fluent-warning-text); text-transform: uppercase;">Envanter</div>
+            <h3 style="font-size: 16px; font-weight: 600; margin: 4px 0 6px;">Depo Stokları (18 Kalem)</h3>
+            <p style="font-size: 12.5px; color: var(--fluent-text-secondary); line-height: 1.5;">Bakanlık bağlantılı 4.713 kutuluk tam ürün kataloğu.</p>
+            <div style="margin-top: 14px;">
+              <a href="depo_stoklari.html" class="fluent-btn fluent-btn-secondary" style="width: 100%; height: 42px;">Stokları İncele →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Kartları -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+          <div class="fluent-card" style="padding: 16px;">
+            <div style="font-size: 11.5px; color: var(--fluent-text-tertiary); text-transform: uppercase;">Bugünkü Çıkış</div>
+            <div style="font-size: 26px; font-weight: 700; margin-top: 4px;">148 Adet</div>
+            <div style="font-size: 12px; color: var(--fluent-success-text); margin-top: 2px;">12 Koli Sevkiyatı</div>
+          </div>
+          <div class="fluent-card" style="padding: 16px;">
+            <div style="font-size: 11.5px; color: var(--fluent-text-tertiary); text-transform: uppercase;">Depo Mevcudu</div>
+            <div style="font-size: 26px; font-weight: 700; margin-top: 4px;">4.565 Kutu</div>
+            <div style="font-size: 12px; color: var(--fluent-accent-text); margin-top: 2px;">18 Kalem Tam Eşleşme</div>
+          </div>
+          <div class="fluent-card" style="padding: 16px;">
+            <div style="font-size: 11.5px; color: var(--fluent-text-tertiary); text-transform: uppercase;">Hazır Bekleyenler</div>
+            <div style="font-size: 26px; font-weight: 700; color: var(--fluent-accent-text); margin-top: 4px;">12 Adet</div>
+            <div style="font-size: 12px; color: var(--fluent-text-secondary); margin-top: 2px;">Bakanlık Onay Bekliyor</div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>

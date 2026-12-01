@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çıkış İşlemleri & Satış Bildirimi | QR Compare ERP</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hub-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        .hub-action-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+        }
+        .hub-action-card:hover {
+            border-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+        }
+        .hub-action-card.card-farmer:hover {
+            border-color: #16a34a;
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.12);
+        }
+        .hub-card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .hub-card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+        .hub-card-title {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .hub-card-desc {
+            font-size: 0.88rem;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        .hub-features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.84rem;
+            color: #334155;
+        }
+        .hub-features-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hub-btn {
+            height: 48px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+    </style>
+</head>
+<body class="theme-light">
+
+    <!-- 👑 SÜPER ADMİN / BAYİ TEMSİL BARI -->
+    <header class="impersonation-bar">
+        <div class="impersonation-content">
+            <div class="impersonation-left">
+                <i class="fa-solid fa-crown impersonation-icon"></i>
+                <span class="impersonation-text">Süper Admin Modu: <strong>Yetkili Bayi (0869999999999)</strong></span>
+                <span class="impersonation-badge">Kurumsal ERP v3.9</span>
+            </div>
+            <div class="impersonation-actions">
+                <a href="index.html" class="btn-impersonation-panel">
+                    <i class="fa-solid fa-gauge-high"></i> Yönetim Paneli
+                </a>
+                <button type="button" class="btn-impersonation-exit" onclick="alert('Admin modundan çıkış yapıldı.'); window.location.href='index.html';">
+                    <i class="fa-solid fa-right-from-bracket"></i> Temsili Sonlandır
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <!-- SOL SIDEBAR NAVİGASYON (MASAÜSTÜ BİREBİR) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand-box">
+                    <i class="fa-solid fa-qrcode sidebar-brand-icon"></i>
+                    <div class="sidebar-brand-text">
+                        <h2>QR Compare</h2>
+                        <span class="sidebar-brand-sub">Akıllı Stok ve Takip</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-crown" style="color:#d97706;"></i>
+                    <span>👑 Yönetim Paneli</span>
+                </a>
+                <a href="cikis.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Barkod Okut & Çıkış</span>
+                </a>
+                <a href="stok_esitleme.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Stok & Eşitleme</span>
+                </a>
+                <a href="cikis_islemleri.html" class="sidebar-nav-item active">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Çıkış İşlemleri</span>
+                </a>
+                <a href="depo_stoklari.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Depomdaki Stoklar</span>
+                </a>
+                <a href="depo_kabul.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-boxes-packing"></i>
+                    <span>Bildirim Listesi</span>
+                </a>
+                <a href="istatistikler.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>İstatistikler & Raporlar</span>
+                </a>
+                <a href="ayarlar.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info-card">
+                    <div class="user-avatar-circle">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-meta">
+                        <span class="user-name">Örnek Tarım Ltd.</span>
+                        <span class="user-role">Merkez Depo (GLN: 8690000000001)</span>
+                    </div>
+                </div>
+                <div class="connection-status-pill online" style="margin-top:10px;">
+                    <span class="pulse-dot"></span>
+                    <span class="status-label">Bakanlık BKST Canlı</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- SAĞ ANA İÇERİK ALANI -->
+        <main class="main-content">
+            <div style="margin-bottom:20px;">
+                <h1 style="font-size:1.45rem; font-weight:800; color:#0f172a; margin:0 0 6px 0;">
+                    <i class="fa-solid fa-truck-ramp-box" style="color:#2563eb;"></i> Çıkış İşlemleri ve Bakanlık Satış Bildirimi
+                </h1>
+                <p style="font-size:0.90rem; color:#64748b; margin:0;">
+                    Okuttuğunuz veya seçtiğiniz zirai ilaçları Bakanlık BKST sistemine bildirmek için işlem türünü seçiniz:
+                </p>
+            </div>
+
+            <!-- İKİ BÜYÜK HUB AKSİYON KARTI -->
+            <div class="hub-cards-grid">
+                <!-- 1. KART: ÇİFTÇİYE SATIŞ -->
+                <div class="hub-action-card card-farmer">
+                    <div class="hub-card-header">
+                        <div class="hub-card-icon" style="background:#dcfce7; color:#15803d;">
+                            <i class="fa-solid fa-wheat-awn"></i>
+                        </div>
+                        <div>
+                            <span class="badge badge-success" style="font-size:0.72rem; margin-bottom:4px;">PERAKENDE SATIŞ</span>
+                            <h2 class="hub-card-title">Çiftçiye Satış Bildirimi</h2>
+                        </div>
+                    </div>
+                    <div class="hub-card-desc">
+                        Üretici ve çiftçilere yapılan doğrudan perakende satışları içerir. Reçetesiz, Reçeteli, Taahhütlü veya Kapsam Dışı olarak Bakanlığa anlık SMS doğrulama kodu ve otomatik ÇKS kayıtları ile bildirilir.
+                    </div>
+                    <ul class="hub-features-list">
+                        <li><i class="fa-solid fa-check" style="color:#16a34a;"></i> <strong>SMS Doğrulama:</strong> Çiftçi cep telefonuna anlık 5 haneli SMS kodu</li>
+                        <li><i class="fa-solid fa-check" style="color:#16a34a;"></i> <strong>Otomatik ÇKS:</strong> Mahsul ve parsel elle seçilmez, sistemden otomatik çekilir</li>
+                        <li><i class="fa-solid fa-check" style="color:#16a34a;"></i> <strong>Reçetesiz & Reçeteli:</strong> 4 satış modunu tam destekler</li>
+                    </ul>
+                    <a href="kullaniciya_satis.html" class="hub-btn btn btn-success" style="background:#16a34a; border-color:#15803d;">
+                        <i class="fa-solid fa-arrow-right"></i> Çiftçiye Satış Ekranına Geç
+                    </a>
+                </div>
+
+                <!-- 2. KART: BAYİYE ÇIKIŞ & TOPTANCIYA İADE -->
+                <div class="hub-action-card">
+                    <div class="hub-card-header">
+                        <div class="hub-card-icon" style="background:#dbeafe; color:#1d4ed8;">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <div>
+                            <span class="badge badge-info" style="font-size:0.72rem; margin-bottom:4px;">TOPTAN & SEVKİYAT</span>
+                            <h2 class="hub-card-title">Bayiye Çıkış, İade & İmha</h2>
+                        </div>
+                    </div>
+                    <div class="hub-card-desc">
+                        Diğer yetkili bayilere toptan satış, ana tedarikçilere (Hektaş, Safa, vb.) mal iadesi, şubeler arası depo transferi veya hasarlı ürün deaktivasyon/imha bildirimleri yapılır.
+                    </div>
+                    <ul class="hub-features-list">
+                        <li><i class="fa-solid fa-check" style="color:#2563eb;"></i> <strong>4 İşlem Tipi:</strong> Bayiye Satış, İade, Depo Transferi, Deaktivasyon</li>
+                        <li><i class="fa-solid fa-check" style="color:#2563eb;"></i> <strong>Gelen Alımdan İade:</strong> Tedarikçi sevkiyatından tek tıkla iade aktarma</li>
+                        <li><i class="fa-solid fa-check" style="color:#2563eb;"></i> <strong>GLN Arama:</strong> Bakanlık kayıtlı bayileri canlı arama ve seçme</li>
+                    </ul>
+                    <a href="bayiye_cikis.html" class="hub-btn btn btn-primary">
+                        <i class="fa-solid fa-arrow-right"></i> Bayi Çıkış & İade Ekranına Geç
+                    </a>
+                </div>
+            </div>
+
+            <!-- GÜNCEL ÇIKIŞ BİLDİRİMLERİ GEÇMİŞİ -->
+            <div class="card">
+                <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-clock-rotate-left" style="color:#2563eb;"></i>
+                        <h3 class="card-title">Son Yapılan Çıkış ve Satış Bildirimleri</h3>
+                    </div>
+                    <a href="depo_kabul.html" class="btn btn-secondary btn-sm" style="font-weight:700;">
+                        Tüm Bildirim Listesini Gör (18) &rarr;
+                    </a>
+                </div>
+
+                <div class="card-body" style="padding:0;">
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>İşlem Tarihi</th>
+                                    <th>İrsaliye / Belge No</th>
+                                    <th>Alıcı Firma / Çiftçi</th>
+                                    <th>İşlem Türü</th>
+                                    <th style="text-align:center;">Ürün / Kutu</th>
+                                    <th style="text-align:center;">Durum</th>
+                                    <th style="text-align:right;">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>03.11.2026 14:22</td>
+                                    <td><code>BEL89410293</code></td>
+                                    <td><strong>Antalya Akdeniz Zirai İlaç Bayi Ltd.</strong></td>
+                                    <td><span class="badge badge-info">Bayiye Satış</span></td>
+                                    <td style="text-align:center;"><strong>3 Kutu</strong></td>
+                                    <td style="text-align:center;"><span class="badge badge-success">Bakanlığa Bildirildi</span></td>
+                                    <td style="text-align:right;">
+                                        <a href="depo_kabul.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-eye"></i> İncele</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>02.11.2026 11:15</td>
+                                    <td><code>REC20261102-09</code></td>
+                                    <td><strong>Mehmet Yılmaz (T.C. 12345678901)</strong></td>
+                                    <td><span class="badge badge-success">🌾 Çiftçiye Satış</span></td>
+                                    <td style="text-align:center;"><strong>5 Kutu</strong></td>
+                                    <td style="text-align:center;"><span class="badge badge-success">Bakanlığa Bildirildi</span></td>
+                                    <td style="text-align:right;">
+                                        <a href="depo_kabul.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-eye"></i> İncele</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>30.10.2026 16:40</td>
+                                    <td><code>IAD-HEK-002</code></td>
+                                    <td><strong>Hektaş Ticaret T.A.Ş.</strong></td>
+                                    <td><span class="badge badge-warning">Toptancıya İade</span></td>
+                                    <td style="text-align:center;"><strong>12 Kutu</strong></td>
+                                    <td style="text-align:center;"><span class="badge badge-success">Bakanlığa Bildirildi</span></td>
+                                    <td style="text-align:right;">
+                                        <a href="depo_kabul.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-eye"></i> İncele</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konsept 2: Fluent Desktop - Sistemden Çıkacaklar Listesi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="concept-switcher-bar">
+    <div style="font-weight: 700; color: #60cdff;">DEMO PROTOTİP: Windows 11 / Fluent Design Desktop</div>
+    <nav class="concept-nav-links" aria-label="Konseptler">
+      <span style="font-size: 11px; color: #64748b; margin-right: 4px;">Konsept Değiştir:</span>
+      <a href="../konsept_1_kurumsal_erp/cikis_listesi.html">1. Kurumsal ERP</a>
+      <a href="cikis_listesi.html" class="active">2. Fluent Desktop</a>
+      <a href="../konsept_3_kompakt_kokpit/cikis_listesi.html">3. Kompakt Kokpit</a>
+      <a href="../KARŞILASTIRMA.md" style="color: #f59e0b; font-weight: 600;">📊 Karşılaştırma Raporu</a>
+    </nav>
+  </header>
+
+  <div class="fluent-app-container">
+
+    <aside class="fluent-sidebar">
+      <div class="fluent-app-header-brand">
+        <div class="fluent-logo-badge">W11</div>
+        <div>
+          <div class="fluent-brand-title">QR Compare</div>
+          <div style="font-size: 11px; color: var(--fluent-text-tertiary);">Fluent Desktop v2.4</div>
+        </div>
+      </div>
+
+      <nav class="fluent-nav">
+        <a href="index.html" class="fluent-nav-item">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Genel Bakış
+        </a>
+        <a href="cikis.html" class="fluent-nav-item">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+          Barkod Çıkış
+        </a>
+        <a href="cikis_listesi.html" class="fluent-nav-item active">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Çıkış Listesi
+          <span class="fluent-nav-badge">12</span>
+        </a>
+        <a href="depo_stoklari.html" class="fluent-nav-item">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Depo Stokları
+        </a>
+        <a href="istatistikler.html" class="fluent-nav-item">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          İstatistikler
+        </a>
+      </nav>
+    </aside>
+
+    <main class="fluent-main">
+      <header class="fluent-commandbar">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <!-- Belirgin Geri Dönüş Butonu -->
+          <a href="cikis.html" class="fluent-btn fluent-btn-secondary" style="height: 36px; padding: 0 12px;">
+            <svg style="width: 14px; height: 14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            ← Barkod Okutma Ekranına Dön
+          </a>
+          <span style="font-size: 14px; font-weight: 600;">Sistemden Çıkacaklar Listesi (12 Adet)</span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="fluent-btn fluent-btn-excel" onclick="alert('Excel çıktısı hazırlandı.')">Excel Raporu</button>
+          <button class="fluent-btn fluent-btn-primary" style="height: 40px;" onclick="alert('Bakanlık bildirimi tamamlandı.')">Bakanlığa Bildir (12)</button>
+        </div>
+      </header>
+
+      <div class="fluent-content">
+
+        <!-- Özet Kartları -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+          <div class="fluent-card" style="padding: 16px;">
+            <div style="font-size: 11.5px; color: var(--fluent-text-tertiary); text-transform: uppercase;">Toplam Adet</div>
+            <div style="font-size: 26px; font-weight: 700; color: var(--fluent-accent-text); margin-top: 4px;">12 Kutu</div>
+            <div style="font-size: 12px; color: var(--fluent-text-secondary); margin-top: 2px;">5 Farklı İlaç Çeşidi</div>
+          </div>
+          <div class="fluent-card" style="padding: 16px;">
+            <div style="font-size: 11.5px; color: var(--fluent-text-tertiary); text-transform: uppercase;">Ambalaj Hacmi</div>
+            <div style="font-size: 26px; font-weight: 700; margin-top: 4px;">3 Koli</div>
+            <div style="font-size: 12px; color: var(--fluent-text-secondary); margin-top: 2px;">2 Münferit Kutu</div>
+          </div>
+          <div class="fluent-card" style="padding: 16px;">
+            <div style="font-size: 11.5px; color: var(--fluent-text-tertiary); text-transform: uppercase;">Bakanlık Doğrulama</div>
+            <div style="font-size: 26px; font-weight: 700; color: var(--fluent-success-text); margin-top: 4px;">%100</div>
+            <div style="font-size: 12px; color: var(--fluent-success-text); margin-top: 2px;">Tüm GTIN & Ruhsatlar Tam</div>
+          </div>
+        </div>
+
+        <!-- Arama ve Tablo -->
+        <div class="fluent-card">
+          <div class="fluent-card-header">
+            <div>
+              <h3 class="fluent-card-title">Çıkışı Onaylanacak Ürün Detayları</h3>
+              <p class="fluent-card-subtitle">Listeden çıkarmak istediğiniz kutuları sağdaki butondan kaldırabilirsiniz.</p>
+            </div>
+            <input type="text" class="fluent-input" style="max-width: 320px; height: 36px;" placeholder="Listede filtrele...">
+          </div>
+
+          <div class="fluent-table-wrap">
+            <table class="fluent-table">
+              <thead>
+                <tr>
+                  <th style="width: 45px;">#</th>
+                  <th>Ürün Adı</th>
+                  <th>GTIN Barkod</th>
+                  <th>Seri No</th>
+                  <th>Parti No</th>
+                  <th>Koli</th>
+                  <th>Son Kullanma</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><strong>KORFOSAT 48 SL 5LT</strong></td>
+                  <td>08693814003538</td>
+                  <td><code>SN-20261103-8841</code></td>
+                  <td>P-4402</td>
+                  <td>KOLI-01</td>
+                  <td>11.05.2030</td>
+                  <td><button class="fluent-btn fluent-btn-danger-soft" style="height: 28px; padding: 0 8px; font-size: 11px;" onclick="this.closest('tr').remove()">Kaldır</button></td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><strong>KORFOSAT 48 SL 5LT</strong></td>
+                  <td>08693814003538</td>
+                  <td><code>SN-20261103-8842</code></td>
+                  <td>P-4402</td>
+                  <td>KOLI-01</td>
+                  <td>11.05.2030</td>
+                  <td><button class="fluent-btn fluent-btn-danger-soft" style="height: 28px; padding: 0 8px; font-size: 11px;" onclick="this.closest('tr').remove()">Kaldır</button></td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><strong>Agnoround 20x1 LT</strong></td>
+                  <td>08699258170119</td>
+                  <td><code>SN-20261103-8840</code></td>
+                  <td>P-4401</td>
+                  <td>KOLI-02</td>
+                  <td>05.08.2030</td>
+                  <td><button class="fluent-btn fluent-btn-danger-soft" style="height: 28px; padding: 0 8px; font-size: 11px;" onclick="this.closest('tr').remove()">Kaldır</button></td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td><strong>ALCINE EXTRA 1 Lt</strong></td>
+                  <td>08697450553730</td>
+                  <td><code>SN-20261103-8839</code></td>
+                  <td>P-3912</td>
+                  <td>KOLI-03</td>
+                  <td>22.07.2027</td>
+                  <td><button class="fluent-btn fluent-btn-danger-soft" style="height: 28px; padding: 0 8px; font-size: 11px;" onclick="this.closest('tr').remove()">Kaldır</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>

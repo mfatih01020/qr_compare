@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayiye Çıkış ve İade İşlemleri | QR Compare ERP</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .op-pills-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #ffffff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 16px;
+        }
+        .op-pill-btn {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .op-pill-btn:hover {
+            border-color: #2563eb;
+            color: #1d4ed8;
+            background: #eff6ff;
+        }
+        .op-pill-btn.active {
+            background: #1d4ed8;
+            border-color: #1e40af;
+            color: #ffffff;
+            box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+        }
+        .btn-inbound-pick {
+            margin-left: auto;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            color: #166534;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            transition: all 0.15s;
+        }
+        .btn-inbound-pick:hover {
+            background: #dcfce7;
+            border-color: #22c55e;
+        }
+        .form-grid-erp {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .form-label-erp {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .form-input-erp, .form-select-erp {
+            width: 100%;
+            height: 40px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #0f172a;
+            font-size: 0.88rem;
+            outline: none;
+            transition: all 0.15s;
+            box-sizing: border-box;
+        }
+        .form-input-erp:focus, .form-select-erp:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+        }
+        .carrier-badge-pill {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            letter-spacing: 0.3px;
+        }
+        .badge-kutu { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+        .badge-koli { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .badge-palet { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+
+        .items-table-erp {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+        .items-table-erp thead th {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 10px 12px;
+            border-bottom: 1px solid #cbd5e1;
+            text-align: left;
+        }
+        .items-table-erp tbody td {
+            padding: 9px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+        .items-table-erp tbody tr:hover td {
+            background: #f8fafc;
+        }
+        .btn-delete-row {
+            background: #fee2e2;
+            border: 1px solid #fca5a5;
+            color: #dc2626;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transition: all 0.15s;
+        }
+        .btn-delete-row:hover {
+            background: #dc2626;
+            color: #ffffff;
+        }
+        .custom-modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .custom-modal.active { display: flex; }
+        .modal-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            width: 780px;
+            max-width: 95%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        .cikis-mode-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .cikis-mode-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: all 0.15s;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #475569;
+        }
+        .cikis-mode-tab:hover {
+            border-color: #2563eb;
+            color: #1d4ed8;
+        }
+        .cikis-mode-tab.active {
+            background: #ffffff;
+            border-color: #2563eb;
+            color: #1d4ed8;
+            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.12);
+        }
+    </style>
+</head>
+<body class="theme-light">
+
+    <!-- 👑 SÜPER ADMİN / BAYİ TEMSİL BARI -->
+    <header class="impersonation-bar">
+        <div class="impersonation-content">
+            <div class="impersonation-left">
+                <i class="fa-solid fa-crown impersonation-icon"></i>
+                <span class="impersonation-text">Süper Admin Modu: <strong id="active-tenant-title">Yetkili Bayi (0869999999999)</strong></span>
+                <span class="impersonation-badge">Kurumsal ERP v3.9</span>
+            </div>
+            <div class="impersonation-actions">
+                <a href="index.html" class="btn-impersonation-panel">
+                    <i class="fa-solid fa-gauge-high"></i> Yönetim Paneli
+                </a>
+                <button type="button" class="btn-impersonation-exit" onclick="alert('Admin modundan çıkış yapıldı.'); window.location.href='index.html';">
+                    <i class="fa-solid fa-right-from-bracket"></i> Temsili Sonlandır
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <!-- SOL SIDEBAR NAVİGASYON (MASAÜSTÜ BİREBİR) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand-box">
+                    <i class="fa-solid fa-qrcode sidebar-brand-icon"></i>
+                    <div class="sidebar-brand-text">
+                        <h2>QR Compare</h2>
+                        <span class="sidebar-brand-sub">Akıllı Stok ve Takip</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-crown" style="color:#d97706;"></i>
+                    <span>👑 Yönetim Paneli</span>
+                </a>
+                <a href="cikis.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Barkod Okut & Çıkış</span>
+                </a>
+                <a href="stok_esitleme.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Stok & Eşitleme</span>
+                </a>
+                <a href="cikis_islemleri.html" class="sidebar-nav-item active">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Çıkış İşlemleri</span>
+                </a>
+                <a href="depo_stoklari.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Depomdaki Stoklar</span>
+                </a>
+                <a href="depo_kabul.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-boxes-packing"></i>
+                    <span>Bildirim Listesi</span>
+                </a>
+                <a href="istatistikler.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>İstatistikler & Raporlar</span>
+                </a>
+                <a href="ayarlar.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info-card">
+                    <div class="user-avatar-circle">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-meta">
+                        <span class="user-name">Örnek Tarım Ltd.</span>
+                        <span class="user-role">Merkez Depo (GLN: 8690000000001)</span>
+                    </div>
+                </div>
+                <div class="connection-status-pill online" style="margin-top:10px;">
+                    <span class="pulse-dot"></span>
+                    <span class="status-label">Bakanlık BKST Canlı</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- SAĞ ANA İÇERİK ALANI -->
+        <main class="main-content">
+            <!-- ÜST MOD BARI -->
+            <div class="cikis-mode-tabs">
+                <a href="kullaniciya_satis.html" class="cikis-mode-tab">
+                    <i class="fa-solid fa-wheat-awn" style="color:#16a34a;"></i>
+                    <span>🌾 Çiftçiye Satış (Perakende)</span>
+                </a>
+                <a href="bayiye_cikis.html" class="cikis-mode-tab active">
+                    <i class="fa-solid fa-truck-ramp-box" style="color:#2563eb;"></i>
+                    <span>🏢 Bayiye Çıkış, İade & Deaktivasyon</span>
+                </a>
+            </div>
+
+            <!-- 1. İŞLEM TİPİ SEÇİMİ (4 İŞLEM) -->
+            <div class="op-pills-bar">
+                <button type="button" class="op-pill-btn active" id="btnOp1" onclick="switchOperation('1')">
+                    <i class="fa-solid fa-shop"></i> 1 - Bayiye Satış
+                </button>
+                <button type="button" class="op-pill-btn" id="btnOp2" onclick="switchOperation('2')">
+                    <i class="fa-solid fa-rotate-left"></i> 2 - Toptancıya İade
+                </button>
+                <button type="button" class="op-pill-btn" id="btnOp4" onclick="switchOperation('4')">
+                    <i class="fa-solid fa-boxes-packing"></i> 3 - Depolar Arası Transfer
+                </button>
+                <button type="button" class="op-pill-btn" id="btnOp5" onclick="switchOperation('5')">
+                    <i class="fa-solid fa-fire"></i> 4 - Deaktivasyon (Fire/İmha)
+                </button>
+
+                <!-- Gelen Mal Alımından İade Seç Butonu (Sadece İade Seçildiğinde Görünür) -->
+                <button type="button" class="btn-inbound-pick" id="btnPickInbound" onclick="openInboundModal()" style="display:none;">
+                    <i class="fa-solid fa-inbox"></i> 📦 Gelen Mal Alımından İade Seç
+                </button>
+            </div>
+
+            <!-- 2. BELGE VE FİRMA BİLGİLERİ KARTI -->
+            <div class="card" style="margin-bottom:16px;">
+                <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-file-invoice" style="color:#2563eb;"></i>
+                        <h3 class="card-title" id="operationTitle">1 - Bayiye Satış Bildirimi</h3>
+                    </div>
+                    <span id="opBadge" class="badge badge-info" style="font-weight:700;">ALICI BAYİ BİLDİRİMİ</span>
+                </div>
+
+                <div class="card-body">
+                    <div class="form-grid-erp">
+                        <!-- Alıcı Firma / Bayi Seçimi -->
+                        <div id="boxFirmSelect">
+                            <label class="form-label-erp">Alıcı Firma / Bayi <span style="color:#ef4444;">*</span></label>
+                            <div style="display:flex; gap:6px;">
+                                <input type="text" id="firmDisplay" class="form-input-erp" placeholder="Firma seçilmedi..." readonly style="background:#f8fafc; font-weight:600;">
+                                <input type="hidden" id="firmGln" value="">
+                                <button type="button" class="btn btn-secondary" onclick="openFirmModal()" style="padding:0 12px; height:40px;" title="Bakanlık Kayıtlı Firma Ara">
+                                    <i class="fa-solid fa-magnifying-glass"></i> Ara
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Belge / İrsaliye No -->
+                        <div>
+                            <label class="form-label-erp">Belge / İrsaliye No <span style="color:#ef4444;">*</span></label>
+                            <input type="text" id="documentNo" class="form-input-erp" placeholder="Örn: IRS2026000142" value="BEL89410293">
+                        </div>
+
+                        <!-- Belge Tarihi -->
+                        <div>
+                            <label class="form-label-erp">Belge Tarihi <span style="color:#ef4444;">*</span></label>
+                            <input type="date" id="documentDate" class="form-input-erp" value="2026-11-04">
+                        </div>
+
+                        <!-- İade Sebebi (Op 2 için) -->
+                        <div id="returnCauseBox" style="display:none;">
+                            <label class="form-label-erp">İade Sebebi <span style="color:#ef4444;">*</span></label>
+                            <select id="returnCause" class="form-select-erp">
+                                <option value="10">10 - Tedarikçi İadesi</option>
+                                <option value="20">20 - Hatalı Sevkiyat İptali</option>
+                                <option value="30">30 - Miat Sebebiyle İade</option>
+                            </select>
+                        </div>
+
+                        <!-- Deaktivasyon Sebebi (Op 5 için) -->
+                        <div id="deactivationBox" style="display:none;">
+                            <label class="form-label-erp">Deaktivasyon Sebebi <span style="color:#ef4444;">*</span></label>
+                            <select id="deactivationCause" class="form-select-erp">
+                                <option value="10">10 - Fire (Hasarlı / Kırık)</option>
+                                <option value="20">20 - Geri Çekme Sebebi İle İmha</option>
+                                <option value="30">30 - Miat Sebebiyle İmha</option>
+                                <option value="40">40 - Bakanlık / Laboratuvar Numune Alma</option>
+                                <option value="50">50 - Sistemden Çıkarma</option>
+                            </select>
+                        </div>
+
+                        <!-- Açıklama -->
+                        <div>
+                            <label class="form-label-erp">Açıklama (Opsiyonel)</label>
+                            <input type="text" id="descriptionText" class="form-input-erp" placeholder="Referans notu veya sevkiyat açıklaması...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. KAREKOD / KOLİ / PALET OKUTMA KUTUSU -->
+            <div class="card" style="margin-bottom:16px;">
+                <div class="card-body" style="padding:14px 18px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <label class="form-label-erp" style="color:#2563eb; margin:0; display:flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-barcode"></i> USB Barkod Okuyucu İle Karekod, Koli veya Palet Okutunuz
+                        </label>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <span id="carrierTypeBadge" style="display:none;" class="carrier-badge-pill badge-kutu">KUTU</span>
+                            <label style="font-size:0.82rem; color:#475569; cursor:pointer; display:flex; align-items:center; gap:6px; user-select:none; font-weight:600;">
+                                <input type="checkbox" id="cbAutoAdd" checked> Otomatik Ekle
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <input type="text" id="scanInput" class="form-input-erp" style="flex:1; height:46px; font-size:0.95rem; font-family:'Consolas', monospace; color:#1e293b; font-weight:700; border:2px solid #2563eb;" placeholder="Barkod okuyucuyu okutunuz veya karekod yapıştırınız (Enter)..." autofocus autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="btnAddScan" onclick="processScanInput()" style="height:46px; padding:0 22px; font-weight:700; font-size:0.90rem;">
+                            <i class="fa-solid fa-plus"></i> Ekle
+                        </button>
+                    </div>
+
+                    <div id="scanFeedback" style="margin-top:8px; font-size:0.84rem; font-weight:600; display:none; padding:8px 12px; border-radius:6px;"></div>
+                </div>
+            </div>
+
+            <!-- 4. ÇIKIŞ YAPILACAK ÜRÜNLER TABLOSU -->
+            <div class="card">
+                <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <i class="fa-solid fa-list-check" style="color:#2563eb;"></i>
+                        <h3 class="card-title">Çıkış Yapılacak Ürünler Listesi</h3>
+                        <span class="carrier-badge-pill badge-kutu" id="tableCountBadge">3 Ürün / Kutu</span>
+                    </div>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="clearItemsList()" style="font-weight:700;">
+                        <i class="fa-solid fa-trash"></i> Listeyi Temizle
+                    </button>
+                </div>
+
+                <div class="card-body" style="padding:0;">
+                    <div style="overflow-x:auto; max-height:360px;">
+                        <table class="items-table-erp" id="itemsTable">
+                            <thead>
+                                <tr>
+                                    <th style="width:40px; text-align:center;">#</th>
+                                    <th style="width:100px;">Paket Türü</th>
+                                    <th>Ürün Adı</th>
+                                    <th>Barkod (GTIN)</th>
+                                    <th>Seri No</th>
+                                    <th>Parti No</th>
+                                    <th>Koli No</th>
+                                    <th>SKT</th>
+                                    <th style="width:50px; text-align:center;">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="itemsTableBody">
+                                <tr>
+                                    <td style="text-align:center;">1</td>
+                                    <td><span class="carrier-badge-pill badge-kutu">KUTU</span></td>
+                                    <td><strong>KORFOSAT 48 SL 5LT</strong></td>
+                                    <td><code>08693814003538</code></td>
+                                    <td><code>SN7891204</code></td>
+                                    <td>PRT-2024/09</td>
+                                    <td>KOLI-04</td>
+                                    <td>11.05.2030</td>
+                                    <td style="text-align:center;"><button type="button" class="btn-delete-row" onclick="removeRow(this)"><i class="fa-solid fa-trash"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:center;">2</td>
+                                    <td><span class="carrier-badge-pill badge-kutu">KUTU</span></td>
+                                    <td><strong>KORFOSAT 48 SL 5LT</strong></td>
+                                    <td><code>08693814003538</code></td>
+                                    <td><code>SN7891205</code></td>
+                                    <td>PRT-2024/09</td>
+                                    <td>KOLI-04</td>
+                                    <td>11.05.2030</td>
+                                    <td style="text-align:center;"><button type="button" class="btn-delete-row" onclick="removeRow(this)"><i class="fa-solid fa-trash"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:center;">3</td>
+                                    <td><span class="carrier-badge-pill badge-kutu">KUTU</span></td>
+                                    <td><strong>ALCINE EXTRA 1 Lt</strong></td>
+                                    <td><code>08697450553730</code></td>
+                                    <td><code>SN6720194</code></td>
+                                    <td>2024-AL-02</td>
+                                    <td>KOLI-01</td>
+                                    <td>22.07.2027</td>
+                                    <td style="text-align:center;"><button type="button" class="btn-delete-row" onclick="removeRow(this)"><i class="fa-solid fa-trash"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- BİLDİRİMİ TAMAMLA VE GÖNDER BAR -->
+                <div class="card-footer" style="display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:#f8fafc; border-top:1px solid #e2e8f0;">
+                    <div style="font-size:0.86rem; color:#64748b; font-weight:600;">
+                        <i class="fa-solid fa-shield-halved" style="color:#16a34a;"></i> Bakanlık BKST Karekod Eşitleme ve Güvenlik Protokolü Aktif
+                    </div>
+                    <button type="button" class="btn btn-success" id="btnSubmitNotification" onclick="submitNotification()" style="padding:10px 28px; font-size:0.95rem; font-weight:800; background:#16a34a; border-color:#15803d;">
+                        <i class="fa-solid fa-paper-plane"></i> Bildirimi Tamamla ve Bakanlığa Gönder
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 🌟 FİRMA ARAMA MODALI 🌟 -->
+    <div class="custom-modal" id="firmSearchModal">
+        <div class="modal-card">
+            <div style="padding:14px 20px; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; background:#f8fafc;">
+                <h3 style="margin:0; font-size:1.05rem; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-building" style="color:#2563eb;"></i> Alıcı Firma / Bayi Ara & Seç
+                </h3>
+                <button type="button" onclick="closeFirmModal()" style="background:none; border:none; color:#64748b; font-size:1.4rem; cursor:pointer;">&times;</button>
+            </div>
+            <div style="padding:16px 20px; overflow-y:auto; flex:1;">
+                <div style="margin-bottom:12px;">
+                    <input type="text" id="firmSearchInput" class="form-input-erp" placeholder="Bakanlıkta kayıtlı firma adı, GLN veya Vergi No yazınız..." oninput="filterFirms(this.value)">
+                </div>
+                <div style="max-height:300px; overflow-y:auto; border:1px solid #cbd5e1; border-radius:6px;">
+                    <table class="items-table-erp">
+                        <thead>
+                            <tr>
+                                <th>GLN No</th>
+                                <th>Firma / Bayi Adı</th>
+                                <th>İl / İlçe</th>
+                                <th style="width:80px; text-align:center;">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="firmSearchResultsBody">
+                            <tr>
+                                <td><code>8691234567890</code></td>
+                                <td><strong>Antalya Akdeniz Zirai İlaç Bayi Ltd.</strong></td>
+                                <td>Antalya / Serik</td>
+                                <td style="text-align:center;">
+                                    <button type="button" class="btn btn-primary btn-sm" onclick="selectFirm('8691234567890', 'Antalya Akdeniz Zirai İlaç Bayi Ltd.')">Seç</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>8698765432109</code></td>
+                                <td><strong>Başak Tarım ve Tohumculuk A.Ş.</strong></td>
+                                <td>Konya / Çumra</td>
+                                <td style="text-align:center;">
+                                    <button type="button" class="btn btn-primary btn-sm" onclick="selectFirm('8698765432109', 'Başak Tarım ve Tohumculuk A.Ş.')">Seç</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>8695554443322</code></td>
+                                <td><strong>Güney Anadolu Tarım Ltd. Şti.</strong></td>
+                                <td>Adana / Yüreğir</td>
+                                <td style="text-align:center;">
+                                    <button type="button" class="btn btn-primary btn-sm" onclick="selectFirm('8695554443322', 'Güney Anadolu Tarım Ltd. Şti.')">Seç</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>8691112223334</code></td>
+                                <td><strong>Ege Ziraat Deposu ve Dağıtım</strong></td>
+                                <td>İzmir / Torbalı</td>
+                                <td style="text-align:center;">
+                                    <button type="button" class="btn btn-primary btn-sm" onclick="selectFirm('8691112223334', 'Ege Ziraat Deposu ve Dağıtım')">Seç</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div style="padding:12px 20px; border-top:1px solid #e2e8f0; display:flex; justify-content:flex-end; background:#f8fafc;">
+                <button type="button" class="btn btn-secondary" onclick="closeFirmModal()">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🌟 GELEN MAL ALIMINDAN İADE SEÇ MODALI 🌟 -->
+    <div class="custom-modal" id="inboundNotifModal">
+        <div class="modal-card" style="width:860px;">
+            <div style="padding:14px 20px; border-bottom:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; background:#f8fafc;">
+                <h3 style="margin:0; font-size:1.05rem; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-boxes-packing" style="color:#16a34a;"></i> 📦 Gelen Mal Alımından İade Karekodları Seç
+                </h3>
+                <button type="button" onclick="closeInboundModal()" style="background:none; border:none; color:#64748b; font-size:1.4rem; cursor:pointer;">&times;</button>
+            </div>
+            <div style="padding:16px 20px; overflow-y:auto; flex:1;">
+                <p style="font-size:0.86rem; color:#64748b; margin-top:0; margin-bottom:12px;">
+                    Tedarikçiden deponuza kabul edilmiş irsaliyeleri seçerek doğrudan iade edilecek karekodları çıkış listenize aktarabilirsiniz:
+                </p>
+                <div style="max-height:340px; overflow-y:auto; border:1px solid #cbd5e1; border-radius:6px;">
+                    <table class="items-table-erp">
+                        <thead>
+                            <tr>
+                                <th style="width:30px;"><input type="checkbox" onchange="toggleSelectAllInbound(this)"></th>
+                                <th>Tedarikçi Firma</th>
+                                <th>İrsaliye No</th>
+                                <th>Tarih</th>
+                                <th>Kabul Edilen Ürün</th>
+                                <th>Miktar</th>
+                                <th style="text-align:right;">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox" class="inbound-item-cb" checked></td>
+                                <td><strong>Hektaş Ticaret T.A.Ş.</strong></td>
+                                <td><code>IRS-HEK-2026-901</code></td>
+                                <td>28.10.2026</td>
+                                <td>KORFOSAT 48 SL 5LT</td>
+                                <td><strong>167 Kutu</strong></td>
+                                <td style="text-align:right;"><span class="badge badge-success">Kabul Edildi</span></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="inbound-item-cb"></td>
+                                <td><strong>Safa Tarım A.Ş.</strong></td>
+                                <td><code>SAF-88192-A</code></td>
+                                <td>15.10.2026</td>
+                                <td>EMALDA 1000 ML</td>
+                                <td><strong>200 Kutu</strong></td>
+                                <td style="text-align:right;"><span class="badge badge-success">Kabul Edildi</span></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="inbound-item-cb"></td>
+                                <td><strong>Agrobest Grup</strong></td>
+                                <td><code>AGR-7721-04</code></td>
+                                <td>02.10.2026</td>
+                                <td>ALCINE EXTRA 1 Lt</td>
+                                <td><strong>213 Kutu</strong></td>
+                                <td style="text-align:right;"><span class="badge badge-success">Kabul Edildi</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div style="padding:12px 20px; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; background:#f8fafc;">
+                <span style="font-size:0.84rem; color:#64748b;">Seçilen irsaliye karekodları çıkış listenize eklenecektir.</span>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeInboundModal()">Kapat</button>
+                    <button type="button" class="btn btn-success" onclick="applyInboundReturn()" style="background:#16a34a; border-color:#15803d;">
+                        <i class="fa-solid fa-check"></i> Seçilenleri İade Listesine Aktar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT ETKİLEŞİM MANTIĞI -->
+    <script>
+        let currentOp = '1';
+
+        function switchOperation(op) {
+            currentOp = op;
+            document.querySelectorAll('.op-pill-btn').forEach(b => b.classList.remove('active'));
+
+            const titles = {
+                '1': { title: '1 - Bayiye Satış Bildirimi', badge: 'ALICI BAYİ BİLDİRİMİ', isReturn: false, isDeact: false, needFirm: true },
+                '2': { title: '2 - Toptancıya İade Bildirimi', badge: 'TOPTANCIYA İADE', isReturn: true, isDeact: false, needFirm: true },
+                '4': { title: '3 - Depolar Arası Transfer', badge: 'DEPO TRANSFERİ', isReturn: false, isDeact: false, needFirm: true },
+                '5': { title: '4 - Deaktivasyon (Fire / İmha)', badge: 'DEAKTİVASYON BİLDİRİMİ', isReturn: false, isDeact: true, needFirm: false }
+            };
+
+            const conf = titles[op];
+            if (op === '1') document.getElementById('btnOp1').classList.add('active');
+            if (op === '2') document.getElementById('btnOp2').classList.add('active');
+            if (op === '4') document.getElementById('btnOp4').classList.add('active');
+            if (op === '5') document.getElementById('btnOp5').classList.add('active');
+
+            document.getElementById('operationTitle').textContent = conf.title;
+            document.getElementById('opBadge').textContent = conf.badge;
+
+            // İade butonu
+            document.getElementById('btnPickInbound').style.display = conf.isReturn ? 'inline-flex' : 'none';
+            document.getElementById('returnCauseBox').style.display = conf.isReturn ? 'block' : 'none';
+            document.getElementById('deactivationBox').style.display = conf.isDeact ? 'block' : 'none';
+
+            // Firma seçimi deaktivasyonda gerekmez
+            const firmBox = document.getElementById('boxFirmSelect');
+            if (!conf.needFirm) {
+                firmBox.style.opacity = '0.4';
+                firmBox.style.pointerEvents = 'none';
+                document.getElementById('firmDisplay').value = 'Deaktivasyonda Alıcı Seçilmez (Bakanlık İmhası)';
+            } else {
+                firmBox.style.opacity = '1';
+                firmBox.style.pointerEvents = 'auto';
+                if (document.getElementById('firmDisplay').value.includes('Deaktivasyon')) {
+                    document.getElementById('firmDisplay').value = '';
+                }
+            }
+        }
+
+        // Firma Modal
+        function openFirmModal() {
+            document.getElementById('firmSearchModal').classList.add('active');
+            document.getElementById('firmSearchInput').focus();
+        }
+        function closeFirmModal() {
+            document.getElementById('firmSearchModal').classList.remove('active');
+        }
+        function selectFirm(gln, name) {
+            document.getElementById('firmGln').value = gln;
+            document.getElementById('firmDisplay').value = name + ' (' + gln + ')';
+            closeFirmModal();
+        }
+        function filterFirms(val) {
+            val = val.toLowerCase();
+            const rows = document.querySelectorAll('#firmSearchResultsBody tr');
+            rows.forEach(r => {
+                const text = r.textContent.toLowerCase();
+                r.style.display = text.includes(val) ? '' : 'none';
+            });
+        }
+
+        // İade Modal
+        function openInboundModal() {
+            document.getElementById('inboundNotifModal').classList.add('active');
+        }
+        function closeInboundModal() {
+            document.getElementById('inboundNotifModal').classList.remove('active');
+        }
+        function toggleSelectAllInbound(cb) {
+            document.querySelectorAll('.inbound-item-cb').forEach(c => c.checked = cb.checked);
+        }
+        function applyInboundReturn() {
+            closeInboundModal();
+            selectFirm('8690000019283', 'Hektaş Ticaret T.A.Ş.');
+            showFeedback('📦 Seçilen tedarikçi alımından 5 adet KORFOSAT 48 SL 5LT iade listesine başarıyla aktarıldı!', 'success');
+            updateCountBadge();
+        }
+
+        // Barkod Ekleme
+        document.getElementById('scanInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                processScanInput();
+            }
+        });
+
+        function processScanInput() {
+            const inp = document.getElementById('scanInput');
+            const val = inp.value.trim();
+            if (!val) return;
+
+            const tbody = document.getElementById('itemsTableBody');
+            const rowCount = tbody.querySelectorAll('tr').length + 1;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td style="text-align:center;">${rowCount}</td>
+                <td><span class="carrier-badge-pill badge-kutu">KUTU</span></td>
+                <td><strong>KORTAC 100 EC 1 LT</strong></td>
+                <td><code>08693814003187</code></td>
+                <td><code>SN${Math.floor(1000000 + Math.random()*9000000)}</code></td>
+                <td>PRT-2024/07</td>
+                <td>KOLI-${Math.floor(10 + Math.random()*90)}</td>
+                <td>03.07.2027</td>
+                <td style="text-align:center;"><button type="button" class="btn-delete-row" onclick="removeRow(this)"><i class="fa-solid fa-trash"></i></button></td>
+            `;
+            tbody.prepend(tr);
+            inp.value = '';
+            inp.focus();
+
+            showFeedback(`✅ Ürün başarıyla listeye eklendi: KORTAC 100 EC 1 LT`, 'success');
+            updateCountBadge();
+        }
+
+        function removeRow(btn) {
+            btn.closest('tr').remove();
+            updateCountBadge();
+            showFeedback('Ürün listeden silindi.', 'warn');
+        }
+
+        function clearItemsList() {
+            if (confirm('Listedeki tüm ürünler temizlensin mi?')) {
+                document.getElementById('itemsTableBody').innerHTML = '';
+                updateCountBadge();
+                showFeedback('Liste temizlendi.', 'warn');
+            }
+        }
+
+        function updateCountBadge() {
+            const count = document.querySelectorAll('#itemsTableBody tr').length;
+            document.getElementById('tableCountBadge').textContent = `${count} Ürün / Kutu`;
+        }
+
+        function showFeedback(msg, type) {
+            const fb = document.getElementById('scanFeedback');
+            fb.textContent = msg;
+            fb.style.display = 'block';
+            if (type === 'success') {
+                fb.style.background = '#dcfce7';
+                fb.style.color = '#15803d';
+                fb.style.border = '1px solid #86efac';
+            } else {
+                fb.style.background = '#fef3c7';
+                fb.style.color = '#92400e';
+                fb.style.border = '1px solid #fde68a';
+            }
+            setTimeout(() => { fb.style.display = 'none'; }, 2500);
+        }
+
+        function submitNotification() {
+            const count = document.querySelectorAll('#itemsTableBody tr').length;
+            if (count === 0) {
+                alert('Lütfen en az 1 ürün okutunuz veya ekleyiniz!');
+                return;
+            }
+            const firm = document.getElementById('firmDisplay').value;
+            if (currentOp !== '5' && (!firm || firm.includes('seçilmedi'))) {
+                alert('Lütfen alıcı firma / bayi seçiniz!');
+                openFirmModal();
+                return;
+            }
+
+            alert(`✅ Bildirim Başarıyla Bakanlığa Gönderildi!
+
+İşlem: ${document.getElementById('operationTitle').textContent}
+Belge No: ${document.getElementById('documentNo').value}
+Toplam Ürün: ${count} Adet
+Durum: Bakanlık BKST Onayı Alındı (BAŞARILI)`);
+            window.location.href = 'depo_kabul.html';
+        }
+
+        // Başlangıç ayarları
+        switchOperation('1');
+        selectFirm('8691234567890', 'Antalya Akdeniz Zirai İlaç Bayi Ltd.');
+    </script>
+</body>
+</html>

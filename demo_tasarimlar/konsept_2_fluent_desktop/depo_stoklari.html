@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konsept 2: Fluent Desktop - Depo Stokları</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="concept-switcher-bar">
+    <div style="font-weight: 700; color: #60cdff;">DEMO PROTOTİP: Windows 11 / Fluent Design Desktop</div>
+    <nav class="concept-nav-links" aria-label="Konseptler">
+      <span style="font-size: 11px; color: #64748b; margin-right: 4px;">Konsept Değiştir:</span>
+      <a href="../konsept_1_kurumsal_erp/depo_stoklari.html">1. Kurumsal ERP</a>
+      <a href="depo_stoklari.html" class="active">2. Fluent Desktop</a>
+      <a href="../konsept_3_kompakt_kokpit/depo_stoklari.html">3. Kompakt Kokpit</a>
+      <a href="../KARŞILASTIRMA.md" style="color: #f59e0b; font-weight: 600;">📊 Karşılaştırma Raporu</a>
+    </nav>
+  </header>
+
+  <div class="fluent-app-container">
+
+    <aside class="fluent-sidebar">
+      <div class="fluent-app-header-brand">
+        <div class="fluent-logo-badge">W11</div>
+        <div>
+          <div class="fluent-brand-title">QR Compare</div>
+          <div style="font-size: 11px; color: var(--fluent-text-tertiary);">Fluent Desktop v2.4</div>
+        </div>
+      </div>
+
+      <nav class="fluent-nav">
+        <a href="index.html" class="fluent-nav-item">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Genel Bakış
+        </a>
+        <a href="cikis.html" class="fluent-nav-item">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+          Barkod Çıkış
+          <span class="fluent-nav-badge">12</span>
+        </a>
+        <a href="cikis_listesi.html" class="fluent-nav-item">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Çıkış Listesi
+        </a>
+        <a href="depo_stoklari.html" class="fluent-nav-item active">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Depo Stokları
+        </a>
+        <a href="istatistikler.html" class="fluent-nav-item">
+          <svg style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          İstatistikler
+        </a>
+      </nav>
+    </aside>
+
+    <main class="fluent-main">
+      <header class="fluent-commandbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <h2 style="font-size: 15px; font-weight: 600;">Depo Envanter Yönetimi</h2>
+          <span style="font-size: 12px; color: var(--fluent-text-tertiary);">• GLN: 869925800012</span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="fluent-btn fluent-btn-excel" onclick="alert('Envanter listesi aktarıldı.')">Excel Raporu</button>
+          <a href="cikis.html" class="fluent-btn fluent-btn-primary" style="height: 38px;">Çıkış Terminaline Git</a>
+        </div>
+      </header>
+
+      <div class="fluent-content">
+
+        <!-- KPI Kartları -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+          <div class="fluent-card" style="padding: 16px;">
+            <div style="font-size: 11.5px; color: var(--fluent-text-tertiary); text-transform: uppercase;">Toplam Kutu</div>
+            <div style="font-size: 26px; font-weight: 700; margin-top: 4px;">4.713 Adet</div>
+            <div style="font-size: 12px; color: var(--fluent-accent-text); margin-top: 2px;">18 Kalem İlaç</div>
+          </div>
+          <div class="fluent-card" style="padding: 16px;">
+            <div style="font-size: 11.5px; color: var(--fluent-text-tertiary); text-transform: uppercase;">Toplam Koli</div>
+            <div style="font-size: 26px; font-weight: 700; margin-top: 4px;">342 Koli</div>
+            <div style="font-size: 12px; color: var(--fluent-text-secondary); margin-top: 2px;">14 Palet Eşleşti</div>
+          </div>
+          <div class="fluent-card" style="padding: 16px;">
+            <div style="font-size: 11.5px; color: var(--fluent-text-tertiary); text-transform: uppercase;">Kritik Stok Uyarısı</div>
+            <div style="font-size: 26px; font-weight: 700; color: var(--fluent-danger-text); margin-top: 4px;">2 Ürün</div>
+            <div style="font-size: 12px; color: var(--fluent-danger-text); margin-top: 2px;">TAGULA OD & KORQUID</div>
+          </div>
+        </div>
+
+        <!-- Stok Tablosu -->
+        <div class="fluent-card">
+          <div class="fluent-card-header">
+            <div>
+              <h3 class="fluent-card-title">Depodaki Gerçek İlaçlar</h3>
+              <p class="fluent-card-subtitle">Bakanlık veri tabanından anlık doğrulanmış stok envanteri.</p>
+            </div>
+            <input type="text" class="fluent-input" style="max-width: 300px; height: 36px;" placeholder="Ürün veya GTIN ara...">
+          </div>
+
+          <div class="fluent-table-wrap">
+            <table class="fluent-table">
+              <thead>
+                <tr>
+                  <th>Ürün Adı</th>
+                  <th>GTIN Barkod</th>
+                  <th>Miktar</th>
+                  <th>Bakanlık Ruhsat No</th>
+                  <th>SKT</th>
+                  <th>Durum</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>KORFOSAT 48 SL 5LT</strong></td>
+                  <td>08693814003538</td>
+                  <td><strong style="color: var(--fluent-accent-text);">509 Adet</strong></td>
+                  <td>R-11402 (İMAL)</td>
+                  <td>11.05.2030</td>
+                  <td><span style="color: var(--fluent-success-text); font-weight: 600;">Yeterli</span></td>
+                </tr>
+                <tr>
+                  <td><strong>ALCINE EXTRA 1 Lt</strong></td>
+                  <td>08697450553730</td>
+                  <td><strong style="color: var(--fluent-accent-text);">639 Adet</strong></td>
+                  <td>R-08914 (İMAL)</td>
+                  <td>22.07.2027</td>
+                  <td><span style="color: var(--fluent-success-text); font-weight: 600;">Yeterli</span></td>
+                </tr>
+                <tr>
+                  <td><strong>EMALDA 1000 ML.</strong></td>
+                  <td>08681128520308</td>
+                  <td><strong style="color: var(--fluent-accent-text);">600 Adet</strong></td>
+                  <td>R-04192 (İTHAL)</td>
+                  <td>31.10.2027</td>
+                  <td><span style="color: var(--fluent-success-text); font-weight: 600;">Yeterli</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Agnoround 20x1 LT</strong></td>
+                  <td>08699258170119</td>
+                  <td><strong style="color: var(--fluent-accent-text);">523 Adet</strong></td>
+                  <td>R-09812 (İMAL)</td>
+                  <td>05.08.2030</td>
+                  <td><span style="color: var(--fluent-success-text); font-weight: 600;">Yeterli</span></td>
+                </tr>
+                <tr>
+                  <td><strong>TAGULA OD 1 LT</strong></td>
+                  <td>08693814011632</td>
+                  <td><strong style="color: var(--fluent-danger-text);">6 Adet</strong></td>
+                  <td>R-13098 (İMAL)</td>
+                  <td>02.07.2027</td>
+                  <td><span style="color: var(--fluent-danger-text); font-weight: 600;">Kritik</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>

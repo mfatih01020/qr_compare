@@ -1,0 +1,591 @@
+/* ==========================================================================
+   QR COMPARE & BKST - FLUENT DESKTOP DESIGN SYSTEM (fluent_theme.css)
+   Windows 11 / Fluent Design Dark Mode Theme for WebView2 Desktop & Web
+   ========================================================================== */
+
+:root {
+    /* ─── Renk Paleti (Windows 11 Fluent Dark) ─── */
+    --fluent-bg-canvas: #090d16;
+    --fluent-bg-surface: #0f172a;
+    --fluent-bg-surface-glass: rgba(15, 23, 42, 0.78);
+    --fluent-bg-subtle: #131c31;
+    --fluent-bg-hover: #1e293b;
+    --fluent-bg-active: #2b3952;
+
+    --fluent-border-subtle: rgba(148, 163, 184, 0.12);
+    --fluent-border-default: rgba(148, 163, 184, 0.20);
+    --fluent-border-accent: rgba(56, 189, 248, 0.40);
+    --fluent-border-focus: #38bdf8;
+
+    --fluent-accent-primary: #0284c7;
+    --fluent-accent-hover: #0369a1;
+    --fluent-accent-light: #38bdf8;
+    --fluent-accent-glow: rgba(56, 189, 248, 0.25);
+
+    --fluent-success: #10b981;
+    --fluent-success-bg: rgba(16, 185, 129, 0.12);
+    --fluent-success-border: rgba(16, 185, 129, 0.35);
+
+    --fluent-warning: #f59e0b;
+    --fluent-warning-bg: rgba(245, 158, 11, 0.12);
+    --fluent-warning-border: rgba(245, 158, 11, 0.35);
+
+    --fluent-danger: #ef4444;
+    --fluent-danger-bg: rgba(239, 68, 68, 0.12);
+    --fluent-danger-border: rgba(239, 68, 68, 0.35);
+
+    --fluent-text-primary: #f8fafc;
+    --fluent-text-secondary: #cbd5e1;
+    --fluent-text-muted: #94a3b8;
+    --fluent-text-disabled: #64748b;
+
+    /* ─── Tipografi ─── */
+    --fluent-font-sans: 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
+    --fluent-font-title: 'Outfit', 'Segoe UI Variable', sans-serif;
+    --fluent-font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+    /* ─── Boyut & Boşluk ─── */
+    --fluent-sidebar-width: 270px;
+    --fluent-radius-sm: 6px;
+    --fluent-radius-md: 10px;
+    --fluent-radius-lg: 14px;
+    --fluent-radius-xl: 20px;
+
+    --fluent-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+    --fluent-shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.45), 0 2px 6px -1px rgba(0, 0, 0, 0.3);
+    --fluent-shadow-lg: 0 16px 36px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --fluent-shadow-modal: 0 25px 60px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.12);
+
+    --fluent-transition-fast: 120ms cubic-bezier(0.16, 1, 0.3, 1);
+    --fluent-transition-normal: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Temel Sıfırlama ve Gövde ─── */
+body.fluent-mode {
+    font-family: var(--fluent-font-sans);
+    background-color: var(--fluent-bg-canvas);
+    color: var(--fluent-text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* ─── KESİN STANDART VE SABİT SOL KENAR ÇUBUĞU (UNIFIED DESKTOP SIDEBAR) ─── */
+@media (min-width: 901px) {
+    body.fluent-mode .sidebar {
+        width: 270px !important;
+        min-width: 270px !important;
+        max-width: 270px !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        height: 100vh !important;
+        z-index: 100 !important;
+        background: rgba(11, 16, 30, 0.96) !important;
+        border-right: 1px solid var(--fluent-border-default) !important;
+        padding: 1.15rem 0.5rem !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.45) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        overflow-y: auto !important;
+    }
+
+    body.fluent-mode .main-content {
+        margin-left: 270px !important;
+        width: calc(100% - 270px) !important;
+        max-width: calc(100% - 270px) !important;
+        box-sizing: border-box !important;
+        min-width: 0 !important;
+    }
+}
+
+@media (max-width: 900px) {
+    body.fluent-mode .sidebar {
+        display: none !important;
+    }
+    body.fluent-mode .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+body.fluent-mode .sidebar-brand {
+    padding: 0 0.5rem 1rem 0.5rem !important;
+    border-bottom: 1px solid var(--fluent-border-subtle) !important;
+    margin-bottom: 0.75rem !important;
+}
+
+body.fluent-mode .sidebar-menu {
+    gap: 0.3rem !important;
+}
+
+body.fluent-mode .sidebar-link {
+    font-family: var(--fluent-font-sans) !important;
+    font-size: 0.88rem !important;
+    font-weight: 500 !important;
+    border-radius: var(--fluent-radius-md) !important;
+    padding: 0.65rem 0.95rem !important;
+    color: var(--fluent-text-secondary) !important;
+    text-decoration: none !important;
+    transition: all var(--fluent-transition-fast) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.8rem !important;
+    border: 1px solid transparent !important;
+}
+
+body.fluent-mode .sidebar-link:hover {
+    background: var(--fluent-bg-hover) !important;
+    color: var(--fluent-text-primary) !important;
+    border-color: var(--fluent-border-subtle) !important;
+}
+
+body.fluent-mode .sidebar-link.active {
+    background: rgba(2, 132, 199, 0.18) !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    color: #38bdf8 !important;
+    font-weight: 600 !important;
+}
+
+body.fluent-mode .sidebar-footer {
+    padding: 0.85rem 0.4rem 0 0.4rem !important;
+    border-top: 1px solid var(--fluent-border-subtle) !important;
+}
+
+/* ─── Akrilik & Cam Paneller ─── */
+.fluent-card,
+body.fluent-mode .glass-card,
+body.fluent-mode .panel.glass-card,
+body.fluent-mode .settings-section-card {
+    background: var(--fluent-bg-surface-glass) !important;
+    border: 1px solid var(--fluent-border-default) !important;
+    border-radius: var(--fluent-radius-lg) !important;
+    box-shadow: var(--fluent-shadow-md) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    transition: border-color var(--fluent-transition-normal), box-shadow var(--fluent-transition-normal);
+}
+
+body.fluent-mode .glass-card:hover,
+body.fluent-mode .panel.glass-card:hover,
+body.fluent-mode .settings-section-card:hover {
+    border-color: var(--fluent-border-accent) !important;
+}
+
+/* ─── Butonlar ─── */
+.fluent-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    font-family: var(--fluent-font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: var(--fluent-radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    user-select: none;
+    transition: all var(--fluent-transition-fast);
+    outline: none;
+}
+
+.fluent-btn:active {
+    transform: scale(0.98);
+}
+
+.fluent-btn:focus-visible {
+    box-shadow: 0 0 0 3px var(--fluent-accent-glow);
+}
+
+.fluent-btn-primary,
+body.fluent-mode .btn-primary,
+body.fluent-mode .btn-blue {
+    background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35) !important;
+}
+
+.fluent-btn-primary:hover,
+body.fluent-mode .btn-primary:hover,
+body.fluent-mode .btn-blue:hover {
+    background: linear-gradient(135deg, #0369a1, #1d4ed8) !important;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5) !important;
+}
+
+.fluent-btn-secondary,
+body.fluent-mode .btn-outline {
+    background: var(--fluent-bg-subtle) !important;
+    border: 1px solid var(--fluent-border-default) !important;
+    color: var(--fluent-text-secondary) !important;
+}
+
+.fluent-btn-secondary:hover,
+body.fluent-mode .btn-outline:hover {
+    background: var(--fluent-bg-hover) !important;
+    color: var(--fluent-text-primary) !important;
+    border-color: var(--fluent-border-accent) !important;
+}
+
+.fluent-btn-success,
+body.fluent-mode .btn-success {
+    background: var(--fluent-success-bg) !important;
+    border: 1px solid var(--fluent-success-border) !important;
+    color: #4ade80 !important;
+}
+
+.fluent-btn-success:hover,
+body.fluent-mode .btn-success:hover {
+    background: rgba(16, 185, 129, 0.22) !important;
+    color: #86efac !important;
+}
+
+.fluent-btn-danger,
+body.fluent-mode .btn-danger {
+    background: var(--fluent-danger-bg) !important;
+    border: 1px solid var(--fluent-danger-border) !important;
+    color: #f87171 !important;
+}
+
+.fluent-btn-danger:hover,
+body.fluent-mode .btn-danger:hover {
+    background: rgba(239, 68, 68, 0.22) !important;
+    color: #fca5a5 !important;
+}
+
+/* ─── Form Girişleri (Inputs) ─── */
+.fluent-input,
+body.fluent-mode input[type="text"],
+body.fluent-mode input[type="search"],
+body.fluent-mode input[type="number"],
+body.fluent-mode input[type="date"],
+body.fluent-mode input[type="password"],
+body.fluent-mode select,
+body.fluent-mode .settings-input,
+body.fluent-mode .settings-select {
+    height: 40px !important;
+    padding: 0 14px !important;
+    background: var(--fluent-bg-subtle) !important;
+    border: 1px solid var(--fluent-border-default) !important;
+    border-radius: var(--fluent-radius-md) !important;
+    color: var(--fluent-text-primary) !important;
+    font-family: var(--fluent-font-sans) !important;
+    font-size: 0.9rem !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+    transition: all var(--fluent-transition-fast) !important;
+}
+
+body.fluent-mode input:focus,
+body.fluent-mode select:focus,
+body.fluent-mode .settings-input:focus,
+body.fluent-mode .settings-select:focus {
+    background: #17223b !important;
+    border-color: var(--fluent-border-focus) !important;
+    box-shadow: 0 0 0 3px var(--fluent-accent-glow) !important;
+}
+
+/* ─── Tablolar (Data Grids) ─── */
+.fluent-table-wrap,
+body.fluent-mode .table-wrap,
+body.fluent-mode .recent-scroll {
+    background: var(--fluent-bg-surface-glass);
+    border: 1px solid var(--fluent-border-default);
+    border-radius: var(--fluent-radius-lg);
+    overflow: auto;
+    box-shadow: var(--fluent-shadow-md);
+}
+
+.fluent-table,
+body.fluent-mode .recent-table,
+body.fluent-mode .full-table,
+body.fluent-mode .items-table-compact {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    text-align: left;
+}
+
+body.fluent-mode thead th,
+body.fluent-mode .recent-table thead th,
+body.fluent-mode .full-table thead th,
+body.fluent-mode .items-table-compact th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #090e1c !important;
+    color: var(--fluent-text-muted) !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 11px 14px !important;
+    border-bottom: 1px solid var(--fluent-border-default) !important;
+    white-space: nowrap;
+}
+
+body.fluent-mode tbody tr {
+    border-bottom: 1px solid var(--fluent-border-subtle);
+    transition: background-color var(--fluent-transition-fast);
+}
+
+body.fluent-mode tbody tr:hover {
+    background: rgba(2, 132, 199, 0.12) !important;
+}
+
+body.fluent-mode tbody td {
+    padding: 10px 14px;
+    color: var(--fluent-text-secondary);
+    vertical-align: middle;
+}
+
+/* ─── Ayarlar Sayfası Fluent Nav & Row Stilleri ─── */
+body.fluent-mode .settings-nav {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--fluent-border-default) !important;
+    padding-bottom: 12px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+body.fluent-mode .settings-tab-btn {
+    background: var(--fluent-bg-subtle) !important;
+    border: 1px solid var(--fluent-border-default) !important;
+    color: var(--fluent-text-secondary) !important;
+    padding: 9px 16px !important;
+    border-radius: var(--fluent-radius-md) !important;
+    font-family: var(--fluent-font-sans) !important;
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: all var(--fluent-transition-fast) !important;
+}
+
+body.fluent-mode .settings-tab-btn:hover {
+    border-color: var(--fluent-border-accent) !important;
+    color: var(--fluent-text-primary) !important;
+}
+
+body.fluent-mode .settings-tab-btn.active {
+    background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+    border-color: var(--fluent-accent-light) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35) !important;
+}
+
+body.fluent-mode .settings-row {
+    border-bottom: 1px solid var(--fluent-border-subtle) !important;
+    padding: 14px 0 !important;
+}
+
+/* ─── Çıkış İşlemleri Kartları ─── */
+body.fluent-mode .action-selection-card {
+    background: var(--fluent-bg-surface-glass) !important;
+    border: 1px solid var(--fluent-border-default) !important;
+    border-radius: var(--fluent-radius-lg) !important;
+    padding: 2rem !important;
+    transition: all var(--fluent-transition-normal) !important;
+    box-shadow: var(--fluent-shadow-md) !important;
+}
+
+body.fluent-mode .action-selection-card:hover {
+    border-color: var(--fluent-border-accent) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: var(--fluent-shadow-lg) !important;
+}
+
+/* ─── Modal & Dialog Animasyonları ─── */
+.fluent-modal-backdrop,
+body.fluent-mode .modal,
+body.fluent-mode .custom-modal {
+    background: rgba(4, 7, 15, 0.84) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+.fluent-modal-content,
+body.fluent-mode .modal-card {
+    background: #0f172a !important;
+    border: 1px solid var(--fluent-border-default) !important;
+    border-radius: var(--fluent-radius-xl) !important;
+    box-shadow: var(--fluent-shadow-modal) !important;
+    animation: fluentZoomIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fluentFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fluentZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ─── Erişilebilirlik (Reduced Motion) ─── */
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ─── Terek Sayım Inputu (#audit-input-main) İkon & Hizalama Düzeltmesi ─── */
+body.fluent-mode .scan-input-wrapper {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+
+body.fluent-mode .scan-input-wrapper .scan-icon {
+    position: absolute !important;
+    left: 16px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: var(--fluent-success, #10b981) !important;
+    font-size: 1.3rem !important;
+    z-index: 5 !important;
+    pointer-events: none !important;
+}
+
+body.fluent-mode #audit-input-main,
+#audit-input-main {
+    flex: 1 !important;
+    height: 48px !important;
+    padding: 0 16px 0 54px !important;
+    padding-left: 54px !important;
+    font-family: var(--fluent-font-mono) !important;
+    font-size: 1.05rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
+    background: var(--fluent-bg-subtle) !important;
+    border: 2px solid var(--fluent-border-default) !important;
+    border-radius: var(--fluent-radius-md) !important;
+    color: var(--fluent-text-primary) !important;
+    box-sizing: border-box !important;
+    transition: all var(--fluent-transition-fast) !important;
+}
+
+body.fluent-mode #audit-input-main:focus {
+    background: #17223b !important;
+    border-color: var(--fluent-success, #10b981) !important;
+    box-shadow: 0 0 0 3px var(--fluent-success-glow, rgba(16, 185, 129, 0.25)) !important;
+}
+
+
+/* ─── Terek Sayım Bildirim & Sonuç Tablosu Fluent Stilleri ─── */
+body.fluent-mode #audit-msg-box {
+    margin-top: 14px !important;
+    border-radius: var(--fluent-radius-sm, 8px) !important;
+    padding: 12px 16px !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    transition: all var(--fluent-motion-fast, 150ms ease) !important;
+}
+
+body.fluent-mode #audit-msg-box.hidden {
+    display: none !important;
+}
+
+body.fluent-mode #audit-results-wrapper {
+    margin-top: 20px !important;
+    animation: fluentFadeIn 200ms ease forwards !important;
+}
+
+body.fluent-mode #audit-results-wrapper.hidden {
+    display: none !important;
+}
+
+body.fluent-mode .koli-badges-container {
+    background: var(--fluent-card-bg, #111a2e) !important;
+    border: 1px solid var(--fluent-border, rgba(255, 255, 255, 0.08)) !important;
+    border-radius: var(--fluent-radius-md, 12px) !important;
+    padding: 14px 18px !important;
+    margin-bottom: 16px !important;
+}
+
+body.fluent-mode .audit-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+    gap: 12px !important;
+    margin-bottom: 16px !important;
+}
+
+body.fluent-mode .audit-stat-card {
+    background: var(--fluent-card-bg, #111a2e) !important;
+    border: 1px solid var(--fluent-border, rgba(255, 255, 255, 0.08)) !important;
+    border-radius: var(--fluent-radius-md, 12px) !important;
+    padding: 14px 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+body.fluent-mode .audit-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-bottom: 16px !important;
+}
+
+
+/* ─── Sağ Alt Köşe Canlı Bildirim & Toast (Fluent Stilleri) ─── */
+#network-toast-container {
+    position: fixed !important;
+    bottom: 24px !important;
+    right: 24px !important;
+    z-index: 99999999 !important;
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    pointer-events: none !important;
+    width: 370px !important;
+    max-width: calc(100vw - 32px) !important;
+}
+
+.unified-app-toast {
+    position: relative !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+    background: #0f172a !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #f8fafc !important;
+    padding: 13px 15px 15px 15px !important;
+    border-radius: 12px !important;
+    font-family: var(--fluent-font-sans, Segoe UI Variable, Inter, sans-serif) !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65) !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 11px !important;
+    pointer-events: auto !important;
+    animation: toastSlideInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    backdrop-filter: blur(16px) !important;
+    transition: border-color 0.25s ease, background 0.25s ease !important;
+}

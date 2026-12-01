@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konsept 3: Kompakt Kokpit - Genel Bakış</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="concept-switcher-bar">
+    <div style="font-weight: 700; color: #10b981;">DEMO PROTOTİP: Kompakt Sıfır-Kaydırma (100vh) Depo Kokpiti</div>
+    <nav class="concept-nav-links" aria-label="Konseptler">
+      <span style="font-size: 11px; color: #64748b; margin-right: 4px;">Konsept Değiştir:</span>
+      <a href="../konsept_1_kurumsal_erp/index.html">1. Kurumsal ERP</a>
+      <a href="../konsept_2_fluent_desktop/index.html">2. Fluent Desktop</a>
+      <a href="index.html" class="active">3. Kompakt Kokpit</a>
+      <a href="../KARŞILASTIRMA.md" style="color: #f59e0b; font-weight: 600;">📊 Karşılaştırma Raporu</a>
+    </nav>
+  </header>
+
+  <header class="cockpit-topbar">
+    <div class="cockpit-brand">
+      <div class="cockpit-logo">KOKPİT</div>
+      <div>
+        <div style="font-weight: 700; font-size: 14px;">GENEL OPERASYON KOKPİTİ</div>
+        <div style="font-size: 11px; color: var(--cockpit-text-muted);">Samsun Merkez Terminal • Sistem Normal</div>
+      </div>
+    </div>
+
+    <nav class="cockpit-nav-pills">
+      <a href="index.html" class="cockpit-pill active">Genel Bakış</a>
+      <a href="cikis.html" class="cockpit-pill">Barkod Çıkış (Kokpit)</a>
+      <a href="cikis_listesi.html" class="cockpit-pill">Çıkış Listesi (12)</a>
+      <a href="depo_stoklari.html" class="cockpit-pill">Depo Stokları</a>
+      <a href="istatistikler.html" class="cockpit-pill">İstatistikler</a>
+    </nav>
+  </header>
+
+  <main style="padding: 16px; height: calc(100vh - 84px); display: flex; flex-direction: column; gap: 16px; overflow-y: auto;">
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+      <div class="cockpit-card">
+        <span class="cockpit-counter-lbl">Hızlı Aksiyon</span>
+        <h3 style="font-size: 16px; margin: 4px 0 6px;">USB Barkod Çıkış İstasyonu</h3>
+        <p style="font-size: 12.5px; color: var(--cockpit-text-muted); line-height: 1.5;">Kamera olmadan doğrudan USB okuyucu ile sıfır-kaydırma bölünmüş kokpit.</p>
+        <div style="margin-top: 14px;">
+          <a href="cikis.html" class="cockpit-btn cockpit-btn-primary" style="width: 100%;">Kokpite Gir →</a>
+        </div>
+      </div>
+
+      <div class="cockpit-card">
+        <span class="cockpit-counter-lbl">Onay Listesi</span>
+        <h3 style="font-size: 16px; margin: 4px 0 6px;">Sistemden Çıkacaklar (12)</h3>
+        <p style="font-size: 12.5px; color: var(--cockpit-text-muted); line-height: 1.5;">Bakanlığa gönderilmek üzere onay bekleyen 12 kutu.</p>
+        <div style="margin-top: 14px;">
+          <a href="cikis_listesi.html" class="cockpit-btn cockpit-btn-secondary" style="width: 100%;">Listeyi İncele →</a>
+        </div>
+      </div>
+
+      <div class="cockpit-card">
+        <span class="cockpit-counter-lbl">Depo Verisi</span>
+        <h3 style="font-size: 16px; margin: 4px 0 6px;">Depo Envanteri (18 Kalem)</h3>
+        <p style="font-size: 12.5px; color: var(--cockpit-text-muted); line-height: 1.5;">Bakanlık bağlantılı 4.713 adet kutunun tam envanteri.</p>
+        <div style="margin-top: 14px;">
+          <a href="depo_stoklari.html" class="cockpit-btn cockpit-btn-secondary" style="width: 100%;">Stokları Gör →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sayaçlar -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <div class="cockpit-counter-box">
+        <div class="cockpit-counter-lbl">Bugünkü Okutma</div>
+        <div class="cockpit-counter-val">148 Adet</div>
+      </div>
+      <div class="cockpit-counter-box">
+        <div class="cockpit-counter-lbl">Depo Mevcudu</div>
+        <div class="cockpit-counter-val">4.565 Kutu</div>
+      </div>
+      <div class="cockpit-counter-box">
+        <div class="cockpit-counter-lbl">Onay Bekleyenler</div>
+        <div class="cockpit-counter-val" style="color: #38bdf8;">12 Adet</div>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>
