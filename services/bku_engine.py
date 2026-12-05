@@ -710,6 +710,15 @@ def sync_dealer_inventory_bku_roadmap(username=""):
         if depo_product_count <= 0:
             depo_product_count = len(brands)
 
+        if not drugs and not brands and not _is_server_host():
+            # NEDEN: Istemcide stok bos iken filtresiz cekim sunucudan havuzun tamamini (10.000 rotaya kadar) indiriyordu.
+            # Bakanlik stoku gelince bayinin kendi ilaclari icin yeniden cagrilir.
+            logger.info("🌿 [Bayi Özel Yol Haritası] Depoda ürün yok (stok henüz gelmedi); toplu yol haritası çekimi atlandı.")
+            _last_bku_synced = False
+            _last_bku_routes_count = 0
+            _last_bku_msg = "Depo stoğu henüz yüklenmediği için yol haritası çekilmedi."
+            return 0
+
         if not drugs and not brands:
             logger.info("🌿 [Bayi Özel Yol Haritası] Depoda henüz ürün bulunmadığı için genel yol haritası kontrol ediliyor...")
         else:
