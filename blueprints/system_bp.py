@@ -401,8 +401,10 @@ def get_version_info():
             logger.error(f"Error reading version.json: {e}")
 
     full_hash = f"{v_code} ({v_commit})" if v_commit else v_code
+    import hashlib as _hl
     return jsonify({
         "success": True,
+        "klasor_kimligi": _hl.sha256(os.path.abspath(BASE_DIR).lower().encode("utf-8")).hexdigest()[:16],
         "version": v_code,
         "commit_hash": full_hash,
         "commit_date": v_date,

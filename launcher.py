@@ -64,6 +64,60 @@ def is_port_in_use(port=None):
     except Exception:
         return False
 
+def klasor_kimligi():
+    """Bu kopyanin klasorune ozel kisa kimlik (ayni portta calisan baska kopyayi ayirt etmek icin)."""
+    import hashlib
+    return hashlib.sha256(os.path.abspath(BASE_DIR).lower().encode("utf-8")).hexdigest()[:16]
+
+
+def port_bizim_mi(port=None):
+    """
+    Portu dinleyen uygulama BU klasordeki kopya mi? Baska bir kopya (ornegin gelistirici kopyasi) ayni portu
+    tutuyorsa False doner; kimlik bilgisi vermeyen eski surumler 'bizim' sayilir.
+    """
+    port = port or PORT
+    try:
+        import json
+        import urllib.request
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/system/version", timeout=3) as r:
+            kimlik = json.loads(r.read().decode("utf-8", "replace")).get("klasor_kimligi")
+        return (not kimlik) or kimlik == klasor_kimligi()
+    except Exception:
+        return True
+
+
+def bos_port_sec(baslangic):
+    for p in range(int(baslangic) + 1, int(baslangic) + 30):
+        if not is_port_in_use(p):
+            return p
+    return None
+
+
+def baska_kopya_varsa_port_degistir():
+    """Port baska bir kopyaya aitse bos bir port secer ve .env'e yazar (Kapat.bat de ayni portu kullansin)."""
+    global PORT
+    if not is_port_in_use(PORT) or port_bizim_mi(PORT):
+        return
+    yeni = bos_port_sec(PORT)
+    if not yeni:
+        return
+    logger.warning("Port %s baska bir kopya tarafindan kullaniliyor; %s kullanilacak.", PORT, yeni)
+    try:
+        yol = os.path.join(BASE_DIR, ".env")
+        satirlar = []
+        if os.path.exists(yol):
+            with open(yol, "r", encoding="utf-8-sig") as f:
+                satirlar = [x for x in f.read().splitlines() if not x.strip().startswith("PORT=")]
+        satirlar.append(f"PORT={yeni}")
+        with open(yol, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(satirlar) + "\n")
+    except OSError as e:
+        logger.warning(".env'e PORT yazilamadi: %s", e)
+    os.environ["PORT"] = str(yeni)
+    PORT = yeni
+
+
+
 def _profil_surec_idleri():
     """Bu klasorun tarayici profilini (data/browser_profile) kullanan tarayici sureclerinin PID kumesi."""
     profil = os.path.join(BASE_DIR, "data", "browser_profile").replace("'", "''")
@@ -425,6 +479,7 @@ def create_splash_screen():
         return None, None
 
 def launch():
+    baska_kopya_varsa_port_degistir()
     target_url = f"http://127.0.0.1:{PORT}/login"
     # Halihazırda açıksa doğrudan pencereyi öne getir
     if is_port_in_use(PORT):
