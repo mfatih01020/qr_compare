@@ -281,7 +281,12 @@ def _setup_security_middleware(app: Flask):
             if sync_tok == LOCAL_SESSION_TOKEN or (auth_hdr and verify_admin_token(auth_hdr.replace('Bearer ', '').strip())):
                 return None
             # Bayi kimlik bilgileri JSON gövdesinde iletiliyorsa doğrulamayı sync_bp yapar
-            if request.is_json and (request.get_json(silent=True) or {}).get('bayi_kodu'):
+            _govde = (request.get_json(silent=True) or {}) if request.is_json else {}
+            if _govde.get('bayi_kodu'):
+                return None
+            # NEDEN: Yeni kurulan bayi bilgisayarinin yerel kaydi yoktur (bayi_kodu bos); sunucuya kimlik bilgileriyle
+            # bayi durumunu sorabilmelidir. Sifre dogrulamasini api_sync_dealer_status kendisi yapar.
+            if path == '/api/sync/dealer_status' and _govde.get('username') and _govde.get('password'):
                 return None
             if app.config.get('TESTING') or app.testing or ('unittest' in sys.modules) or (os.environ.get('TESTING') == '1'):
                 return None

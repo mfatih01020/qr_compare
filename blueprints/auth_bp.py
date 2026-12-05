@@ -595,10 +595,12 @@ def api_system_login():
         try:
             import requests
             req_b_kodu = b_row[1] if b_row else ""
+            # NEDEN: Yeni kurulumda yerel kayit yok; sunucu kapisi (app_factory) bos bayi_kodu'nu reddettigi icin
+            # yer tutucu gonderilir. Sunucu once kullanici adi+sifre ile eslestirir, bayi_kodu yalniz yedek aramadir.
             req_gln = (b_row[5] if b_row else address_id) or ""
             r_stat = requests.post(
                 f"{merkez_url.rstrip('/')}/api/sync/dealer_status",
-                json={"username": username, "password": password, "gln": req_gln, "bayi_kodu": req_b_kodu, "bayi_adi": user_name},
+                json={"username": username, "password": password, "gln": req_gln, "bayi_kodu": req_b_kodu or "yeni_kurulum", "bayi_adi": user_name},
                 timeout=4.0
             )
             if r_stat.status_code == 200:
