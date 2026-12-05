@@ -1,7 +1,7 @@
 {
-  "commit": "v4.7.2-yeni-kurulum-bayi-girisi",
-  "message": "Yeni kurulan bayi bilgisayari merkez sunucuda bayiyi dogrulayabilir; baska kopyanin portunu kullanmaz",
-  "version": "v4.7.2",
+  "commit": "v4.7.3-bakanlik-detay-yeniden-deneme",
+  "message": "Yavas aglarda Bakanlik stok detaylari yeniden denenir; bos stokta toplu yol haritasi cekimi atlanir",
+  "version": "v4.7.3",
   "date": "05.12.2026",
-  "commit_msg": "v4.7.2: yeni kurulumda bayi girisi (dealer_status kapisi), port cakisma duzeltmesi"
+  "commit_msg": "v4.7.3: Bakanlik stok cekimi yeniden deneme, bos stok yol haritasi duzeltmesi"
 }

@@ -218,7 +218,7 @@ def _mark_offline(reason, username=None):
     _set_bkst_state("offline", msg, False, 0, username=username)
 
 
-def _fetch_single_gtin_detail(session, gln_guid, token2, idx_and_item):
+def _fetch_single_gtin_detail(session, gln_guid, token2, idx_and_item, zaman=(4, 12), zaman_hazirlik=(4, 8)):
     """Tekil bir GTIN için Bakanlık stok detaylarını çeker."""
     idx, g_item = idx_and_item
     gtin_code = g_item.get("BARKOD")
@@ -229,7 +229,7 @@ def _fetch_single_gtin_detail(session, gln_guid, token2, idx_and_item):
         r_detail = session.post(
             "https://bkst.tarbil.gov.tr/Main/GetStockDetailList",
             data={"CompanyAddressId": gln_guid, "Gtin": gtin_code, "__RequestVerificationToken": token2},
-            verify=SSL_VERIFY, timeout=(4, 12)
+            verify=SSL_VERIFY, timeout=zaman
         )
         d_items = None
         if r_detail.status_code == 200:
@@ -242,12 +242,12 @@ def _fetch_single_gtin_detail(session, gln_guid, token2, idx_and_item):
             session.post(
                 "https://bkst.tarbil.gov.tr/Main/GetViewReport",
                 data={"gtin": gtin_code, "gln": gln_guid, "__RequestVerificationToken": token2},
-                verify=SSL_VERIFY, timeout=(4, 8)
+                verify=SSL_VERIFY, timeout=zaman_hazirlik
             )
             r_detail = session.post(
                 "https://bkst.tarbil.gov.tr/Main/GetStockDetailList",
                 data={"CompanyAddressId": gln_guid, "Gtin": gtin_code, "__RequestVerificationToken": token2},
-                verify=SSL_VERIFY, timeout=(4, 12)
+                verify=SSL_VERIFY, timeout=zaman
             )
             if r_detail.status_code != 200:
                 return idx, None, True
@@ -273,6 +273,55 @@ def _fetch_single_gtin_detail(session, gln_guid, token2, idx_and_item):
     except Exception as exc:
         logger.warning("BKST GTIN detail fetch error for gtin=%s idx=%s: %s", gtin_code, idx, exc)
         return idx, None, True
+
+
+# Yavas/dengesiz aglarda 12 paralel istek zaman asimina dusebilir; hatali kalemler azalan paralellik ve artan
+# bekleme sureleriyle yeniden denenir. Eksik kalem kalirsa kismi liste yine KAYDEDILMEZ (stok butunlugu).
+_YENIDEN_DENEME_PLANI = (
+    (3, (10, 30), (10, 20)),
+    (2, (15, 45), (15, 30)),
+    (1, (20, 60), (20, 40)),
+)
+
+
+def _detaylari_cek(session, gln_guid, token2, items, fetch_fn=None, durum_cb=None, bekle=None):
+    """Tum kalemlerin detayini ceker. (sirali_sonuclar, hata_sayisi) doner; hatali kalem sonucu None kalir."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    fetch_fn = fetch_fn or _fetch_single_gtin_detail
+    bekle = bekle or time.sleep
+    toplam = len(items)
+    sonuclar = [None] * toplam
+    if not toplam:
+        return sonuclar, 0
+
+    def _tur(indeksler, isci, **zaman):
+        hatali = []
+        biten = 0
+        with ThreadPoolExecutor(max_workers=max(1, min(isci, len(indeksler))), thread_name_prefix="BKSTGtinFetch") as havuz:
+            fut_map = {havuz.submit(fetch_fn, session, gln_guid, token2, (i, items[i]), **zaman): i for i in indeksler}
+            for fut in as_completed(fut_map):
+                i = fut_map[fut]
+                try:
+                    _, g_rows, has_err = fut.result()
+                except Exception:
+                    g_rows, has_err = None, True
+                biten += 1
+                if has_err or g_rows is None:
+                    hatali.append(i)
+                else:
+                    sonuclar[i] = g_rows
+                if durum_cb and (biten == 1 or biten % 4 == 0 or biten == len(indeksler)):
+                    durum_cb(biten, len(indeksler))
+        return hatali
+
+    hatali = _tur(list(range(toplam)), min(12, toplam))
+    for isci, zaman, hazirlik in _YENIDEN_DENEME_PLANI:
+        if not hatali:
+            break
+        logger.info("BKST: %d kalem detayi alinamadi, %d paralellikle yeniden deneniyor.", len(hatali), isci)
+        bekle(2)
+        hatali = _tur(hatali, isci, zaman=zaman, zaman_hazirlik=hazirlik)
+    return sonuclar, len(hatali)
 
 
 def _do_fetch_api_worker(user=None, pwd=None, addr=None, key=None):
@@ -418,28 +467,13 @@ def _do_fetch_api_worker(user=None, pwd=None, addr=None, key=None):
         total_gtins = len(valid_gtin_items)
 
         if total_gtins > 0:
-            from concurrent.futures import ThreadPoolExecutor, as_completed
-            max_w = min(12, max(1, total_gtins))
-            ordered_results = [None] * total_gtins
-            done_cnt = 0
-            with ThreadPoolExecutor(max_workers=max_w, thread_name_prefix="BKSTGtinFetch") as gtin_pool:
-                fut_map = {
-                    gtin_pool.submit(_fetch_single_gtin_detail, session, gln_guid, token2, (i, g_it)): i
-                    for i, g_it in enumerate(valid_gtin_items)
-                }
-                for fut in as_completed(fut_map):
-                    idx, g_rows, has_err = fut.result()
-                    done_cnt += 1
-                    if has_err or g_rows is None:
-                        detail_errors += 1
-                    else:
-                        ordered_results[idx] = g_rows
-                    if done_cnt == 1 or done_cnt % 4 == 0 or done_cnt == total_gtins:
-                        _set_bkst_state(
-                            "fetching",
-                            f"⚡ Bakanlık stok detayları çekiliyor ({done_cnt}/{total_gtins} kalem ilaç)...",
-                            False, 0, username=username
-                        )
+            def _durum_yaz(biten, hedef):
+                _set_bkst_state(
+                    "fetching",
+                    f"⚡ Bakanlık stok detayları çekiliyor ({biten}/{hedef} kalem ilaç)...",
+                    False, 0, username=username
+                )
+            ordered_results, detail_errors = _detaylari_cek(session, gln_guid, token2, valid_gtin_items, durum_cb=_durum_yaz)
             for g_rows in ordered_results:
                 if g_rows:
                     all_rows.extend(g_rows)
